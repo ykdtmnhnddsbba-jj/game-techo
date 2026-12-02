@@ -156,3 +156,12 @@
 - BLEACH Rebirth of Souls: 仮ID bleach-rebirth-of-souls → 56693（PS5版、2025-03-21。PS4版は 56694）。
 - index.json と各JSONの id・caveats を更新した。どちらもまだ遊んでいないので、手動チェックの引き継ぎは不要。
 - 遊び始めたら Actions ログの「攻略手帖: <slug> 定義N件 …」で紐付きを確認する。PS4版で遊んだ場合や、PSN側で別IDに照合された場合は id を合わせ直す。
+
+## 2026-12-02 追記: ドラゴンクエストモンスターズ4 を攻略手帖に追加
+- `kouryaku/games/dqm4.json`（id=71424＝ファミ通のPS5版ID、トロフィー46個＝白1/金3/銀6/銅36）。index.json に追記。公開URL: https://ykdtmnhnddsbba-jj.github.io/game-techo/kouryaku/#dqm4
+- 進行状況: 未プレイ（2026-12-03発売、PS5版）。本人の関心は「有料DLCなしでプラチナが取れるか」→ DLCトロフィー無し・オンライン不要・取り逃し無しで、DLCなしで取れる結論。チャートもDLCなし前提（7段階: 方針→カレキ→マルタ〜タイジュ→クリア→闘技場→図鑑500種→仕上げ）。
+- トロフィー名・グレードは Exophase（Claude in Chrome で閲覧、PSNの日本語名。「はじめての　スカウト」等は全角スペース入り。psn-lib の norm が NFKC で吸収）。並び順もPSNと同じなので、名前一致が外れても順序で対応づく。
+- ビューア(kouryaku/index.html)にネタバレ隠しを追加: トロフィーに `spoiler:true` を付けると、取得するまで名前を「？？？（ストーリー）」と表示し、名前と条件は「名前と条件を見る（ネタバレ）」を開いたときだけ出す（チャートのチップも同じ）。DQM4のストーリー系11個（t03〜t13）に設定。ほかのゲームは影響なし（公開サイトでタクティクスオウガの表示を確認済み）。
+- 未確認（dqm4.json の caveats にも記載）: トロコン時間、Xランクの作り方、生命樹の根・ちいさなメダル・？？？系の総数、コラボ限定モンスターが図鑑500種や系統数に必要か、？？？系に配合以外でしか取れない種類があるか。遊び始めて分かったら追記する。
+- **PSN連携が止まっている（要対応・本人の作業）**: 2026-12-02 に Actions を手動実行したところ、1回目はリフレッシュトークンでのログイン直後に「invalid token」、2回目はリフレッシュトークンもNPSSOも通らず失敗（「Is your NPSSO code valid?」）。前日 2026-12-01 21:08 UTC の定期実行までは正常。ワークフロー自体は continue-on-error で success になり、games.json などは更新される。PSN系のファイル（psn-trophies.json / kouryaku/psn-earned.json など）は 2026-12-01 の内容のまま。直し方は README の「初期設定」: PSNにログインしたブラウザで https://ca.account.sony.com/api/v1/ssocookie を開いて npsso をコピー → https://github.com/ykdtmnhnddsbba-jj/game-techo/settings/secrets/actions の `PSN_NPSSO` を更新 → Actions を手動実行し、ログに「NPSSO でログイン」と「攻略手帖: dqm4 …」が出るか確認。
+- **次の作業**: NPSSO更新後、DQM4を遊び始めた翌日以降に Actions ログ「攻略手帖: dqm4 定義46件 対応づけ=…」を確認する。
