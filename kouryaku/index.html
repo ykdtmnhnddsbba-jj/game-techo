@@ -164,11 +164,13 @@ function firstTodoStep(){
   }
   return null;
 }
+function hideName(t){ return t.spoiler && !isGot(t.id); }
+function tName(t){ return hideName(t) ? '？？？（ストーリー）' : t.name; }
 function chipHtml(ids){
   if (!ids || !ids.length) return '';
   return '<div class="chips">' + ids.map(function(id){
     var t = tById(id); if (!t) return '';
-    return '<span class="chip' + (isGot(id) ? ' got' : '') + '" data-goto="' + id + '"><span class="g ' + t.grade + '">' + GRADE[t.grade][0] + '</span>' + esc(t.name) + '</span>';
+    return '<span class="chip' + (isGot(id) ? ' got' : '') + '" data-goto="' + id + '"><span class="g ' + t.grade + '">' + GRADE[t.grade][0] + '</span>' + esc(tName(t)) + '</span>';
   }).join('') + '</div>';
 }
 function renderChart(){
@@ -226,8 +228,8 @@ function renderTrophy(){
   list.forEach(function(t){
     var got = isGot(t.id);
     h += '<div class="card tr' + (got?' done':'') + '" id="tr-' + t.id + '"><input type="checkbox" data-tr="' + t.id + '"' + (got?' checked':'') + (isPsn(t.id)?' disabled title="PSNから自動取得"':'') + ' aria-label="取得済み"><div style="flex:1">' +
-      '<div><span class="g ' + t.grade + '">' + GRADE[t.grade] + '</span><span class="nm">' + esc(t.name) + '</span>' + (hasRoutes() ? '<span class="rt">' + (ROUTE_LABEL[t.route]||t.route) + '</span>' : '') + '<span class="rt">' + esc(t.chapter) + '</span>' + (t.missable ? '<span class="rt miss">取り逃し注意</span>' : '') + (isPsn(t.id) ? '<span class="rt" style="border-color:var(--ok);color:var(--ok)">PSN</span>' : '') + '</div>' +
-      '<div class="cond">' + esc(t.cond) + '</div>' +
+      '<div><span class="g ' + t.grade + '">' + GRADE[t.grade] + '</span><span class="nm">' + esc(tName(t)) + '</span>' + (hasRoutes() ? '<span class="rt">' + (ROUTE_LABEL[t.route]||t.route) + '</span>' : '') + '<span class="rt">' + esc(t.chapter) + '</span>' + (t.missable ? '<span class="rt miss">取り逃し注意</span>' : '') + (isPsn(t.id) ? '<span class="rt" style="border-color:var(--ok);color:var(--ok)">PSN</span>' : '') + '</div>' +
+      (hideName(t) ? '<details class="tip"><summary>名前と条件を見る（ネタバレ）</summary><div><b>' + esc(t.name) + '</b><br>' + esc(t.cond) + '</div></details>' : '<div class="cond">' + esc(t.cond) + '</div>') +
       (t.tip ? '<details class="tip"><summary>取り方（ネタバレ）</summary><div>' + esc(t.tip) + '</div></details>' : '') +
       '</div></div>';
   });

@@ -41,6 +41,13 @@
       "title": "BLEACH Rebirth of Souls",
       "platform": "PS5",
       "file": "games/bleach-rebirth-of-souls.json"
+    },
+    {
+      "id": "71424",
+      "slug": "dqm4",
+      "title": "ドラゴンクエストモンスターズ4 枯れ木の国のビアンカ・フローラ",
+      "platform": "PS5",
+      "file": "games/dqm4.json"
     }
   ]
 }
