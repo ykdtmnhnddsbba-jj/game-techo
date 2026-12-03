@@ -165,3 +165,8 @@
 - 未確認（dqm4.json の caveats にも記載）: トロコン時間、Xランクの作り方、生命樹の根・ちいさなメダル・？？？系の総数、コラボ限定モンスターが図鑑500種や系統数に必要か、？？？系に配合以外でしか取れない種類があるか。遊び始めて分かったら追記する。
 - **PSN連携が止まっている（要対応・本人の作業）**: 2026-12-02 に Actions を手動実行したところ、1回目はリフレッシュトークンでのログイン直後に「invalid token」、2回目はリフレッシュトークンもNPSSOも通らず失敗（「Is your NPSSO code valid?」）。前日 2026-12-01 21:08 UTC の定期実行までは正常。ワークフロー自体は continue-on-error で success になり、games.json などは更新される。PSN系のファイル（psn-trophies.json / kouryaku/psn-earned.json など）は 2026-12-01 の内容のまま。直し方は README の「初期設定」: PSNにログインしたブラウザで https://ca.account.sony.com/api/v1/ssocookie を開いて npsso をコピー → https://github.com/ykdtmnhnddsbba-jj/game-techo/settings/secrets/actions の `PSN_NPSSO` を更新 → Actions を手動実行し、ログに「NPSSO でログイン」と「攻略手帖: dqm4 …」が出るか確認。
 - **次の作業**: NPSSO更新後、DQM4を遊び始めた翌日以降に Actions ログ「攻略手帖: dqm4 定義46件 対応づけ=…」を確認する。
+
+## 2026-12-03 追記: 幻想水滸伝 STAR LEAP に「⑥ 幻闘DIAMONDを108星だけでオート周回」を追加
+- `kouryaku/games/suikoden-star-leap.json` に phase `p6`（s601〜s613）と資料17件を追加。
+- 中心の情報源は YouTube「タラバガニ」（配布縛り＝108星だけで幻闘をフルオート）。概要欄にメンバー名が無い動画が多く、編成名は「未確認（動画内）」と書いている。
+- 文字で108星編成が確認できたのは、神ゲー攻略の異郷の戦友「無課金DIAMONDクリア編成」（リンシャンSSRを1枠含む）と、愛なき呪縛PLATINUMのタラバガニ氏の6人（雑談上手の記事）。
