@@ -170,3 +170,4 @@
 - `kouryaku/games/suikoden-star-leap.json` に phase `p6`（s601〜s613）と資料17件を追加。
 - 中心の情報源は YouTube「タラバガニ」（配布縛り＝108星だけで幻闘をフルオート）。概要欄にメンバー名が無い動画が多く、編成名は「未確認（動画内）」と書いている。
 - 文字で108星編成が確認できたのは、神ゲー攻略の異郷の戦友「無課金DIAMONDクリア編成」（リンシャンSSRを1枠含む）と、愛なき呪縛PLATINUMのタラバガニ氏の6人（雑談上手の記事）。
+- 2026-12-05: 攻略手帖（kouryaku/index.html と yotei-bounty-gear.html）のフォントを游ゴシックに変更（本人の要望）。Windowsで細く見えないよう Medium を優先し font-weight:500。iPhone等の游ゴシックがない端末はヒラギノになる。
