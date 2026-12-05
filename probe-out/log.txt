@@ -1,0 +1,26 @@
+200 517098 https://store.playstation.com/ja-jp/concept/10018081
+200 70985 https://store.playstation.com/ja-jp/pages/latest
+200 70989 https://store.playstation.com/ja-jp/pages/browse
+200 88133 https://web.np.playstation.com/api/graphql/v1/op?operationName=categoryGridRetrieve&variables=%7B%22id%22%3A%224cbf39e2-5749-4970-ba81-93a489e4570c%22%2C%22pageArgs%22%3A%7B%22size%22%3A24%2C%22offset%22%3A0%7D%2C%22sortBy%22%3A%7B%22name%22%3A%22productReleaseDate%22%2C%22isAscending%22%3Afalse%7D%2C%22filterBy%22%3A%5B%5D%2C%22facetOptions%22%3A%5B%5D%7D&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%224ce7d410a4db2c8b635a48c1dcec375906ff63b19dadd87e073f8fd0c0481d35%22%7D%7D
+200 157906 https://web.np.playstation.com/api/graphql/v1/op?operationName=categoryGridRetrieve&variables=%7B%22id%22%3A%224cbf39e2-5749-4970-ba81-93a489e4570c%22%2C%22pageArgs%22%3A%7B%22size%22%3A24%2C%22offset%22%3A0%7D%2C%22sortBy%22%3A%7B%22name%22%3A%22productReleaseDate%22%2C%22isAscending%22%3Afalse%7D%2C%22filterBy%22%3A%5B%5D%2C%22facetOptions%22%3A%5B%5D%7D&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%22257713466fc3264850aa473409a29088e3a4115e6e69e9fb3e061c8dd5b9f5c6%22%7D%7D
+js:20
+200 312739 https://static.playstation.com/wca/v2/js/ui-components.e34a2cb2ca557b1a81e1.js
+200 209841 https://static.playstation.com/wca/v2/js/telemetry.c7720fa8a3d952697814.js
+200 308029 https://static.playstation.com/wca/v2/js/network.47aeae39f76920fe8051.js
+200 20344 https://static.playstation.com/wca/v2/js/ui-framework.da2b4dfc2af257865cb3.js
+200 525633 https://static.playstation.com/wca/v2/js/common.fc7f2f1a38174bb51fc9.js
+200 8191 https://static.playstation.com/wca/v2/js/main.79ed4e54a51cf60833ba.js
+200 112541 https://store.playstation.com/_next/static/chunks/polyfills-42372ed130431b0a.js
+200 3975 https://store.playstation.com/_next/static/chunks/webpack-ec18465b95806051.js
+200 209007 https://store.playstation.com/_next/static/chunks/framework-18965f38d3621442.js
+200 144286 https://store.playstation.com/_next/static/chunks/main-be2ccbab57016a70.js
+200 1021858 https://store.playstation.com/_next/static/chunks/pages/_app-674a4b9da7376ca3.js
+200 185633 https://store.playstation.com/_next/static/chunks/223-b0a19320235f49d4.js
+200 8373 https://store.playstation.com/_next/static/chunks/461-0ae6bba4769064e0.js
+200 17009 https://store.playstation.com/_next/static/chunks/62-cd0d49ec0a1651e9.js
+200 13270 https://store.playstation.com/_next/static/chunks/752-e34a11f233a0bbcc.js
+200 910 https://store.playstation.com/_next/static/chunks/pages/%5Blocale%5D/concept/%5BconceptId%5D-2c1cd5b2243bd6eb.js
+200 1993 https://store.playstation.com/_next/static/FVSOpLvz1-Blf-KfCOJBF/_buildManifest.js
+200 77 https://store.playstation.com/_next/static/FVSOpLvz1-Blf-KfCOJBF/_ssgManifest.js
+200 1840986 https://web-commerce-anywhere.playstation.com/static/shared-nav/shared-nav.js
+200 27863 https://cdn.cookielaw.org/scripttemplates/otSDKStub.js

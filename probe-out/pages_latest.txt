@@ -1,0 +1,20 @@
+{
+ "cats": [],
+ "titles": [
+  "@sie-private/web-commerce-anywhere",
+  "embeddedcart",
+  "最新情報",
+  "特集",
+  "セール",
+  "サブスクリプション",
+  "ゲームを見る",
+  "最新情報",
+  "最新情報",
+  "特集",
+  "セール",
+  "サブスクリプション",
+  "ゲームを見る",
+  "Global Web Store",
+  "@sie-ppr-web-store/app"
+ ]
+}
