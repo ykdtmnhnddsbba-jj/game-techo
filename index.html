@@ -114,6 +114,7 @@ label.chk{display:flex;gap:6px;align-items:center;color:var(--sub);font-size:14p
 .qb.on.n{color:var(--sub);border-color:var(--line);background:var(--panel2);text-decoration:line-through}
 .qb.on.b{color:#9fe6b8;border-color:#2a5b3d;background:#15301f}
 .card.nope{opacity:.55}
+.badge.store{background:#0b3d6b;color:#cfe6ff;border:1px solid #1d5e9a}
 .badge.price{background:var(--panel2);color:var(--sub);border:1px solid var(--line)}
 .qc{display:flex;flex-direction:column;gap:7px;margin-top:2px}
 .sbs{display:flex;gap:4px}
@@ -150,7 +151,7 @@ footer{max-width:1200px;margin:0 auto;padding:0 16px 40px;color:var(--sub);font-
 </div></header>
 <main id="main"></main>
 <footer>
-  ゲームデータ: <a href="https://www.famitsu.com/schedule/ps5/" target="_blank" rel="noopener" style="color:inherit">ファミ通.com ゲーム発売日スケジュール</a>（PS5）。発売日は変更されることがあります。購入前にメーカーやPS Storeの公式情報もご確認ください。
+  ゲームデータ: <a href="https://www.famitsu.com/schedule/ps5/" target="_blank" rel="noopener" style="color:inherit">ファミ通.com ゲーム発売日スケジュール</a>（PS5）。ファミ通に載っていないゲームは PS Store（日本）の情報で補っています（「Store」の印）。発売日は変更されることがあります。購入前にメーカーやPS Storeの公式情報もご確認ください。
 </footer>
 <div id="modalRoot"></div>
 
@@ -196,7 +197,7 @@ let index=new Map();               // id(string) -> item
 function normGame(g){return{id:String(g.id),name:g.name||'',native:g.native||'',cover:g.cover||'',
   genres:g.genres||[],tags:g.tags||[],developer:g.developer||'',series:g.series||'',
   avg:g.avg||null,pop:g.pop||0,desc:(g.desc||'').slice(0,400),release:g.release||'',region:g.region||'',price:g.price||'',
-  url:g.url||'',custom:!!g.custom,plat:g.plat||''}}
+  url:g.url||'',custom:!!g.custom,plat:g.plat||'',store:g.added_by==='psstore'}}
 function rebuildIndex(){
   index=new Map();
   (GAMES.games||[]).forEach(g=>{const n=normGame(g);index.set(n.id,n)});
@@ -542,6 +543,7 @@ function renderMonth(m){
       <option value="nope" ${ui.state==='nope'?'selected':''}>興味なしのみ</option>
     </select>
     <label class="chk"><input type="checkbox" id="chkUn" ${ui.onlyUnrated?'checked':''}> 未評価のみ</label>
+    <label class="chk" title="ファミ通に載っていない、PS Storeだけで見つかったゲーム（ダウンロード専売など）"><input type="checkbox" id="chkStore" ${settings.hide_store?'':'checked'}> Store分も表示</label>
     <button class="btn" id="colBtn" title="1行に並べるゲーム数">表示: ${ui.cols}列</button>
     <button class="btn" id="reload">再読込</button>
     <span class="hint" id="dataNote"></span>
@@ -556,6 +558,7 @@ function renderMonth(m){
   $('#selM').onchange=e=>{ui.month=e.target.value==='ALL'?'ALL':+e.target.value;go()};
   $('#selSort').onchange=e=>{ui.sort=e.target.value;renderGrid()};
   $('#chkUn').onchange=e=>{ui.onlyUnrated=e.target.checked;renderGrid()};
+  $('#chkStore').onchange=e=>{settings.hide_store=!e.target.checked;saveSettings();renderGrid()};
   $('#selState').onchange=e=>{ui.state=e.target.value;renderGrid()};
   $('#colBtn').onclick=()=>{ui.cols=ui.cols===2?1:2;$('#colBtn').textContent='表示: '+ui.cols+'列';$('#grid').style.setProperty('--cols',ui.cols)};
   $('#reload').onclick=()=>loadGames();
@@ -586,11 +589,13 @@ function visibleItems(){
   const rec=new Map(items.map(it=>[it.id,recommend(it,prof)]));
   // 並びと絞り込みは「画面を開いた・読み込んだ・条件や月を変えた・検索した」ときだけ作り直す。
   // 評価やメモの操作、タブの行き来、Drive同期では、いまの並びと表示を保つ（作品が勝手に動かない）
-  const viewKey=JSON.stringify([ui.year,ui.month,ui.query,ui.sort,ui.state,ui.onlyUnrated,allGames().length,catIndex.size]);
+  const viewKey=JSON.stringify([ui.year,ui.month,ui.query,ui.sort,ui.state,ui.onlyUnrated,!!settings.hide_store,allGames().length,catIndex.size]);
   const resort=viewKey!==ui.viewKey||!ui.rank.size;
   ui.viewKey=viewKey;
   const passes=it=>{
     if(ui.onlyUnrated&&isRated(it.id))return false;
+    // Store分を隠す設定でも、検索したときと、評価・気になる・プレイ済みを付けたものは出す
+    if(settings.hide_store&&it.store&&!ui.query&&!isRated(it.id)&&!isWant(it.id)&&!isPlayed(it.id))return false;
     if(ui.state==='nope')return isNope(it.id);
     if(isNope(it.id)&&!ui.query)return false;          // 興味なしは、検索したときと「興味なしのみ」のときだけ出す
     if(ui.state==='unplayed')return !isPlayed(it.id);
@@ -646,7 +651,7 @@ function cardHtml(it,rec,prof){
       <div class="thead"><div class="tl">
       <div class="ctitle">${esc(titleOf(it))}</div>
       <div class="meta">${esc(meta)}${it.avg?` ・ ★${it.avg}`:''}</div>
-      <div class="bd"><span class="badge date ${isHintRegion(it.region)?'hint':''}" title="${esc(regionNote(it.region))}">${esc((ui.query&&it.release?it.release.slice(0,4)+'/':'')+fmtDate(it.release))}</span>${it.price?`<span class="badge price">${esc(it.price)}</span>`:''}${it.plat==='ps4'?'<span class="badge plat">PS4</span>':''}${se?`<span class="badge ser">${esc(se)}</span>`:''}</div></div>${isPlayed(it.id)?trophyChip(it.id):''}</div>
+      <div class="bd"><span class="badge date ${isHintRegion(it.region)?'hint':''}" title="${esc(regionNote(it.region))}">${esc((ui.query&&it.release?it.release.slice(0,4)+'/':'')+fmtDate(it.release))}</span>${it.price?`<span class="badge price">${esc(it.price)}</span>`:''}${it.plat==='ps4'?'<span class="badge plat">PS4</span>':''}${it.store?'<span class="badge store" title="ファミ通に載っていないゲーム（PS Storeの情報）">Store</span>':''}${se?`<span class="badge ser">${esc(se)}</span>`:''}</div></div>${isPlayed(it.id)?trophyChip(it.id):''}</div>
       ${showMatch?`<div class="reason">相性 ${rc.match}%${rc.reasons.length?'　◎ '+esc(rc.reasons.join('・')):''}</div>`:''}
       ${ctrlHtml(it.id)}
     </div></div>`;
@@ -894,7 +899,7 @@ function openModal(id){
         <p style="margin:6px 0 0"><b>${esc(fmtFull(it.release))}</b> <span class="hint">PS5${it.region?' ／ '+esc(regionNote(it.region)):''}</span></p>
         <div style="margin:8px 0">${it.genres.map(g=>`<span class="pill">${esc(g)}</span>`).join('')}${it.tags.map(t=>`<span class="pill">#${esc(t)}</span>`).join('')}</div>
         ${prof.n>=3&&rc.match!=null?`<div class="reason">相性 ${rc.match}%${rc.reasons.length?'　◎ '+esc(rc.reasons.join('・')):''}${rc.cons.length?'　△ '+esc(rc.cons.join('・')):''}</div>`:''}
-        ${it.url?`<p><a href="${esc(it.url)}" target="_blank" rel="noopener" style="color:var(--accent2)">ファミ通で開く ↗</a></p>`:''}
+        ${it.url?`<p><a href="${esc(it.url)}" target="_blank" rel="noopener" style="color:var(--accent2)">${/playstation\.com/.test(it.url)?'PS Storeで開く':'ファミ通で開く'} ↗</a></p>`:''}
       </div></div>
     <div class="mbody">
       ${it.desc?`<div class="desc">${esc(it.desc)}${it.desc.length>=400?'…':''}</div>`:''}
