@@ -2,20 +2,20 @@ name: Probe PS Store
 on:
   push:
     branches: [probe]
-    paths: ['scripts/probe-psstore.mjs', '.github/workflows/probe.yml']
+    paths: ['scripts/fetch-psstore.mjs', 'scripts/psstore-lib.mjs', '.github/workflows/probe.yml']
 permissions:
   contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node scripts/probe-psstore.mjs
+      - run: node scripts/fetch-psstore.mjs 2>&1 | tee probe-out/run.log
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add probe-out && git commit -qm "probe output" && git push origin HEAD:probe
+          git add probe-out games.json psstore-cache.json && git commit -qm "probe output" && git push origin HEAD:probe
