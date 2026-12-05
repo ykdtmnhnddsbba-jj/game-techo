@@ -11019,6 +11019,26 @@
    "added_by": "psstore"
   },
   {
+   "id": "ps-PPSA37282",
+   "name": "Light Up The Town",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/2321/0edf1752865c76a7fe1cb075c157035f0f056f31f585fa3c.png?w=400",
+   "release": "2026-12-05",
+   "region": "JP",
+   "genres": [
+    "ファミリー"
+   ],
+   "tags": [],
+   "developer": "Meadow Studios, LLC",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "ひとつずつ灯りを飾って、町に冬のよろこびを届けよう。",
+   "price": "2,530円[税込]",
+   "url": "https://store.playstation.com/ja-jp/product/UB2312-PPSA37282_00-0066213599420396",
+   "added_by": "psstore"
+  },
+  {
    "id": "ps-PPSA31608",
    "name": "Guns of Eschaton",
    "native": "",
@@ -12117,5 +12137,5 @@
    "detail_at": "2026-11-07"
   }
  ],
- "psstore_at": "2026-12-05T08:00:04.761Z"
+ "psstore_at": "2026-12-05T20:05:39.404Z"
 }
