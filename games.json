@@ -11039,6 +11039,28 @@
    "added_by": "psstore"
   },
   {
+   "id": "ps-PPSA39287",
+   "name": "Backrooms: Extractions",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/2622/9745ed67db85d4e60dd4baa0b0685a8c23126e3b19b1a441.png?w=400",
+   "release": "2026-12-06",
+   "region": "JP",
+   "genres": [
+    "アクション",
+    "ホラー",
+    "アドベンチャー"
+   ],
+   "tags": [],
+   "developer": "HEADLIGHT STUDIO SAS",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "Backrooms（バックルーム）からの脱出は誰にでも試せる。君は、あえて戻る側だ。",
+   "price": "1,210円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10020478",
+   "added_by": "psstore"
+  },
+  {
    "id": "ps-PPSA31608",
    "name": "Guns of Eschaton",
    "native": "",
@@ -12137,5 +12159,5 @@
    "detail_at": "2026-11-07"
   }
  ],
- "psstore_at": "2026-12-05T20:05:39.404Z"
+ "psstore_at": "2026-12-06T20:04:25.467Z"
 }
