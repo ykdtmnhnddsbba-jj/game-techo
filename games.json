@@ -11061,6 +11061,28 @@
    "added_by": "psstore"
   },
   {
+   "id": "ps-PPSA40815",
+   "name": "Ghost Keeper",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/2518/b51727180e119a042bcbb1b93c4f142d62c6c73522b387da.png?w=400",
+   "release": "2026-12-08",
+   "region": "JP",
+   "genres": [
+    "シミュレーション",
+    "アドベンチャー",
+    "カジュアル"
+   ],
+   "tags": [],
+   "developer": "Quest Craft S.A.",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "ゴーストキーパー（Ghost Keeper）となり、生者たちに対して幽霊の軍勢を率いよ。",
+   "price": "2,310円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10021430",
+   "added_by": "psstore"
+  },
+  {
    "id": "ps-PPSA31608",
    "name": "Guns of Eschaton",
    "native": "",
@@ -11078,6 +11100,47 @@
    "desc": "西部へ行け。この国と共に散れ。",
    "price": "4,950円[税込]",
    "url": "https://store.playstation.com/ja-jp/concept/10016017",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA40778",
+   "name": "Guns of Eschaton",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202607/0114/b1ac4a232ee4c4c2669ae0e025d87f14140a3177ea3157a9.png?w=400",
+   "release": "2026-12-08",
+   "region": "JP",
+   "genres": [
+    "シューティング"
+   ],
+   "tags": [],
+   "developer": "Eschatology Entertainment Ltd",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "西部へ行け。この国と共に散れ。",
+   "price": "4,950円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10016017",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA39917",
+   "name": "Pizza Slice",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202609/2813/2fe4765fed16aa6f6ad79980da7c28fbf498f26df44cd2c8.png?w=400",
+   "release": "2026-12-08",
+   "region": "JP",
+   "genres": [
+    "シミュレーター",
+    "カジュアル"
+   ],
+   "tags": [],
+   "developer": "Gaming Factory S.A.",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "ニューヨークの中心でピザ作りの技を極めろ！",
+   "price": "2,310円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10020838",
    "added_by": "psstore"
   },
   {
@@ -11657,6 +11720,26 @@
    "detail_at": "2026-11-07"
   },
   {
+   "id": "ps-PPSA39919",
+   "name": "ハイジがくれたものー大自然アルプスに暮らす",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/2407/9d8dab1ecc82abad14b04883d82e8cd989f69cad479b0589.png?w=400",
+   "release": "2027-01-21",
+   "region": "JP",
+   "genres": [
+    "アドベンチャー"
+   ],
+   "tags": [],
+   "developer": "Humble Reeds SARL",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "ヤギの世話をしながら村人を助ける、心温まるナラティブゲーム。",
+   "price": "1,760円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10015331",
+   "added_by": "psstore"
+  },
+  {
    "id": "71382",
    "name": "Forza Horizon 6",
    "native": "",
@@ -12159,5 +12242,5 @@
    "detail_at": "2026-11-07"
   }
  ],
- "psstore_at": "2026-12-06T20:04:25.467Z"
+ "psstore_at": "2026-12-07T20:38:21.237Z"
 }
