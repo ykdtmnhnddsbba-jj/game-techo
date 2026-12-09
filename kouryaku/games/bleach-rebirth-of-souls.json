@@ -459,6 +459,12 @@
      "t": []
     },
     {
+     "id": "s202b",
+     "text": "覚醒毀魂技1と2の出し分け：覚醒しただけの状態でR2の毀魂技を出すと『1』。覚醒中に赤い闘志ゲージ（霊子の横）をもう一度満タンにすると『SUBLIMATION』になり、それ以降の毀魂技は『2』になる。2が条件のときは、SUBLIMATIONになるまで毀魂技を使わず相手の霊子を削りすぎない（魂魄を壊しすぎると先に勝ってしまう）。闘志は何もしていないときに白のリバース（L2＋□）を繰り返すと早く溜まる。逆に1が条件なら、覚醒したらすぐ毀魂技。",
+     "t": [],
+     "warn": true
+    },
+    {
      "id": "s203",
      "text": "『◯◯で霊子を0%に』：普通の攻撃で相手の霊子を0%近くまで削ってから、指定の技でトドメ。",
      "t": []
@@ -577,7 +583,7 @@
    "steps": [
     {
      "id": "s501",
-     "text": "第五章の条件（前半）：A Warrior's Conduct＝覚醒毀魂技1で勝利／The Dying Breath, Respira＝指定のキャラが毀魂連鎖（英語版名 Kikon Channel）を使う前に相手を倒す／Water and Ice＝霊圧技2を2回当てる、覚醒毀魂技2を当てる／Grey Wolf, Red Blood, Black Garb, White Bone＝覚醒毀魂技2（破道の七十八）で勝利、カウンター。",
+     "text": "第五章の条件（前半）：A Warrior's Conduct＝覚醒毀魂技1で勝利／The Dying Breath, Respira＝指定のキャラが毀魂連鎖（英語版名 Kikon Channel）を使う前に相手を倒す／Water and Ice＝霊圧技2を2回当てる、覚醒毀魂技2を当てる（SUBLIMATIONにしてから。②の出し分け参照）／Grey Wolf, Red Blood, Black Garb, White Bone＝覚醒毀魂技2（破道の七十八）で勝利、カウンター。",
      "t": []
     },
     {
