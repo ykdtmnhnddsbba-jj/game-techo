@@ -11061,6 +11061,26 @@
    "added_by": "psstore"
   },
   {
+   "id": "ps-PPSA31825",
+   "name": "Elements Destiny",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202607/1407/0e4450d1109d43ddb0589244ee5aa428dba581636a66fb34.png?w=400",
+   "release": "2026-12-08",
+   "region": "JP",
+   "genres": [
+    "RPG"
+   ],
+   "tags": [],
+   "developer": "Deck13 Interactive GmbH",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "Elements Destinyは、ピクセル化されたレトロなビジュアルを持つ2DファンタジーRPGです。",
+   "price": "3,410円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10016160",
+   "added_by": "psstore"
+  },
+  {
    "id": "ps-PPSA40815",
    "name": "Ghost Keeper",
    "native": "",
@@ -11144,6 +11164,26 @@
    "added_by": "psstore"
   },
   {
+   "id": "ps-PPSA39585",
+   "name": "Raider Kid and the Ruby Chest",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202609/1905/76b2eb18968473cacdc34598f7408f87f78062f8a0af20f6.png?w=400",
+   "release": "2026-12-08",
+   "region": "JP",
+   "genres": [
+    "アドベンチャー"
+   ],
+   "tags": [],
+   "developer": "FINITE REFLECTION STUDIOS, LLC",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "大きなゲームがポケットに収まっていた時代へ、レイダーキッドで帰ろうぜ！",
+   "price": "1,100円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10020634",
+   "added_by": "psstore"
+  },
+  {
    "id": "72743",
    "name": "ガンズ・オブ・エスカトン",
    "native": "",
@@ -11163,6 +11203,49 @@
    "price": "4500円[税抜]",
    "url": "https://www.famitsu.com/game/title/72743/page/1",
    "detail_at": "2026-11-12"
+  },
+  {
+   "id": "ps-PPSA35897",
+   "name": "Ancestors: The Humankind Odyssey",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/img/cfn/11307gW1cnjhgdFAszm2rs0YLHovramkpQrzL_9uYnAmArPQYsV4k43fydfT_LS8Hv30eGcmvToPhFUfQ0XGmnGKghIQEPV0.png?w=400",
+   "release": "2026-12-09",
+   "region": "JP",
+   "genres": [
+    "シミュレーション",
+    "RPG"
+   ],
+   "tags": [],
+   "developer": "Fictions",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "『アンセスターズ:人類の旅』は人類の黎明期を舞台にした3人称視点のオープンワールドサバイバルゲームで、現在PlayStation 5にてプレイ可能です。 ドキュメンタリースタイルのナレーション、リッチなフォトモード、利便性の改善などの機能改善・追加が行われています。 『アンセスターズ:人類の旅』は3人称視点のオープンワールド・サバイバルゲームです。Panache Digital Gamesが手がけるこの爽快なアドベンチャーでは、プレイヤーは世界を探索し生息範囲を広め、進化して一族の血筋を次世代に継承していくことになります。 人類が知る限り最も驚異に満ちた大冒険、即ち進化の旅を体験しましょう。およそ1千万年から200万年前、新第三紀のアフリカを舞台に、誰よりも先に旅に出ましょう。ジャングルの枝から枝へと飛び移ったり、金色に輝くサバンナの草原で獲物に忍び寄ったりと、美しくも過酷な世界を探索して",
+   "price": "4,950円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/232664",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA38758",
+   "name": "闇語り FOR3ST PS4 & PS5",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202610/1516/742a18472ef3c2aaffdd8dd431ba85f3e8ba01b5de0a4941.png?w=400",
+   "release": "2026-12-09",
+   "region": "JP",
+   "genres": [
+    "ホラー",
+    "アドベンチャー",
+    "パズル"
+   ],
+   "tags": [],
+   "developer": "Eastasiasoft Limited",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "悪夢が息づく森を探索し、生き延び、脱出せよ！",
+   "price": "1,250円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10020169",
+   "added_by": "psstore"
   },
   {
    "id": "72491",
@@ -12242,5 +12325,5 @@
    "detail_at": "2026-11-07"
   }
  ],
- "psstore_at": "2026-12-07T20:38:21.237Z"
+ "psstore_at": "2026-12-09T04:07:07.800Z"
 }
