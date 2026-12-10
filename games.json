@@ -1,7 +1,7 @@
 {
  "source": "ファミ通.com",
  "platform": "PS5",
- "generated_at": "2026-12-04T20:16:19.930Z",
+ "generated_at": "2026-12-10T08:17:31.309Z",
  "window": {
   "from": "2026-10-01",
   "to": "2027-03-01"
@@ -11103,26 +11103,6 @@
    "added_by": "psstore"
   },
   {
-   "id": "ps-PPSA31608",
-   "name": "Guns of Eschaton",
-   "native": "",
-   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202607/0114/b1ac4a232ee4c4c2669ae0e025d87f14140a3177ea3157a9.png?w=400",
-   "release": "2026-12-08",
-   "region": "JP",
-   "genres": [
-    "シューティング"
-   ],
-   "tags": [],
-   "developer": "4Divinity Pte Ltd",
-   "series": "",
-   "avg": null,
-   "pop": 0,
-   "desc": "西部へ行け。この国と共に散れ。",
-   "price": "4,950円[税込]",
-   "url": "https://store.playstation.com/ja-jp/concept/10016017",
-   "added_by": "psstore"
-  },
-  {
    "id": "ps-PPSA40778",
    "name": "Guns of Eschaton",
    "native": "",
@@ -11134,6 +11114,26 @@
    ],
    "tags": [],
    "developer": "Eschatology Entertainment Ltd",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "西部へ行け。この国と共に散れ。",
+   "price": "4,950円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10016017",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA31608",
+   "name": "Guns of Eschaton",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202607/0114/b1ac4a232ee4c4c2669ae0e025d87f14140a3177ea3157a9.png?w=400",
+   "release": "2026-12-08",
+   "region": "JP",
+   "genres": [
+    "シューティング"
+   ],
+   "tags": [],
+   "developer": "4Divinity Pte Ltd",
    "series": "",
    "avg": null,
    "pop": 0,
@@ -11269,6 +11269,26 @@
    "detail_at": "2026-11-07"
   },
   {
+   "id": "ps-PPSA40849",
+   "name": "Border Town",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/1714/7e70b9d4eb4dfd53b1bbbc9ba32f871d3b9709de86fa7070.png?w=400",
+   "release": "2026-12-10",
+   "region": "JP",
+   "genres": [
+    "RPG"
+   ],
+   "tags": [],
+   "developer": "OCEAN MEDIA LLC",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "ファンタジー世界のオープンワールド・サンドボックスRPGで、Border Townにかつての栄光を取り戻せ。",
+   "price": "2,640円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10021468",
+   "added_by": "psstore"
+  },
+  {
    "id": "69535",
    "name": "Edge of Memories（エッジ オブ メモリーズ） デラックスエディション",
    "native": "",
@@ -11289,6 +11309,28 @@
    "detail_at": "2026-11-07"
   },
   {
+   "id": "ps-PPSA34286",
+   "name": "GG-Party",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202610/2222/8e0a942a5ecf5a35bb7d63257d6e51cb0f271104a4ecac91.png?w=400",
+   "release": "2026-12-10",
+   "region": "JP",
+   "genres": [
+    "ドライビング／レース",
+    "パーティー",
+    "カジュアル"
+   ],
+   "tags": [],
+   "developer": "Saman Razavi trading as GoraGames",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "最大8人で遊べるオープンワールド・パーティーゲーム――PCとのクロスプレイに対応",
+   "price": "1,430円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10016692",
+   "added_by": "psstore"
+  },
+  {
    "id": "70428",
    "name": "Hollow Knight: Silksong",
    "native": "",
@@ -11307,6 +11349,88 @@
    "price": "5000円[税抜]",
    "url": "https://www.famitsu.com/game/title/70428/page/1",
    "detail_at": "2026-11-07"
+  },
+  {
+   "id": "ps-PPSA40920",
+   "name": "I Am Cat: Vacation",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/1112/e8f66e6447512325cd66e27a7ff2ffe3b1c75c55afd63304.png?w=400",
+   "release": "2026-12-10",
+   "region": "JP",
+   "genres": [
+    "シミュレーター",
+    "その他",
+    "アドベンチャー"
+   ],
+   "tags": [],
+   "developer": "NEW FOLDER GAMES LTD",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "猫になってビーチを探検し、水中に潜って冒険を楽しもう！",
+   "price": "1,980円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10021488",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA34866",
+   "name": "Liquor Store Simulator",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202512/0411/bf1e95fa46ff12f0e013443d1ae6cc494b83a89d19ab57da.png?w=400",
+   "release": "2026-12-10",
+   "region": "JP",
+   "genres": [
+    "シミュレーター"
+   ],
+   "tags": [],
+   "developer": "PlayWay plc",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "あなた自身の酒屋を開きます！",
+   "price": "2,090円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10017862",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA37560",
+   "name": "Machine Mind",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202609/1809/d12c54ce3c56fc0456c5c461c9c28383016e9dd6906a7674.png?w=400",
+   "release": "2026-12-10",
+   "region": "JP",
+   "genres": [
+    "アクション"
+   ],
+   "tags": [],
+   "developer": "TARGEM GAMES",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "Machine Mind is an action game in a post-apocalyptic setting with elements of su",
+   "price": "3,520円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10019449",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA38586",
+   "name": "Parcel Simulator",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202609/0706/5fe7c224dfd2cdacb0df5150f3be3e032ce7ed1ff2f2ab45.png?w=400",
+   "release": "2026-12-10",
+   "region": "JP",
+   "genres": [
+    "シミュレーション"
+   ],
+   "tags": [],
+   "developer": "SURPRISE ATTACK",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "パーセルシミュレーターで小包や荷物を検査して処理しよう！",
+   "price": "2,530円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10020079",
+   "added_by": "psstore"
   },
   {
    "id": "57877",
@@ -11394,6 +11518,127 @@
    "detail_at": "2026-11-07"
   },
   {
+   "id": "ps-PPSA38049",
+   "name": "Wish Upon A Llama",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/0619/fa4ef28db5655778d1087706c04e2fbe79e147572a042954.png?w=400",
+   "release": "2026-12-10",
+   "region": "JP",
+   "genres": [
+    "RPG"
+   ],
+   "tags": [],
+   "developer": "Whitethorn Games, Inc.",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "かつてラマタウンの動物たちと人々は、調和のとれた生活を送っていましたが、その特別な絆は次第に薄れてしまいました。ラマタウンの新しい牧場主であるあなたが、この忘れ去られた絆を取り戻すのです！ウサギ、カピバラ、馬など、何世代にもわたる仲間たちを育て、彼らに愛情あふれる新しい家を見つけてあげましょう。どんなユニークな品種を発見できるでしょうか？町の人々のうち、誰と友達になり、結婚し、ひょっとしたら家族を築くことになるでしょうか？ 動物たち 愛らしい動物たちの成長する家族を世話しましょう。それぞれが独自の色、模様、性格、そして受け継がれた遺伝的特徴を持っています。赤ちゃんは両親の両方の特徴を受け継ぐため、50種類以上のユニークな品種を発見し、何世代にもわたる毛むくじゃらの友達を育てるには、慎重な交配が鍵となります！ 次のような活動を通じて、心からの愛情を注ぎ、動物たちとの絆を深めましょう： - 仲",
+   "price": "2,310円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10019163",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA40074",
+   "name": "アーケードアーカイブス2 スペースチェイサー",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/2608/0310f77074ff2cae1471d9f460ff3f2e83faf00098e1d44e.png?w=400",
+   "release": "2026-12-10",
+   "region": "JP",
+   "genres": [
+    "アクション"
+   ],
+   "tags": [],
+   "developer": "(株)ハムスター",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "「スペースチェイサー」は1979年にタイトーから発売されたアクションゲームです。 スペースシップを操作して追撃してくるミサイルを避けながら、マップ内の全てのドットを消していきましょう。 中央部分の地形を活かしてやり過ごしたり、燃料を消費して加速したりと、ミサイルを振り切ったときの醍醐味はまた格別です。 「アーケードアーカイブス」シリーズは、アーケードゲームの名作を忠実に再現することをコンセプトに開発をしています。ゲームの難易度や画面などの設定機能や、巻き戻し、連射、複数のセーブスロットなど便利な機能も実装されています。またオンラインランキングで世界中のプレイヤーとスコアを競ったりすることもできます。 「アーケードアーカイブス2」には、「アーケードアーカイブス」に収録されている「オリジナルモード」、「ハイスコアモード」、「キャラバンモード」に加え、「タイムアタックモード」が新しいモードとして",
+   "price": "1,100円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10020943",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA39344",
+   "name": "アーケードアーカイブス2 フロントライン",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/2610/ce5ec91982f7dba78bdebb449b3d650d4722be9b8f826c79.png?w=400",
+   "release": "2026-12-10",
+   "region": "JP",
+   "genres": [
+    "アクション"
+   ],
+   "tags": [],
+   "developer": "(株)ハムスター",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "「フロントライン」は1983年にタイトーから発売されたアクションゲームです。 ピストルと手榴弾を駆使して、単身で敵陣を目指して進みましょう。 戦場で登場する青色の戦車や装甲車は自軍の車両となり、乗り込んで戦うこともできます。 アーケードアーカイブス」シリーズは、アーケードゲームの名作を忠実に再現することをコンセプトに開発をしています。ゲームの難易度や画面などの設定機能や、巻き戻し、連射、複数のセーブスロットなど便利な機能も実装されています。またオンラインランキングで世界中のプレイヤーとスコアを競ったりすることもできます。 「アーケードアーカイブス2」には、「アーケードアーカイブス」に収録されている「オリジナルモード」、「ハイスコアモード」、「キャラバンモード」に加え、「タイムアタックモード」が新しいモードとして追加されています。「タイムアタックモード」は、ゲームをクリアするまでの時間を競い",
+   "price": "1,100円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10020511",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA38819",
+   "name": "ソングマスター",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202612/0401/edd7fadcbcf3d5f5831651a0389a81bc587a88df5de94552.png?w=400",
+   "release": "2026-12-10",
+   "region": "JP",
+   "genres": [
+    "RPG"
+   ],
+   "tags": [],
+   "developer": "Edia Co.,Ltd.",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "ユーリよ、自らの持つ未知の力を磨け 最高のシンガー、”ソングマスター”を目指せ！ 神々に授けられた、魔法に匹敵する力を持つ歌、聖詩歌。 それは、魔をはらう力、人の魂を導く力、重病の者を回復させる力を秘めた歌。 この聖詩歌を唄う者はシンガーと呼ばれ最高のシンガーを ソングマスターという称号で呼ばれた。 シンガー学校の校長ロビントンに育てられた孤児のユーリは、 そのシンガーとしての資質を認められソングマスターを目指して 未知の冒険に旅立つのだった。",
+   "price": "3,080円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10020197",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA38818",
+   "name": "トリネア",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202610/0703/f6a1e67513e1d39e538d90399283ca51f77e0b71c45a6a5a.png?w=400",
+   "release": "2026-12-10",
+   "region": "JP",
+   "genres": [
+    "アクション"
+   ],
+   "tags": [],
+   "developer": "Edia Co.,Ltd.",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "『混沌の魔物』復活!? 時空を越えて、狂気と混乱が世界を支配するのか!? ――暗闇の中、魔法陣から天に向けて一条の光が走る。 魔導士達の召喚の呪文は『混沌の魔物』を蘇らせた！ 魔物はその『混沌の力』で時空を越えて、破壊と混乱、 狂気の世界へと、この世を陥れていくのだった――。 しかし、魔物の出現による異変を感じ取る者達がいた。 竜少女「サラ」、伝説の英雄「ホルニッセ」、未来忍者「椋」の3人。 後に『混沌の魔物』と戦う運命を背負った者達だった。",
+   "price": "3,080円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10020196",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA38817",
+   "name": "フェーダ The Emblem of Justice",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202610/1906/e737e1db904f78cee373583bd419165799a5097a46caa558.png?w=400",
+   "release": "2026-12-10",
+   "region": "JP",
+   "genres": [
+    "RPG",
+    "アクション"
+   ],
+   "tags": [],
+   "developer": "Edia Co.,Ltd.",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "かつての千年戦争は終結し、スクーデリア大陸はバルフォモーリア帝国 元老院の精鋭コバルト・アクセレイセスの手により統治された。 しかしコバルトの武力による弾圧に先住民族たちは不満をつのらせ、 やがてアルカディア解放軍として帝国に牙を剝き始めた。 帝国軍兵士ブライアン・ステルバートはコバルトのやり方に反発し 同僚アイン、ドーラとともに脱走を計った。 この3人が後に加わることになる解放軍と帝国軍の戦いは ますます熾烈をきわめていくのだった……。",
+   "price": "3,080円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10020195",
+   "added_by": "psstore"
+  },
+  {
    "id": "70932",
    "name": "レイトン教授と蒸気の新世界",
    "native": "",
@@ -11412,6 +11657,28 @@
    "price": "7200円[税抜]",
    "url": "https://www.famitsu.com/game/title/70932/page/1",
    "detail_at": "2026-11-07"
+  },
+  {
+   "id": "ps-PPSA37593",
+   "name": "食魂徒：Blue Pieta",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202610/1408/246ff5160e74f4a5abcde1d2f222e694fc08a1522ae4966a.png?w=400",
+   "release": "2026-12-10",
+   "region": "JP",
+   "genres": [
+    "アーケード",
+    "アクション",
+    "シューティング"
+   ],
+   "tags": [],
+   "developer": "CFK Co., Ltd.",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "少女が手を差し伸べると、もう一人の少女の魂がその手を握った。",
+   "price": "5,280円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10019426",
+   "added_by": "psstore"
   },
   {
    "id": "72201",
@@ -12024,6 +12291,26 @@
    "added_by": "psstore"
   },
   {
+   "id": "55079",
+   "name": "Contraptions Collection",
+   "native": "",
+   "cover": "https://image.kagali.kgl-systems.io/item/156384/rokfGgTr?w=400&h=400&func=bound",
+   "release": "2027-02-04",
+   "region": "JP",
+   "genres": [
+    "パズル"
+   ],
+   "tags": [],
+   "developer": "Funbox Media",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "",
+   "price": "4500円[税抜]",
+   "url": "https://www.famitsu.com/game/title/55079/page/1",
+   "detail_at": "2026-12-10"
+  },
+  {
    "id": "72581",
    "name": "ロマンシング サガ3 デスティニーユナイテッド",
    "native": "",
@@ -12325,5 +12612,5 @@
    "detail_at": "2026-11-07"
   }
  ],
- "psstore_at": "2026-12-09T04:07:07.800Z"
+ "psstore_at": "2026-12-10T08:18:01.303Z"
 }
