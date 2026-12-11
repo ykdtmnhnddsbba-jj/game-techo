@@ -1,7 +1,7 @@
 {
  "source": "ファミ通.com",
  "platform": "PS5",
- "generated_at": "2026-12-10T08:17:31.309Z",
+ "generated_at": "2026-12-11T09:44:29.244Z",
  "window": {
   "from": "2026-10-01",
   "to": "2027-03-01"
@@ -11269,6 +11269,47 @@
    "detail_at": "2026-11-07"
   },
   {
+   "id": "ps-PPSA34606",
+   "name": "Agent Skunk: Stink Ops PS4 & PS5",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202610/0813/b02f31baea6ae83dd1bf179f1937469950e9accf3ff807a5.png?w=400",
+   "release": "2026-12-10",
+   "region": "JP",
+   "genres": [
+    "アドベンチャー",
+    "アクション"
+   ],
+   "tags": [],
+   "developer": "Witenovastudio OÜ",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "ガジェットを駆使するスカンクエージェントが活躍するステルスアクションアドベンチャー",
+   "price": "2,310円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10017729",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA35907",
+   "name": "Arctic Eggs",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202606/1912/d6640e74880428bcc642b88f886b60d763f52b83316f7bc7.png?w=400",
+   "release": "2026-12-10",
+   "region": "JP",
+   "genres": [
+    "アドベンチャー"
+   ],
+   "tags": [],
+   "developer": "INPLERON LTD",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "両面焼きでいつも通り",
+   "price": "1,210円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10017985",
+   "added_by": "psstore"
+  },
+  {
    "id": "ps-PPSA40849",
    "name": "Border Town",
    "native": "",
@@ -11518,6 +11559,26 @@
    "detail_at": "2026-11-07"
   },
   {
+   "id": "ps-PPSA32102",
+   "name": "Winter Resort Simulator 3",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/0209/be6302d37adf4b025d2857b97ed2f63a440a6fd5a04106a2.png?w=400",
+   "release": "2026-12-10",
+   "region": "JP",
+   "genres": [
+    "シミュレーション"
+   ],
+   "tags": [],
+   "developer": "AEROSOFT GMBH",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "あなたの山。あなたのスキーリゾート。あなたの挑戦。",
+   "price": "7,590円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10016309",
+   "added_by": "psstore"
+  },
+  {
    "id": "ps-PPSA38049",
    "name": "Wish Upon A Llama",
    "native": "",
@@ -11575,6 +11636,28 @@
    "desc": "「フロントライン」は1983年にタイトーから発売されたアクションゲームです。 ピストルと手榴弾を駆使して、単身で敵陣を目指して進みましょう。 戦場で登場する青色の戦車や装甲車は自軍の車両となり、乗り込んで戦うこともできます。 アーケードアーカイブス」シリーズは、アーケードゲームの名作を忠実に再現することをコンセプトに開発をしています。ゲームの難易度や画面などの設定機能や、巻き戻し、連射、複数のセーブスロットなど便利な機能も実装されています。またオンラインランキングで世界中のプレイヤーとスコアを競ったりすることもできます。 「アーケードアーカイブス2」には、「アーケードアーカイブス」に収録されている「オリジナルモード」、「ハイスコアモード」、「キャラバンモード」に加え、「タイムアタックモード」が新しいモードとして追加されています。「タイムアタックモード」は、ゲームをクリアするまでの時間を競い",
    "price": "1,100円[税込]",
    "url": "https://store.playstation.com/ja-jp/concept/10020511",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA28077",
+   "name": "ウィッグドアウト",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202609/2312/813039173b8645be13d3bbcdc2750f3ea506f7b42ad2f639.png?w=400",
+   "release": "2026-12-10",
+   "region": "JP",
+   "genres": [
+    "カジュアル",
+    "スポーツ",
+    "パーティー"
+   ],
+   "tags": [],
+   "developer": "Encircle Games AS",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "ハチャメチャな球技、「ウィッグド・アウト」で大混乱が待っている。ウィッグをかぶり、ライバルと対決し、おかしな道具でボールを動かして、何でもありのゲームを楽しもう！ ウィッグがぶっ飛ぶほどの大さわぎ！ 「ウィッグド・アウト」でウィッグも飛んでく大さわぎに参加しよう！ ウィッグだけじゃなくクレイジーなアイテムも相手に投げつけて、世にもめずらしいウィッグをいろいろ集め、ウィッグ投げのスキルを見せつけろ！ 気を付けよう！ 敵は対戦相手だけじゃない。はじける消火栓、ぶっ飛ぶマンホール、暴れ回るマスコットキャラクターのヤギ！ いたるところに危険がひそんでいる。 ウィッグアウトパワーを解き放て！ 最高のプレイで力を出し切り、不思議な技を目にしよう。キャラクターの特別な力でコートに大混乱を巻き起こせ！ 80種類以上のステージが登場！ – 色とりどりのテーマを味わい、さまざまなチャレンジをプレイし、豊富なア",
+   "price": "1,540円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10013912",
    "added_by": "psstore"
   },
   {
@@ -11659,26 +11742,24 @@
    "detail_at": "2026-11-07"
   },
   {
-   "id": "ps-PPSA37593",
-   "name": "食魂徒：Blue Pieta",
+   "id": "72808",
+   "name": "食魂徒： Blue Pieta",
    "native": "",
-   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202610/1408/246ff5160e74f4a5abcde1d2f222e694fc08a1522ae4966a.png?w=400",
+   "cover": "",
    "release": "2026-12-10",
    "region": "JP",
    "genres": [
-    "アーケード",
-    "アクション",
     "シューティング"
    ],
    "tags": [],
-   "developer": "CFK Co., Ltd.",
+   "developer": "CFK",
    "series": "",
    "avg": null,
    "pop": 0,
-   "desc": "少女が手を差し伸べると、もう一人の少女の魂がその手を握った。",
-   "price": "5,280円[税込]",
-   "url": "https://store.playstation.com/ja-jp/concept/10019426",
-   "added_by": "psstore"
+   "desc": "",
+   "price": "4800円[税抜]",
+   "url": "https://www.famitsu.com/game/title/72808/page/1",
+   "detail_at": "2026-12-11"
   },
   {
    "id": "72201",
@@ -11720,6 +11801,131 @@
    "price": "5000円[税抜]",
    "url": "https://www.famitsu.com/game/title/72673/page/1",
    "detail_at": "2026-11-07"
+  },
+  {
+   "id": "ps-PPSA40417",
+   "name": "Better Chaos",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202610/1211/deb249ffdc397a4c2fa840ab39e4d79f7ee9b2450de3ea3c.png?w=400",
+   "release": "2026-12-11",
+   "region": "JP",
+   "genres": [
+    "パズル"
+   ],
+   "tags": [],
+   "developer": "Exanticx Studio SAS",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "53,000点以上の商品を整理して、スーパーの混沌を秩序に変えよう。",
+   "price": "1,100円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10021076",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA40968",
+   "name": "Gloosh!",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/0812/52f727cb3099b2e3bdf0cc2da936b69f7f72096b114a92e2.png?w=400",
+   "release": "2026-12-11",
+   "region": "JP",
+   "genres": [
+    "カジュアル",
+    "ドライビング／レース"
+   ],
+   "tags": [],
+   "developer": "Cube Games",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "勢いをつけて、ベストランを収入に変えよう",
+   "price": "1,210円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10021522",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA39704",
+   "name": "Halver",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202608/2618/d788c2d1d01b67ebdde89102e2f3632c7275fea8ecb4b563.png?w=400",
+   "release": "2026-12-11",
+   "region": "JP",
+   "genres": [
+    "パズル"
+   ],
+   "tags": [],
+   "developer": "Sobaka Studio LLP",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "ブロックを半分に分け、それぞれ異なるパズルを解いてください。",
+   "price": "1,210円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10020698",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA39555",
+   "name": "I Am Jesus Christ",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202608/2713/8998970b0d19fb95b738b524a6e105bb614cff03ab5a33fe.png?w=400",
+   "release": "2026-12-11",
+   "region": "JP",
+   "genres": [
+    "シミュレーター",
+    "シミュレーション",
+    "アドベンチャー"
+   ],
+   "tags": [],
+   "developer": "PlayWay plc",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "イエスの視点を通して、福音を体験しましょう。",
+   "price": "3,190円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10020620",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA39194",
+   "name": "Plane Mechanic Simulator",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202607/1710/ff759bf8a0d50074daf6a0653832ac87944fb6df2304ea2d.png?w=400",
+   "release": "2026-12-11",
+   "region": "JP",
+   "genres": [
+    "シミュレーター",
+    "シミュレーション",
+    "アドベンチャー"
+   ],
+   "tags": [],
+   "developer": "ULTIMATE GAMES",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "第二次世界大戦の象徴的な航空機を修復しよう。",
+   "price": "2,420円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10020420",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA39136",
+   "name": "アルファディアF",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202609/0708/9ea295de8647ff1c1e5d7dfdae93b0cbb5c26b5904ea2092.png?w=400",
+   "release": "2026-12-11",
+   "region": "JP",
+   "genres": [
+    "RPG"
+   ],
+   "tags": [],
+   "developer": "KEMCO",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "神に選ばれた勇者たちのRPG",
+   "price": "1,540円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10020367",
+   "added_by": "psstore"
   },
   {
    "id": "72699",
@@ -12612,5 +12818,5 @@
    "detail_at": "2026-11-07"
   }
  ],
- "psstore_at": "2026-12-10T08:18:01.303Z"
+ "psstore_at": "2026-12-11T09:44:57.897Z"
 }
