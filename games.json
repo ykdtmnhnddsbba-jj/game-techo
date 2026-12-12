@@ -1,7 +1,7 @@
 {
  "source": "ファミ通.com",
  "platform": "PS5",
- "generated_at": "2026-12-12T10:07:46.319Z",
+ "generated_at": "2026-12-12T23:42:38.797Z",
  "window": {
   "from": "2026-10-01",
   "to": "2027-03-01"
@@ -2479,6 +2479,27 @@
    "added_by": "psn"
   },
   {
+   "id": "55916",
+   "name": "ドラゴンボール ゼノバース2",
+   "native": "",
+   "cover": "",
+   "release": "2024-05-23",
+   "region": "JP",
+   "genres": [
+    "アクション"
+   ],
+   "tags": [],
+   "developer": "バンダイナムコエンターテインメント",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "",
+   "price": "2700円[税抜]",
+   "url": "https://www.famitsu.com/game/title/55916/page/1",
+   "detail_at": "2026-12-12",
+   "added_by": "psn"
+  },
+  {
    "id": "55015",
    "name": "真・女神転生V Vengeance",
    "native": "",
@@ -2744,6 +2765,27 @@
    "price": "5000円[税抜]",
    "url": "https://www.famitsu.com/game/title/57455/page/1",
    "detail_at": "2026-11-07"
+  },
+  {
+   "id": "56693",
+   "name": "BLEACH Rebirth of Souls",
+   "native": "",
+   "cover": "",
+   "release": "2025-03-21",
+   "region": "JP",
+   "genres": [
+    "アクション"
+   ],
+   "tags": [],
+   "developer": "バンダイナムコエンターテインメント",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "",
+   "price": "7600円[税抜]",
+   "url": "https://www.famitsu.com/game/title/56693/page/1",
+   "detail_at": "2026-12-12",
+   "added_by": "psn"
   },
   {
    "id": "57359",
@@ -11928,6 +11970,27 @@
    "added_by": "psstore"
   },
   {
+   "id": "ps-PPSA41246",
+   "name": "Quanmedia Minigames: Party Collection",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202612/0120/04d4ce42ad67fa869ec8bc9bcb0f9c8f9efbd54f9f1111ff.png?w=400",
+   "release": "2026-12-13",
+   "region": "JP",
+   "genres": [
+    "パーティー",
+    "ファミリー"
+   ],
+   "tags": [],
+   "developer": "Quanmedia Sp. z o.o.",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "41種類のパーティーゲーム。PS5本体1台で、同じ部屋の最大16人が一緒に遊べる。",
+   "price": "2,970円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10021641",
+   "added_by": "psstore"
+  },
+  {
    "id": "72699",
    "name": "LUMO 2",
    "native": "",
@@ -12517,6 +12580,47 @@
    "added_by": "psstore"
   },
   {
+   "id": "55079",
+   "name": "Contraptions Collection",
+   "native": "",
+   "cover": "https://image.kagali.kgl-systems.io/item/156384/rokfGgTr?w=400&h=400&func=bound",
+   "release": "2027-02-04",
+   "region": "JP",
+   "genres": [
+    "パズル"
+   ],
+   "tags": [],
+   "developer": "Funbox Media",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "",
+   "price": "4500円[税抜]",
+   "url": "https://www.famitsu.com/game/title/55079/page/1",
+   "detail_at": "2026-12-12"
+  },
+  {
+   "id": "72802",
+   "name": "レイサラ：サミットキングダム",
+   "native": "",
+   "cover": "https://image.kagali.kgl-systems.io/item/156385/_fhOo3Mp?w=400&h=400&func=bound",
+   "release": "2027-02-04",
+   "region": "JP",
+   "genres": [
+    "シミュレーション",
+    "コンストラクション"
+   ],
+   "tags": [],
+   "developer": "Nejcraft",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "",
+   "price": "5200円[税抜]",
+   "url": "https://www.famitsu.com/game/title/72802/page/1",
+   "detail_at": "2026-12-12"
+  },
+  {
    "id": "72581",
    "name": "ロマンシング サガ3 デスティニーユナイテッド",
    "native": "",
@@ -12818,5 +12922,5 @@
    "detail_at": "2026-11-07"
   }
  ],
- "psstore_at": "2026-12-12T10:08:22.640Z"
+ "psstore_at": "2026-12-12T23:42:54.095Z"
 }
