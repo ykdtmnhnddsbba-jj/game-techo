@@ -7707,7 +7707,7 @@
    "id": "ps-PPSA40168",
    "name": "Helion Conflict",
    "native": "",
-   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/1519/d4c653082e5e3d6bb1dd7a8449aee99dc5aee67a060fe66e.png?w=400",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202612/1320/35952e3aed554e171db6e225c07424423bc7a71c4791746a.png?w=400",
    "release": "2026-11-05",
    "region": "JP",
    "genres": [
@@ -11145,26 +11145,6 @@
    "added_by": "psstore"
   },
   {
-   "id": "ps-PPSA40778",
-   "name": "Guns of Eschaton",
-   "native": "",
-   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202607/0114/b1ac4a232ee4c4c2669ae0e025d87f14140a3177ea3157a9.png?w=400",
-   "release": "2026-12-08",
-   "region": "JP",
-   "genres": [
-    "シューティング"
-   ],
-   "tags": [],
-   "developer": "Eschatology Entertainment Ltd",
-   "series": "",
-   "avg": null,
-   "pop": 0,
-   "desc": "西部へ行け。この国と共に散れ。",
-   "price": "4,950円[税込]",
-   "url": "https://store.playstation.com/ja-jp/concept/10016017",
-   "added_by": "psstore"
-  },
-  {
    "id": "ps-PPSA31608",
    "name": "Guns of Eschaton",
    "native": "",
@@ -11176,6 +11156,26 @@
    ],
    "tags": [],
    "developer": "4Divinity Pte Ltd",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "西部へ行け。この国と共に散れ。",
+   "price": "4,950円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10016017",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA40778",
+   "name": "Guns of Eschaton",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202607/0114/b1ac4a232ee4c4c2669ae0e025d87f14140a3177ea3157a9.png?w=400",
+   "release": "2026-12-08",
+   "region": "JP",
+   "genres": [
+    "シューティング"
+   ],
+   "tags": [],
+   "developer": "Eschatology Entertainment Ltd",
    "series": "",
    "avg": null,
    "pop": 0,
@@ -11988,6 +11988,48 @@
    "desc": "41種類のパーティーゲーム。PS5本体1台で、同じ部屋の最大16人が一緒に遊べる。",
    "price": "2,970円[税込]",
    "url": "https://store.playstation.com/ja-jp/concept/10021641",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA41207",
+   "name": "Shapes to Hell",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/2021/8ab5400a72188d9d7e4d31348bfdf442cbfb65c63f9b6528.png?w=400",
+   "release": "2026-12-14",
+   "region": "JP",
+   "genres": [
+    "シューティング"
+   ],
+   "tags": [],
+   "developer": "SOUZA E COSTA DESENVOLVIMENTO DE SISTEMAS LTDA",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "弾をはじき返し、ネオンに輝く幾何学の地獄の悪魔を討て。",
+   "price": "1,540円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10021715",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA40252",
+   "name": "Titanic Escape Simulator™",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202609/1818/a6ff5f74d511851d748c723a362934ac568a33091f4e3f7b.png?w=400",
+   "release": "2026-12-14",
+   "region": "JP",
+   "genres": [
+    "アドベンチャー",
+    "RPG",
+    "シミュレーション"
+   ],
+   "tags": [],
+   "developer": "Axyos Games Entertainment LLC",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "タイタニック最後の夜を生き延び、真実を解き明かし、沈みゆく船から脱出せよ",
+   "price": "3,190円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10020828",
    "added_by": "psstore"
   },
   {
@@ -12922,5 +12964,5 @@
    "detail_at": "2026-11-07"
   }
  ],
- "psstore_at": "2026-12-13T07:58:31.027Z"
+ "psstore_at": "2026-12-14T08:36:18.578Z"
 }
