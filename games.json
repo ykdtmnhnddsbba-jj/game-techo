@@ -12196,6 +12196,28 @@
    "added_by": "psstore"
   },
   {
+   "id": "ps-PPSA41320",
+   "name": "Yooka-Laylee and the Impossible Lair: Definitive Edition",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/2614/1d7afdad6e6dc2f996823780b808d91b8157d18ccfdab9ab.png?w=400",
+   "release": "2026-12-15",
+   "region": "JP",
+   "genres": [
+    "パズル",
+    "アドベンチャー",
+    "アクション"
+   ],
+   "tags": [],
+   "developer": "PLAYTONIC LTD",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "ふたつの世界を冒険しよう。インポッシブル迷宮を攻略せよ。",
+   "price": "2,860円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/234377",
+   "added_by": "psstore"
+  },
+  {
    "id": "ps-PPSA41329",
    "name": "シャドウギャングス ゼロ",
    "native": "",
@@ -12234,6 +12256,47 @@
    "desc": "ガラメカ満載、気合十分！図太いハートで銀河を冒険しよう！",
    "price": "1,100円[税込]",
    "url": "https://store.playstation.com/ja-jp/concept/10015971",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA40616",
+   "name": "Haul Yeah!",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202610/1910/016e3f6fc0ab6a4cd03a964a35a148d983d5743fbd0a9f08.png?w=400",
+   "release": "2026-12-16",
+   "region": "JP",
+   "genres": [
+    "シミュレーション",
+    "ドライビング／レース"
+   ],
+   "tags": [],
+   "developer": "Moonjump Pty Ltd",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "積んで、固定して、出発！ひとりでも、画面分割で仲間と一緒でも。",
+   "price": "2,200円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10021034",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA40456",
+   "name": "You're Nuts! — ユー・アー・ナッツ！",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/0514/0ef8c07919995a587f167045e0d1aacc5d96b5e646fa1bc7.png?w=400",
+   "release": "2026-12-16",
+   "region": "JP",
+   "genres": [
+    "パズル"
+   ],
+   "tags": [],
+   "developer": "EP Games",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "解いて、クラフトして、強化して、脱出せよ。超まったりからほぼ無理ゲーまで、難易度は自由自在。",
+   "price": "1,430円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10018500",
    "added_by": "psstore"
   },
   {
@@ -13168,5 +13231,5 @@
    "detail_at": "2026-11-07"
   }
  ],
- "psstore_at": "2026-12-15T14:40:49.991Z"
+ "psstore_at": "2026-12-15T22:51:51.592Z"
 }
