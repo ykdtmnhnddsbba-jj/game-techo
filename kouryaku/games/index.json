@@ -41,6 +41,13 @@
       "title": "ドラゴンクエストモンスターズ4 枯れ木の国のビアンカ・フローラ",
       "platform": "PS5",
       "file": "games/dqm4.json"
+    },
+    {
+      "id": "41683",
+      "slug": "void-terrarium-plus",
+      "title": "void tRrLM();++ver; //ボイド・テラリウム・プラス",
+      "platform": "PS5",
+      "file": "games/void-terrarium-plus.json"
     }
   ]
 }
