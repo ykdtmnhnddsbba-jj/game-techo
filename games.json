@@ -11991,6 +11991,26 @@
    "added_by": "psstore"
   },
   {
+   "id": "ps-PPSA34216",
+   "name": "Dome Keeper ドームキーパー",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202608/2114/879c6c477909f6c1ad40b6aec954bc6ddfa577895f8962ca.png?w=400",
+   "release": "2026-12-14",
+   "region": "JP",
+   "genres": [
+    "アクション"
+   ],
+   "tags": [],
+   "developer": "Raw Fury",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "採掘、防衛、成長",
+   "price": "1,980円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10017481",
+   "added_by": "psstore"
+  },
+  {
    "id": "ps-PPSA41207",
    "name": "Shapes to Hell",
    "native": "",
@@ -12008,6 +12028,26 @@
    "desc": "弾をはじき返し、ネオンに輝く幾何学の地獄の悪魔を討て。",
    "price": "1,540円[税込]",
    "url": "https://store.playstation.com/ja-jp/concept/10021715",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA39857",
+   "name": "STARDUST: Wish of Witch",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202609/0809/a72e0164ded2b3533b0d15c52c5dcdb0d95fcfa9e2c5484b.png?w=400",
+   "release": "2026-12-14",
+   "region": "JP",
+   "genres": [
+    "RPG"
+   ],
+   "tags": [],
+   "developer": "Silver Lining Interactive LTD",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "願いを叶える星の秘密を追い、少女「スター」と魔法使い「ユウ」の冒険に参加しましょう。",
+   "price": "2,860円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10020787",
    "added_by": "psstore"
   },
   {
@@ -12030,6 +12070,170 @@
    "desc": "タイタニック最後の夜を生き延び、真実を解き明かし、沈みゆく船から脱出せよ",
    "price": "3,190円[税込]",
    "url": "https://store.playstation.com/ja-jp/concept/10020828",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA41289",
+   "name": "Christmas Toys Restoration",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/2614/59f053ae7f1c293cf942c931457ba781294196763199bc6e.png?w=400",
+   "release": "2026-12-15",
+   "region": "JP",
+   "genres": [
+    "カジュアル",
+    "シミュレーション"
+   ],
+   "tags": [],
+   "developer": "Take IT Studio! Sp. z o.o.",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "居心地のいいクリスマス工房で、忘れられたおもちゃを修復してサンタへ届けよう。",
+   "price": "1,100円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10021781",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA38445",
+   "name": "FlatOut 4: Total Insanity VR",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202606/1121/1cd8d8b83da4b7a668ba179b2005c63e9bb94385f410119e.png?w=400",
+   "release": "2026-12-15",
+   "region": "JP",
+   "genres": [
+    "ドライビング／レース",
+    "アクション"
+   ],
+   "tags": [],
+   "developer": "Impact Reality, INC.",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "Destructive Arcade Racing",
+   "price": "3,850円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10019969",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA41052",
+   "name": "Grid & Loot",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/2215/963d7dfc7c97e8e0139b46820eb9d99045fbeba3382d9404.png?w=400",
+   "release": "2026-12-15",
+   "region": "JP",
+   "genres": [
+    "シミュレーション",
+    "RPG"
+   ],
+   "tags": [],
+   "developer": "Cube Games",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "9マス。一手一手が大切だ。",
+   "price": "1,430円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10021579",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA31925",
+   "name": "Hubert",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202603/2621/c40cd23502dbf50a1945f173ff39650c481a6412634c4725.png?w=400",
+   "release": "2026-12-15",
+   "region": "JP",
+   "genres": [
+    "アドベンチャー"
+   ],
+   "tags": [],
+   "developer": "Brocap Studio s.r.o.",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "犬の眼で世界を見よう",
+   "price": "3,080円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10015249",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA41075",
+   "name": "Mille-Feuille Stolen Harvest",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202612/0521/370c4ad8e1997aa5dab8bbdb7a36eb11c93210c131f8d40c.png?w=400",
+   "release": "2026-12-15",
+   "region": "JP",
+   "genres": [
+    "RPG"
+   ],
+   "tags": [],
+   "developer": "Leonardo Prado Cosenza trading as Synnergy Circle Games",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "世界を探索し、モンスターを倒してミルフィーユを鍛え、盗まれた作物を取り戻そう！",
+   "price": "1,100円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10021598",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA40620",
+   "name": "Rock, Paper, Rumble",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/1822/21cec906b308e34f5266fbf409f983220b103c02b6e65f59.png?w=400",
+   "release": "2026-12-15",
+   "region": "JP",
+   "genres": [
+    "シミュレーション"
+   ],
+   "tags": [],
+   "developer": "A-Z COMPUTERS",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "ライバルを読み、デッキを組み、勝利をつかめ。",
+   "price": "1,320円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10021300",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA41329",
+   "name": "シャドウギャングス ゼロ",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/2622/e96a7c24f53b8f3c500dcaa1d4b4d121994c375781b6d3e1.png?w=400",
+   "release": "2026-12-15",
+   "region": "JP",
+   "genres": [
+    "アーケード",
+    "アクション"
+   ],
+   "tags": [],
+   "developer": "JKM CORP LTD",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "ひとりでも、ふたりでも楽しめるアーケード忍者アクション",
+   "price": "2,530円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10021822",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA31556",
+   "name": "ラチェット＆クランク",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/2522/acdee5c9f1c53b20b3bd856aa2ef1fe21901b5d84ccc56c8.png?w=400",
+   "release": "2026-12-15",
+   "region": "JP",
+   "genres": [
+    "アドベンチャー"
+   ],
+   "tags": [],
+   "developer": "Sony Interactive Entertainment",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "ガラメカ満載、気合十分！図太いハートで銀河を冒険しよう！",
+   "price": "1,100円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10015971",
    "added_by": "psstore"
   },
   {
@@ -12964,5 +13168,5 @@
    "detail_at": "2026-11-07"
   }
  ],
- "psstore_at": "2026-12-14T08:36:18.578Z"
+ "psstore_at": "2026-12-15T14:40:49.991Z"
 }

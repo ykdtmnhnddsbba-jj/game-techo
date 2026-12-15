@@ -4736,6 +4736,111 @@
    "concept": "10021715",
    "desc": "弾をはじき返し、ネオンに輝く幾何学の地獄の悪魔を討て。",
    "checked": "2026-12-14"
+  },
+  "EB1267-PPSA38445_00-00000000000FO4VR": {
+   "release": "2026-12-15",
+   "genres": [
+    "ドライビング／レース",
+    "アクション"
+   ],
+   "publisher": "Impact Reality, INC.",
+   "concept": "10019969",
+   "desc": "Destructive Arcade Racing",
+   "checked": "2026-12-15"
+  },
+  "UP9000-PPSA31556_00-SCUS971990000000": {
+   "release": "2026-12-15",
+   "genres": [
+    "アドベンチャー"
+   ],
+   "publisher": "Sony Interactive Entertainment",
+   "concept": "10015971",
+   "desc": "ガラメカ満載、気合十分！図太いハートで銀河を冒険しよう！",
+   "checked": "2026-12-15"
+  },
+  "UP8255-PPSA41052_00-GRID0AND0LOOT000": {
+   "release": "2026-12-15",
+   "genres": [
+    "ストラテジー",
+    "RPG"
+   ],
+   "publisher": "Cube Games",
+   "concept": "10021579",
+   "desc": "9マス。一手一手が大切だ。",
+   "checked": "2026-12-15"
+  },
+  "UP8337-PPSA41329_00-0036266845656337": {
+   "release": "2026-12-15",
+   "genres": [
+    "アーケード",
+    "アクション"
+   ],
+   "publisher": "JKM CORP LTD",
+   "concept": "10021822",
+   "desc": "ひとりでも、ふたりでも楽しめるアーケード忍者アクション",
+   "checked": "2026-12-15"
+  },
+  "UB1712-PPSA31925_00-0575852919002799": {
+   "release": "2026-12-15",
+   "genres": [
+    "アドベンチャー"
+   ],
+   "publisher": "Brocap Studio s.r.o.",
+   "concept": "10015249",
+   "desc": "犬の眼で世界を見よう",
+   "checked": "2026-12-15"
+  },
+  "HP4772-PPSA40620_00-0811878576883840": {
+   "release": "2026-12-15",
+   "genres": [
+    "ストラテジー"
+   ],
+   "publisher": "A-Z COMPUTERS",
+   "concept": "10021300",
+   "desc": "ライバルを読み、デッキを組み、勝利をつかめ。",
+   "checked": "2026-12-15"
+  },
+  "EP6880-PPSA41289_00-0279532000354633": {
+   "release": "2026-12-15",
+   "genres": [
+    "カジュアル",
+    "カジュアル",
+    "シミュレーション"
+   ],
+   "publisher": "Take IT Studio! Sp. z o.o.",
+   "concept": "10021781",
+   "desc": "居心地のいいクリスマス工房で、忘れられたおもちゃを修復してサンタへ届けよう。",
+   "checked": "2026-12-15"
+  },
+  "HB1620-PPSA41075_00-0895363728253673": {
+   "release": "2026-12-15",
+   "genres": [
+    "RPG"
+   ],
+   "publisher": "Leonardo Prado Cosenza trading as Synnergy Circle Games",
+   "concept": "10021598",
+   "desc": "世界を探索し、モンスターを倒してミルフィーユを鍛え、盗まれた作物を取り戻そう！",
+   "checked": "2026-12-15"
+  },
+  "EP2187-PPSA34216_00-00000000000001DK": {
+   "release": "2026-12-14",
+   "genres": [
+    "アクション"
+   ],
+   "publisher": "Raw Fury",
+   "concept": "10017481",
+   "desc": "採掘、防衛、成長",
+   "checked": "2026-12-15"
+  },
+  "UB1335-PPSA39857_00-0437194406646365": {
+   "release": "2026-12-14",
+   "genres": [
+    "RPG"
+   ],
+   "publisher": "Silver Lining Interactive LTD",
+   "concept": "10020787",
+   "desc": "願いを叶える星の秘密を追い、少女「スター」と魔法使い「ユウ」の冒険に参加しましょう。",
+   "checked": "2026-12-15"
   }
  }
 }
