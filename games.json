@@ -11145,26 +11145,6 @@
    "added_by": "psstore"
   },
   {
-   "id": "ps-PPSA31608",
-   "name": "Guns of Eschaton",
-   "native": "",
-   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202607/0114/b1ac4a232ee4c4c2669ae0e025d87f14140a3177ea3157a9.png?w=400",
-   "release": "2026-12-08",
-   "region": "JP",
-   "genres": [
-    "シューティング"
-   ],
-   "tags": [],
-   "developer": "4Divinity Pte Ltd",
-   "series": "",
-   "avg": null,
-   "pop": 0,
-   "desc": "西部へ行け。この国と共に散れ。",
-   "price": "4,950円[税込]",
-   "url": "https://store.playstation.com/ja-jp/concept/10016017",
-   "added_by": "psstore"
-  },
-  {
    "id": "ps-PPSA40778",
    "name": "Guns of Eschaton",
    "native": "",
@@ -11176,6 +11156,26 @@
    ],
    "tags": [],
    "developer": "Eschatology Entertainment Ltd",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "西部へ行け。この国と共に散れ。",
+   "price": "4,950円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10016017",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA31608",
+   "name": "Guns of Eschaton",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202607/0114/b1ac4a232ee4c4c2669ae0e025d87f14140a3177ea3157a9.png?w=400",
+   "release": "2026-12-08",
+   "region": "JP",
+   "genres": [
+    "シューティング"
+   ],
+   "tags": [],
+   "developer": "4Divinity Pte Ltd",
    "series": "",
    "avg": null,
    "pop": 0,
@@ -11265,6 +11265,27 @@
    "desc": "『アンセスターズ:人類の旅』は人類の黎明期を舞台にした3人称視点のオープンワールドサバイバルゲームで、現在PlayStation 5にてプレイ可能です。 ドキュメンタリースタイルのナレーション、リッチなフォトモード、利便性の改善などの機能改善・追加が行われています。 『アンセスターズ:人類の旅』は3人称視点のオープンワールド・サバイバルゲームです。Panache Digital Gamesが手がけるこの爽快なアドベンチャーでは、プレイヤーは世界を探索し生息範囲を広め、進化して一族の血筋を次世代に継承していくことになります。 人類が知る限り最も驚異に満ちた大冒険、即ち進化の旅を体験しましょう。およそ1千万年から200万年前、新第三紀のアフリカを舞台に、誰よりも先に旅に出ましょう。ジャングルの枝から枝へと飛び移ったり、金色に輝くサバンナの草原で獲物に忍び寄ったりと、美しくも過酷な世界を探索して",
    "price": "4,950円[税込]",
    "url": "https://store.playstation.com/ja-jp/concept/232664",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA38722",
+   "name": "Don't Fret",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202606/0100/01034ebf1c9ec5a9bb9f6dc90c9b2f377735df1508773d8d.png?w=400",
+   "release": "2026-12-09",
+   "region": "JP",
+   "genres": [
+    "パズル",
+    "ホラー"
+   ],
+   "tags": [],
+   "developer": "Digital Pajamas LLC",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "張り詰めた空気と音楽の謎に包まれた世界から、君は脱出できるか？",
+   "price": "3,190円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10019201",
    "added_by": "psstore"
   },
   {
@@ -13231,5 +13252,5 @@
    "detail_at": "2026-11-07"
   }
  ],
- "psstore_at": "2026-12-15T22:51:51.592Z"
+ "psstore_at": "2026-12-16T08:56:19.631Z"
 }

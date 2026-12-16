@@ -4324,12 +4324,15 @@
    "checked": "2026-12-07"
   },
   "UB0940-PPSA38722_00-0633760046004595": {
-   "release": "",
-   "genres": [],
-   "publisher": "",
-   "concept": "",
-   "desc": "",
-   "checked": "2026-12-09"
+   "release": "2026-12-09",
+   "genres": [
+    "パズル",
+    "ホラー"
+   ],
+   "publisher": "Digital Pajamas LLC",
+   "concept": "10019201",
+   "desc": "張り詰めた空気と音楽の謎に包まれた世界から、君は脱出できるか？",
+   "checked": "2026-12-16"
   },
   "JB1538-PPSA35897_00-ANCESTORSSIEJ000": {
    "release": "2026-12-09",
