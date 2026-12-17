@@ -10470,7 +10470,7 @@
    "id": "ps-PPSA36395",
    "name": "FreeStyle Football 2",
    "native": "",
-   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202610/1908/096dc2bd1372d79a9810ae8ef81114fcbe9377fc21ad1178.png?w=400",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202612/1004/3e1e30589f80405666d2d6a701979192b6bc67702a47b3a7.png?w=400",
    "release": "2026-12-03",
    "region": "JP",
    "genres": [
@@ -11145,26 +11145,6 @@
    "added_by": "psstore"
   },
   {
-   "id": "ps-PPSA40778",
-   "name": "Guns of Eschaton",
-   "native": "",
-   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202607/0114/b1ac4a232ee4c4c2669ae0e025d87f14140a3177ea3157a9.png?w=400",
-   "release": "2026-12-08",
-   "region": "JP",
-   "genres": [
-    "シューティング"
-   ],
-   "tags": [],
-   "developer": "Eschatology Entertainment Ltd",
-   "series": "",
-   "avg": null,
-   "pop": 0,
-   "desc": "西部へ行け。この国と共に散れ。",
-   "price": "4,950円[税込]",
-   "url": "https://store.playstation.com/ja-jp/concept/10016017",
-   "added_by": "psstore"
-  },
-  {
    "id": "ps-PPSA31608",
    "name": "Guns of Eschaton",
    "native": "",
@@ -11176,6 +11156,26 @@
    ],
    "tags": [],
    "developer": "4Divinity Pte Ltd",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "西部へ行け。この国と共に散れ。",
+   "price": "4,950円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10016017",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA40778",
+   "name": "Guns of Eschaton",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202607/0114/b1ac4a232ee4c4c2669ae0e025d87f14140a3177ea3157a9.png?w=400",
+   "release": "2026-12-08",
+   "region": "JP",
+   "genres": [
+    "シューティング"
+   ],
+   "tags": [],
+   "developer": "Eschatology Entertainment Ltd",
    "series": "",
    "avg": null,
    "pop": 0,
@@ -12280,6 +12280,28 @@
    "added_by": "psstore"
   },
   {
+   "id": "ps-PPSA38083",
+   "name": "Dancin' Divas PS4 & PS5",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202610/1512/f6460d3a776f7401ea48e3992cfde3a15ca46eb4ec14156b.png?w=400",
+   "release": "2026-12-16",
+   "region": "JP",
+   "genres": [
+    "格闘",
+    "アーケード",
+    "アクション"
+   ],
+   "tags": [],
+   "developer": "Eastasiasoft Limited",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "アーケードスタイルの爽快バトルアクションで、ストリートを取り戻せ！",
+   "price": "1,900円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10019763",
+   "added_by": "psstore"
+  },
+  {
    "id": "ps-PPSA40616",
    "name": "Haul Yeah!",
    "native": "",
@@ -12766,6 +12788,147 @@
    "desc": "嘘を見抜き、手がかりを解き明かし、真犯人を追い詰めろ！",
    "price": "1,100円[税込]",
    "url": "https://store.playstation.com/ja-jp/concept/10020635",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA41368",
+   "name": "Brawlmancer",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/3012/71c953bb21592327d8ce6dac829f8136df8c602f962789d2.png?w=400",
+   "release": "2026-12-18",
+   "region": "JP",
+   "genres": [
+    "シミュレーション"
+   ],
+   "tags": [],
+   "developer": "WENDELL JANIO ANDRADE BEZERRA DESENVOLVIMENTO DE SOFTWARE LTDA",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "ドット絵のクリーチャーを集めて合体・融合させ、オートバトルを見守ろう",
+   "price": "1,100円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10021856",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-CUSA60418",
+   "name": "Comunidad de Zombis",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/1616/e2ccebcffb1035f141d0dc9a4c3dc44d37ce0455236f26ac.png?w=400",
+   "release": "2026-12-18",
+   "region": "JP",
+   "genres": [
+    "シミュレーション"
+   ],
+   "tags": [],
+   "developer": "Pigeon Games S.L.",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "あなたのマンションを守れ",
+   "price": "1,210円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10021550",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA37464",
+   "name": "Fireworks Mania",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/1222/f6e2e9d8b81ab8795941654206da44dc5e640735ae849f79.png?w=400",
+   "release": "2026-12-18",
+   "region": "JP",
+   "genres": [
+    "シミュレーション"
+   ],
+   "tags": [],
+   "developer": "Laumania ApS",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "爆発的シミュレーター",
+   "price": "1,210円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10018337",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA40140",
+   "name": "Legend of Hand",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/0603/6a001215bc832745532c35b8f2cd4b6659cf5f7a7f28f8cb.png?w=400",
+   "release": "2026-12-18",
+   "region": "JP",
+   "genres": [
+    "アドベンチャー"
+   ],
+   "tags": [],
+   "developer": "ラタライカゲームス",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "平和を取り戻すことができる伝説のグランドマスター・ハンドを探し出せ",
+   "price": "1,210円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10020993",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA33750",
+   "name": "MyRummy® 2",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/1812/18877b7d73072d28438899296ae7f31f4ec305b0667efdbe.png?w=400",
+   "release": "2026-12-18",
+   "region": "JP",
+   "genres": [
+    "カジュアル",
+    "ファミリー"
+   ],
+   "tags": [],
+   "developer": "Markt+Technik Verlag GmbH",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "並べて、組み合わせて、勝利！",
+   "price": "3,410円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10017175",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA40934",
+   "name": "Santa Claus vs Aliens",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/0715/14f4b8b30e3b09c219e27c58049b2b70098e5900e36989c3.png?w=400",
+   "release": "2026-12-18",
+   "region": "JP",
+   "genres": [
+    "シューティング"
+   ],
+   "tags": [],
+   "developer": "WENDELL JANIO ANDRADE BEZERRA DESENVOLVIMENTO DE SOFTWARE LTDA",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "『Santa Claus vs Aliens』は、サンタクロースと頼れる相棒を操作して、エイリアンの侵略からクリスマスを守るお祭り気分のシューティングゲームです。ひとりでも、友だちとのローカル協力プレイでも楽しめます。地球や宇宙空間に押し寄せる侵略者の群れを撃ち倒し、敵の攻撃をかわして、エイリアンがホリデーを台無しにする前にやっつけましょう。全36ステージと4体の強力なボスが待ち受ける、クリスマス仕立てのスピーディーなアーケードシューティングです！",
+   "price": "1,540円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10021439",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA41276",
+   "name": "Super Trix's Adventures: Heart of the Forest",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/2420/d32674046d60722cfb28d87db60d099feb0d5c638fa9b05c.png?w=400",
+   "release": "2026-12-18",
+   "region": "JP",
+   "genres": [
+    "アクション"
+   ],
+   "tags": [],
+   "developer": "Kanuni games oyun YAZILIM VE Pazarlama Ticaret limited Sirketi",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "Dash, climb, and glide with 4 forest heroes in local 1-4 player co-op action.",
+   "price": "2,310円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10021771",
    "added_by": "psstore"
   },
   {
@@ -13536,5 +13699,5 @@
    "detail_at": "2026-11-07"
   }
  ],
- "psstore_at": "2026-12-17T00:57:17.615Z"
+ "psstore_at": "2026-12-17T22:49:04.792Z"
 }

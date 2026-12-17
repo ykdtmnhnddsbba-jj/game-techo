@@ -5054,6 +5054,102 @@
    "concept": "10021152",
    "desc": "雨の廃校舎で展開される、2つの「青鬼」ストーリー",
    "checked": "2026-12-17"
+  },
+  "JP5784-PPSA40160_00-13ZTZTGAME000000": {
+   "release": "2027-01-14",
+   "genres": [
+    "アクション"
+   ],
+   "publisher": "CLOUDED LEOPARD ENTERTAINMENT INC.",
+   "concept": "10020705",
+   "desc": "十三番目の選ばれし干支となれ！ 動物の霊を宿した戦士たちが繰り広げる高速3Dアクションローグライクです。ソロプレイのほか、最大4人協力プレイにも対応しています",
+   "checked": "2026-12-17"
+  },
+  "EB2244-PPSA37464_00-0018546283492774": {
+   "release": "2026-12-18",
+   "genres": [
+    "シミュレーション"
+   ],
+   "publisher": "Laumania ApS",
+   "concept": "10018337",
+   "desc": "爆発的シミュレーター",
+   "checked": "2026-12-17"
+  },
+  "UB1503-CUSA60418_00-0883476267626294": {
+   "release": "2026-12-18",
+   "genres": [
+    "ストラテジー"
+   ],
+   "publisher": "Pigeon Games S.L.",
+   "concept": "10021550",
+   "desc": "あなたのマンションを守れ",
+   "checked": "2026-12-17"
+  },
+  "HB2875-PPSA41368_00-0156402466399787": {
+   "release": "2026-12-18",
+   "genres": [
+    "ストラテジー"
+   ],
+   "publisher": "WENDELL JANIO ANDRADE BEZERRA DESENVOLVIMENTO DE SOFTWARE LTDA",
+   "concept": "10021856",
+   "desc": "ドット絵のクリーチャーを集めて合体・融合させ、オートバトルを見守ろう",
+   "checked": "2026-12-17"
+  },
+  "EP0896-PPSA40140_00-LEGENDOFHANDRATG": {
+   "release": "2026-12-18",
+   "genres": [
+    "アドベンチャー",
+    "アドベンチャー",
+    "アドベンチャー"
+   ],
+   "publisher": "ラタライカゲームス",
+   "concept": "10020993",
+   "desc": "平和を取り戻すことができる伝説のグランドマスター・ハンドを探し出せ",
+   "checked": "2026-12-17"
+  },
+  "EP3024-PPSA33750_00-MYRUMMY2PS5EUUSB": {
+   "release": "2026-12-18",
+   "genres": [
+    "カジュアル",
+    "ファミリー",
+    "カジュアル"
+   ],
+   "publisher": "Markt+Technik Verlag GmbH",
+   "concept": "10017175",
+   "desc": "並べて、組み合わせて、勝利！",
+   "checked": "2026-12-17"
+  },
+  "HB2875-PPSA40934_00-0450358295753387": {
+   "release": "2026-12-18",
+   "genres": [
+    "シューティング"
+   ],
+   "publisher": "WENDELL JANIO ANDRADE BEZERRA DESENVOLVIMENTO DE SOFTWARE LTDA",
+   "concept": "10021439",
+   "desc": "『Santa Claus vs Aliens』は、サンタクロースと頼れる相棒を操作して、エイリアンの侵略からクリスマスを守るお祭り気分のシューティングゲームです。ひとりでも、友だちとのローカル協力プレイでも楽しめます。地球や宇宙空間に押し寄せる侵略者の群れを撃ち倒し、敵の攻撃をかわして、エイリアンがホリデーを台無しにする前にやっつけましょう。全36ステージと4体の強力なボスが待ち受ける、クリスマス仕立てのスピーディーなアーケードシューティングです！",
+   "checked": "2026-12-17"
+  },
+  "UB0111-PPSA41276_00-0199668527867212": {
+   "release": "2026-12-18",
+   "genres": [
+    "アクション"
+   ],
+   "publisher": "Kanuni games oyun YAZILIM VE Pazarlama Ticaret limited Sirketi",
+   "concept": "10021771",
+   "desc": "Dash, climb, and glide with 4 forest heroes in local 1-4 player co-op action.",
+   "checked": "2026-12-17"
+  },
+  "UP2005-PPSA38083_00-DANCINDIVAS00000": {
+   "release": "2026-12-16",
+   "genres": [
+    "格闘",
+    "アーケード",
+    "アクション"
+   ],
+   "publisher": "Eastasiasoft Limited",
+   "concept": "10019763",
+   "desc": "アーケードスタイルの爽快バトルアクションで、ストリートを取り戻せ！",
+   "checked": "2026-12-17"
   }
  }
 }
