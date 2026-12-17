@@ -12321,6 +12321,69 @@
    "added_by": "psstore"
   },
   {
+   "id": "ps-PPSA32876",
+   "name": "Crystal Project",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202603/3103/dac365a268f83d383201968cadca09b6dbf0cc554211cf6b.png?w=400",
+   "release": "2026-12-17",
+   "region": "JP",
+   "genres": [
+    "RPG"
+   ],
+   "tags": [],
+   "developer": "River Running Games Inc.",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "世界を旅してクリスタルを見つけ出し、セコイアの地に調和をもたらそう。",
+   "price": "1,430円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10016719",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA38912",
+   "name": "DFootBall - A Drone Soccer Game",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202612/0714/3ee3d381bd83df6b103d68f8183e11930cfe6bc7e41b3f97.png?w=400",
+   "release": "2026-12-17",
+   "region": "JP",
+   "genres": [
+    "スポーツ",
+    "シミュレーション",
+    "シミュレーター"
+   ],
+   "tags": [],
+   "developer": "PIXELATLANTIC ENTERTAINMENT LTD.",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "速く飛べ。激しくぶつかれ。豪快にゴールを決めろ！ 空中で激突するフルコンタクトDrone Soccer。",
+   "price": "1,870円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10020242",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA36956",
+   "name": "Dice Gambit",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202610/1211/f4d2f5f262349eb553241bb494edb496192e2faa36da615e.png?w=400",
+   "release": "2026-12-17",
+   "region": "JP",
+   "genres": [
+    "シミュレーション",
+    "RPG"
+   ],
+   "tags": [],
+   "developer": "SILESIA GAMES SP. Z O.O.",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "モンスターを狩り、婚姻で権力を拡大させ、気まぐれなダイスを手懐けろ！",
+   "price": "3,080円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10019093",
+   "added_by": "psstore"
+  },
+  {
    "id": "72699",
    "name": "LUMO 2",
    "native": "",
@@ -12401,6 +12464,87 @@
    "price": "4000円[税抜]",
    "url": "https://www.famitsu.com/game/title/68983/page/1",
    "detail_at": "2026-11-07"
+  },
+  {
+   "id": "ps-PPSA39345",
+   "name": "アーケードアーカイブス2 ラジカルラジアル",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202612/0702/6aa63a4c267fd74f99cc70ffbf4ffda6b8c3b18c0f19aeda.png?w=400",
+   "release": "2026-12-17",
+   "region": "JP",
+   "genres": [
+    "アクション"
+   ],
+   "tags": [],
+   "developer": "(株)ハムスター",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "「ラジカルラジアル」は1983年にニチブツから発売されたアクションシューティングゲームです。 タイヤ型の自機を操作しゴールを目指します。 エイリアンや敵車等が出現する危険なコースを加速や減速、ショットやジャンプ等を駆使して突破しましょう。 アーケードアーカイブス」シリーズは、アーケードゲームの名作を忠実に再現することをコンセプトに開発をしています。ゲームの難易度や画面などの設定機能や、巻き戻し、連射、複数のセーブスロットなど便利な機能も実装されています。またオンラインランキングで世界中のプレイヤーとスコアを競ったりすることもできます。 「アーケードアーカイブス2」には、「アーケードアーカイブス」に収録されている「オリジナルモード」、「ハイスコアモード」、「キャラバンモード」に加え、「タイムアタックモード」が新しいモードとして追加されています。「タイムアタックモード」は、ゲームをクリアするま",
+   "price": "1,100円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10020512",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA38075",
+   "name": "アーケードアーカイブス2 リッジレーサー2",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202612/0409/aa001387b896e247df349e8c9628639aa3e38f37c87e1cef.png?w=400",
+   "release": "2026-12-17",
+   "region": "JP",
+   "genres": [
+    "ドライビング／レース"
+   ],
+   "tags": [],
+   "developer": "(株)ハムスター",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "「リッジレーサー2」は1994年にナムコ（現：バンダイナムコエンターテインメント）から発売されたレースゲームです。 リアルな操作感が楽しめる「リッジレーサー」の続編で、車の性能が前作からパワーアップ！よりスピードアップしたレースで1位を目指しましょう。 コースの背景もリニューアルされ、夕暮れや夜などの新たな演出も追加されています。 「アーケードアーカイブス」シリーズは、アーケードゲームの名作を忠実に再現することをコンセプトに開発をしています。ゲームの難易度や画面などの設定機能や、巻き戻し、連射、複数のセーブスロットなど便利な機能も実装されています。またオンラインランキングで世界中のプレイヤーとスコアを競ったりすることもできます。 「アーケードアーカイブス2」には、「アーケードアーカイブス」に収録されている「オリジナルモード」、「ハイスコアモード」、「キャラバンモード」に加え、「タイムアタッ",
+   "price": "1,800円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10019756",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA39243",
+   "name": "アトランチスの謎",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/1809/6a54554957de9d43ad2486845a258d988ec6ee20736a8b2d.png?w=400",
+   "release": "2026-12-17",
+   "region": "JP",
+   "genres": [
+    "アクション",
+    "アドベンチャー"
+   ],
+   "tags": [],
+   "developer": "SUNSOFT",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "全100ステージの超ボリューム高難易度アクションゲーム。",
+   "price": "1,540円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10020449",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA39709",
+   "name": "いっき",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/1708/48e844e20cd12b14b8c99327ff2fe23e65060c9fc1921c15.png?w=400",
+   "release": "2026-12-17",
+   "region": "JP",
+   "genres": [
+    "アクション"
+   ],
+   "tags": [],
+   "developer": "SUNSOFT",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "たった一人で一揆！？",
+   "price": "1,540円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10020694",
+   "added_by": "psstore"
   },
   {
    "id": "72713",
@@ -12485,6 +12629,46 @@
    "detail_at": "2026-11-07"
   },
   {
+   "id": "ps-PPSA38100",
+   "name": "コンソールアーカイブス 猫侍",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202612/0705/e079af896332acf07afff5d3c17f2be2010b76de10edb5d5.png?w=400",
+   "release": "2026-12-17",
+   "region": "JP",
+   "genres": [
+    "アドベンチャー"
+   ],
+   "tags": [],
+   "developer": "(株)ハムスター",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "※ゲーム本編は国内版のみを収録しています。ゲーム中のテキストは日本語のみとなりますのでご注意ください。 ※オプションメニューやマニュアルは、日本語、英語、フランス語、ドイツ語、イタリア語、スペイン語に対応しています。 「猫侍」は、1999年にヒューマンから32ビットの家庭用ゲーム機向けに発売されました。 舞台は安永三年、江戸深川の町。 剣客集団「御神楽党」を離脱し仲間との生活を捨てた猫又・弟斬十兵衛(おとぎりじゅうべえ)として、さまざまな猫又、人間と関わりながら自由に暮らしていきましょう。 登場人（猫）物は30以上！\\t さらに、彼らに対する会話や行動しだいで生じるイベントは150種類を越えます。 しかし、このゲームは猫又として江戸の生活を楽しんでいただくことが目的の作品です。 あまり攻略にはこだわらず、自由に生きてみてください。 自由とそれに伴う孤独の果てにはたして己の居場所を見つけるこ",
+   "price": "1,200円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10019776",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA37794",
+   "name": "スーパーアラビアン",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/1909/8933be41e445036c73471e433c6f2ad1e5752730665b9259.png?w=400",
+   "release": "2026-12-17",
+   "region": "JP",
+   "genres": [
+    "アクション"
+   ],
+   "tags": [],
+   "developer": "SUNSOFT",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "1985年に発売されたSUNSOFT初の家庭用ゲーム。さらわれた王女を救うためアラビアンが旅に出るアクションゲーム。",
+   "price": "1,540円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10019595",
+   "added_by": "psstore"
+  },
+  {
    "id": "72688",
    "name": "ベホルガー2",
    "native": "",
@@ -12503,6 +12687,86 @@
    "price": "4400円[税抜]",
    "url": "https://www.famitsu.com/game/title/72688/page/1",
    "detail_at": "2026-11-07"
+  },
+  {
+   "id": "ps-PPSA39712",
+   "name": "マハラジャ",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/1805/2176d08a4256e93bfc10d189acad804e1a7f3e5021fa7be2.png?w=400",
+   "release": "2026-12-17",
+   "region": "JP",
+   "genres": [
+    "RPG"
+   ],
+   "tags": [],
+   "developer": "SUNSOFT",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "1989年に発売された、知る人ぞ知るSUNSOFTの隠れた名作アドベンチャーRPGゲーム。",
+   "price": "1,540円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10020706",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA39695",
+   "name": "青鬼 ブルーベリー温泉の怪異 Plus",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/0403/f423346cf5e357e38a5fb2e05e74208e15fcab535fa35793.png?w=400",
+   "release": "2026-12-17",
+   "region": "JP",
+   "genres": [
+    "ホラー"
+   ],
+   "tags": [],
+   "developer": "Game Studio Inc.",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "■伝説のホラーゲーム「青鬼」完全新作！ 【廃温泉で繰り広げられる新たな”青い惨劇”とは】",
+   "price": "1,320円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10020688",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA40375",
+   "name": "青鬼2",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202610/1907/4fd2846e16fbb7679bfb797cabda036fa5e4ecde13473934.png?w=400",
+   "release": "2026-12-17",
+   "region": "JP",
+   "genres": [
+    "ホラー"
+   ],
+   "tags": [],
+   "developer": "Game Studio Inc.",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "雨の廃校舎で展開される、2つの「青鬼」ストーリー",
+   "price": "1,210円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10021152",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA39586",
+   "name": "犯人を追え ─ 探偵チャーリーと復讐者サム",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202612/0211/470035ae5f5bf184270f9a62b3cb6e8dfda9a0d978e49471.png?w=400",
+   "release": "2026-12-17",
+   "region": "JP",
+   "genres": [
+    "パズル"
+   ],
+   "tags": [],
+   "developer": "4D CREATIVITY & TECHNOLOGY",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "嘘を見抜き、手がかりを解き明かし、真犯人を追い詰めろ！",
+   "price": "1,100円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10020635",
+   "added_by": "psstore"
   },
   {
    "id": "72708",
@@ -12602,6 +12866,26 @@
    "desc": "今すぐ予約しよう！",
    "price": "7,590円[税込]",
    "url": "https://store.playstation.com/ja-jp/concept/10009012",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA37827",
+   "name": "Curse of the Crimson Stag",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/1718/f10ae360b04413b3ad00f1defd66bde7e0eff0dc175f0d07.png?w=400",
+   "release": "2027-01-19",
+   "region": "JP",
+   "genres": [
+    "アドベンチャー"
+   ],
+   "tags": [],
+   "developer": "DAEDALIC ENTERTAINMENT",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "超常現象と過去の悲劇の境界が曖昧に交錯する世界を探索",
+   "price": "1,980円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10019279",
    "added_by": "psstore"
   },
   {
@@ -13252,5 +13536,5 @@
    "detail_at": "2026-11-07"
   }
  ],
- "psstore_at": "2026-12-16T08:56:19.631Z"
+ "psstore_at": "2026-12-17T00:57:17.615Z"
 }
