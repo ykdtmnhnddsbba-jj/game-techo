@@ -12831,6 +12831,48 @@
    "added_by": "psstore"
   },
   {
+   "id": "ps-PPSA35623",
+   "name": "Dimensionals",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202612/0410/2053004f33e8946e92fbc2cf33ada46a7ab52af04a81b01c.png?w=400",
+   "release": "2026-12-18",
+   "region": "JP",
+   "genres": [
+    "シミュレーション",
+    "アドベンチャー",
+    "RPG"
+   ],
+   "tags": [],
+   "developer": "TESEO Y EL MINOTAURO, S.L.U.",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "『Dimensionals』は、ヒーロー収集とチーム構築、深い戦略、ローグライクのリプレイ性が完璧に融合したゲームだ。RPGにおける最高の要素を詰め込み、退屈なレベル上げは一切存在しない。 自動生成される各プレイには、新しい装備の発見や壮大なボスとの戦い、新たなヒーローの収集、そして、何百万もの凄まじいコンボの解放が待っている。ハイテンポなアクションが満載、毎ターンが戦術的、毎バトルが戦略的、そして、毎プレイが純粋な楽しさにあふれている。 『Dimensionals』の核となるのは、シャドウ、エアー、スター、テクノなど、さまざまな次元からのヒーロー収集だ。各次元は熱意を込めて作られ、数十のカスタムアニメーション、独特の個性、ユーモラスなダイアログ、そして、クールなスキンを備えている。 ヒーローにカードを直接装備させることで、プレイヤーは従来のデッキ構築に必要な時間なしで、すぐにハイテンポで",
+   "price": "2,750円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10018335",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA40948",
+   "name": "Don't Be Afraid",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202112/0607/cyOoSdJDgeNMYc7DNqWSqBgo.png?w=400",
+   "release": "2026-12-18",
+   "region": "JP",
+   "genres": [
+    "ホラー"
+   ],
+   "tags": [],
+   "developer": "DRAGEUS GAMES S.A.",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "サイコパスに誘拐された少年の役を演じ、生存を試みましょう...",
+   "price": "1,210円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10003729",
+   "added_by": "psstore"
+  },
+  {
    "id": "ps-PPSA37464",
    "name": "Fireworks Mania",
    "native": "",
@@ -12871,6 +12913,26 @@
    "added_by": "psstore"
   },
   {
+   "id": "ps-PPSA40997",
+   "name": "Minigolf Brake!",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202612/1014/9d768cde0c2325f4fa3e7bbfc23a42d0a7c9e9c3f6d76652.png?w=400",
+   "release": "2026-12-18",
+   "region": "JP",
+   "genres": [
+    "スポーツ"
+   ],
+   "tags": [],
+   "developer": "Revulo Games sp. z o. o.",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "ミニゴルフを楽しもう！好きなときにブレーキ！",
+   "price": "1,430円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10021538",
+   "added_by": "psstore"
+  },
+  {
    "id": "ps-PPSA33750",
    "name": "MyRummy® 2",
    "native": "",
@@ -12889,6 +12951,48 @@
    "desc": "並べて、組み合わせて、勝利！",
    "price": "3,410円[税込]",
    "url": "https://store.playstation.com/ja-jp/concept/10017175",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA41466",
+   "name": "Nitro Drift Racer",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202612/1002/c2cba58cca033740ebc9a4a03d28efa5a6d53a8d2df9d6bf.png?w=400",
+   "release": "2026-12-18",
+   "region": "JP",
+   "genres": [
+    "ドライビング／レース"
+   ],
+   "tags": [],
+   "developer": "Benoit Varasse trading as Pix Arts",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "ドリフトを決め、ニトロを炸裂させ、雨や雪、嵐、そして夜を駆け抜ける8つのコースを疾走しよう。",
+   "price": "1,430円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10021936",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA40373",
+   "name": "Race Condition",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202612/0815/1faa9cd40071183b5bd54231ced2f42aa8e2cdb103ed4b31.png?w=400",
+   "release": "2026-12-18",
+   "region": "JP",
+   "genres": [
+    "シミュレーション",
+    "ドライビング／レース",
+    "アーケード"
+   ],
+   "tags": [],
+   "developer": "Q&A Sp. z o.o.",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "新人としてスタートし、表彰台で締めくくる。",
+   "price": "1,650円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10021149",
    "added_by": "psstore"
   },
   {
@@ -12929,6 +13033,151 @@
    "desc": "Dash, climb, and glide with 4 forest heroes in local 1-4 player co-op action.",
    "price": "2,310円[税込]",
    "url": "https://store.playstation.com/ja-jp/concept/10021771",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA40268",
+   "name": "The Preservation District",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202612/1004/08ce215fa76902319b95398d2a9ac57608fc035465ce46f6.png?w=400",
+   "release": "2026-12-18",
+   "region": "JP",
+   "genres": [
+    "アドベンチャー"
+   ],
+   "tags": [],
+   "developer": "Orca Games Pty Ltd",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "パズルを解け。扉を開け。",
+   "price": "1,540円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10021080",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA39770",
+   "name": "Village Merchant",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/1306/2412bc228025d407cab3938f4c510aae55c8308cc7985e00.png?w=400",
+   "release": "2026-12-18",
+   "region": "JP",
+   "genres": [
+    "シミュレーション"
+   ],
+   "tags": [],
+   "developer": "PlayWay plc",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "あなたの中世ショップ。あなたのルール。あなたの富。",
+   "price": "1,540円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10020737",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA41017",
+   "name": "Walter Walnut",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202612/0819/e503099160fc9d03ed2a290c934f149be2bba105ac301673.png?w=400",
+   "release": "2026-12-18",
+   "region": "JP",
+   "genres": [
+    "カジュアル",
+    "アドベンチャー",
+    "アクション"
+   ],
+   "tags": [],
+   "developer": "Q&A Sp. z o.o.",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "滑空して、集めて、シッポで敵をはたき飛ばせ!",
+   "price": "1,100円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10021555",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA41491",
+   "name": "Whispers of Brokenwood",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202612/1821/e9a51aa991feecd4c34b0f956f6a9917ab65bff89f495fc2.png?w=400",
+   "release": "2026-12-18",
+   "region": "JP",
+   "genres": [
+    "アドベンチャー",
+    "アクション"
+   ],
+   "tags": [],
+   "developer": "WILD SPHERE S.L.",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "砕け散った太古の森。残された最後の光の火種。",
+   "price": "1,980円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10021960",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA34984",
+   "name": "アイアンサーガVS",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202601/1605/572a3cefb329cb06ecef97d7de8f90da2327fb9e7425319d.png?w=400",
+   "release": "2026-12-18",
+   "region": "JP",
+   "genres": [
+    "格闘"
+   ],
+   "tags": [],
+   "developer": "Hangzhou Yuzun Information Technology Co., Ltd.",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "格闘ゲームの新たな伝説",
+   "price": "4,180円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10015851",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA41428",
+   "name": "City of Hunger",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202612/0917/0bfce3607af0994370409623ec2d5ae79cbe52ec22584044.png?w=400",
+   "release": "2026-12-19",
+   "region": "JP",
+   "genres": [
+    "ホラー",
+    "アクション"
+   ],
+   "tags": [],
+   "developer": "Valdir de Freitas Vicente trading as MVCAO Studios",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "無数の寄生体に支配された街で戦う、三人称視点のアクションホラー。",
+   "price": "1,650円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10021908",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA41350",
+   "name": "Haunted! But Sorted.",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/2922/32523f34390a3e74ee3347ee204341267ab70ce104f595ea.png?w=400",
+   "release": "2026-12-19",
+   "region": "JP",
+   "genres": [
+    "パズル",
+    "ホラー"
+   ],
+   "tags": [],
+   "developer": "Wellborn Creative Limited",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "墓地の売店で夜勤に入ると、スーパー経営シミュレーターは協力ホラーに一変する。ソロでも、フレンドを誘って最大3人でもプレイ可能。届いた荷物を運び込み、商品を棚に並べよう。ドアを開ける前に、防犯カメラの確認を忘れずに。",
+   "price": "2,310円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10021840",
    "added_by": "psstore"
   },
   {
@@ -13699,5 +13948,5 @@
    "detail_at": "2026-11-07"
   }
  ],
- "psstore_at": "2026-12-17T22:49:04.792Z"
+ "psstore_at": "2026-12-18T22:47:56.797Z"
 }
