@@ -13160,6 +13160,26 @@
    "added_by": "psstore"
   },
   {
+   "id": "ps-PPSA41296",
+   "name": "Gas N Cars",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202612/0109/98a003671ee401b088d77e0fbcef136ac771b8f54d332a44.png?w=400",
+   "release": "2026-12-19",
+   "region": "JP",
+   "genres": [
+    "シミュレーション"
+   ],
+   "tags": [],
+   "developer": "KALANK",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "砂漠のガソリンスタンドで、まじめに働くも大騒ぎを起こすも自由",
+   "price": "1,210円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10021765",
+   "added_by": "psstore"
+  },
+  {
    "id": "ps-PPSA41350",
    "name": "Haunted! But Sorted.",
    "native": "",
@@ -13948,5 +13968,5 @@
    "detail_at": "2026-11-07"
   }
  ],
- "psstore_at": "2026-12-18T22:47:56.797Z"
+ "psstore_at": "2026-12-19T00:03:49.170Z"
 }
