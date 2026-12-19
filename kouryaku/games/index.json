@@ -48,6 +48,13 @@
       "title": "void tRrLM();++ver; //ボイド・テラリウム・プラス",
       "platform": "PS5",
       "file": "games/void-terrarium-plus.json"
+    },
+    {
+      "id": "62676",
+      "slug": "mhs3",
+      "title": "モンスターハンターストーリーズ3 ～運命の双竜～",
+      "platform": "PS5",
+      "file": "games/mhs3.json"
     }
   ]
 }
