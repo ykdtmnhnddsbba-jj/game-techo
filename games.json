@@ -11145,26 +11145,6 @@
    "added_by": "psstore"
   },
   {
-   "id": "ps-PPSA40778",
-   "name": "Guns of Eschaton",
-   "native": "",
-   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202607/0114/b1ac4a232ee4c4c2669ae0e025d87f14140a3177ea3157a9.png?w=400",
-   "release": "2026-12-08",
-   "region": "JP",
-   "genres": [
-    "シューティング"
-   ],
-   "tags": [],
-   "developer": "Eschatology Entertainment Ltd",
-   "series": "",
-   "avg": null,
-   "pop": 0,
-   "desc": "西部へ行け。この国と共に散れ。",
-   "price": "4,950円[税込]",
-   "url": "https://store.playstation.com/ja-jp/concept/10016017",
-   "added_by": "psstore"
-  },
-  {
    "id": "ps-PPSA31608",
    "name": "Guns of Eschaton",
    "native": "",
@@ -11176,6 +11156,26 @@
    ],
    "tags": [],
    "developer": "4Divinity Pte Ltd",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "西部へ行け。この国と共に散れ。",
+   "price": "4,950円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10016017",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA40778",
+   "name": "Guns of Eschaton",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202607/0114/b1ac4a232ee4c4c2669ae0e025d87f14140a3177ea3157a9.png?w=400",
+   "release": "2026-12-08",
+   "region": "JP",
+   "genres": [
+    "シューティング"
+   ],
+   "tags": [],
+   "developer": "Eschatology Entertainment Ltd",
    "series": "",
    "avg": null,
    "pop": 0,
@@ -11924,6 +11924,26 @@
    "desc": "ブロックを半分に分け、それぞれ異なるパズルを解いてください。",
    "price": "1,210円[税込]",
    "url": "https://store.playstation.com/ja-jp/concept/10020698",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA41218",
+   "name": "Hell Village: A Horror Story",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/3013/5590bffd42d6dd437c23c317532772f76abbccb8c5922160.png?w=400",
+   "release": "2026-12-11",
+   "region": "JP",
+   "genres": [
+    "ホラー"
+   ],
+   "tags": [],
+   "developer": "Benoit Varasse trading as Pix Arts",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "あなたの車は、最悪の町で動かなくなってしまった。身を隠し、物資を漁り、仮面の殺人鬼とその犬たちから生き延びて、無事に脱出せよ。",
+   "price": "1,540円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10021729",
    "added_by": "psstore"
   },
   {
@@ -13201,6 +13221,27 @@
    "added_by": "psstore"
   },
   {
+   "id": "ps-PPSA41490",
+   "name": "DungeonBox",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202612/0821/65e702b244cc72145dc79a2ddbbe038d524f3af0fa9aa11a.png?w=400",
+   "release": "2026-12-21",
+   "region": "JP",
+   "genres": [
+    "RPG",
+    "パーティー"
+   ],
+   "tags": [],
+   "developer": "Foxtail Games LLC",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "スマホがコントローラーに。最大8人で遊べるファンタジーパーティーゲーム！",
+   "price": "2,970円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10020780",
+   "added_by": "psstore"
+  },
+  {
    "id": "72708",
    "name": "13Z -十三座戦記-",
    "native": "",
@@ -13968,5 +14009,5 @@
    "detail_at": "2026-11-07"
   }
  ],
- "psstore_at": "2026-12-19T22:09:00.166Z"
+ "psstore_at": "2026-12-20T22:23:59.156Z"
 }
