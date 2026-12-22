@@ -13221,6 +13221,28 @@
    "added_by": "psstore"
   },
   {
+   "id": "ps-PPSA35920",
+   "name": "Cast n Chill",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202610/0210/3a20610b427b209d89f2a9ee13bda9074f48053695f57b72.png?w=400",
+   "release": "2026-12-21",
+   "region": "JP",
+   "genres": [
+    "スポーツ",
+    "シミュレーション",
+    "ファミリー"
+   ],
+   "tags": [],
+   "developer": "Wombat Brawler Pty Ltd",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "「Cast n Chill」は、美しい湖や川、海を自分のペースで探索する、リラックスできる魚釣りゲームです。",
+   "price": "1,870円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10018507",
+   "added_by": "psstore"
+  },
+  {
    "id": "ps-PPSA41490",
    "name": "DungeonBox",
    "native": "",
@@ -13436,7 +13458,7 @@
     "アドベンチャー"
    ],
    "tags": [],
-   "developer": "Humble Reeds SARL",
+   "developer": "Rainy Frog Co. Ltd",
    "series": "",
    "avg": null,
    "pop": 0,
@@ -14009,5 +14031,5 @@
    "detail_at": "2026-11-07"
   }
  ],
- "psstore_at": "2026-12-20T22:23:59.156Z"
+ "psstore_at": "2026-12-22T01:25:35.121Z"
 }
