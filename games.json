@@ -11145,26 +11145,6 @@
    "added_by": "psstore"
   },
   {
-   "id": "ps-PPSA31608",
-   "name": "Guns of Eschaton",
-   "native": "",
-   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202607/0114/b1ac4a232ee4c4c2669ae0e025d87f14140a3177ea3157a9.png?w=400",
-   "release": "2026-12-08",
-   "region": "JP",
-   "genres": [
-    "シューティング"
-   ],
-   "tags": [],
-   "developer": "4Divinity Pte Ltd",
-   "series": "",
-   "avg": null,
-   "pop": 0,
-   "desc": "西部へ行け。この国と共に散れ。",
-   "price": "4,950円[税込]",
-   "url": "https://store.playstation.com/ja-jp/concept/10016017",
-   "added_by": "psstore"
-  },
-  {
    "id": "ps-PPSA40778",
    "name": "Guns of Eschaton",
    "native": "",
@@ -11176,6 +11156,26 @@
    ],
    "tags": [],
    "developer": "Eschatology Entertainment Ltd",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "西部へ行け。この国と共に散れ。",
+   "price": "4,950円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10016017",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA31608",
+   "name": "Guns of Eschaton",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202607/0114/b1ac4a232ee4c4c2669ae0e025d87f14140a3177ea3157a9.png?w=400",
+   "release": "2026-12-08",
+   "region": "JP",
+   "genres": [
+    "シューティング"
+   ],
+   "tags": [],
+   "developer": "4Divinity Pte Ltd",
    "series": "",
    "avg": null,
    "pop": 0,
@@ -13264,6 +13264,48 @@
    "added_by": "psstore"
   },
   {
+   "id": "ps-PPSA39221",
+   "name": "Merge Match March PS4 & PS5",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202610/2609/eaaca590bcc54856b2fd8e638f59164a0bd65c71a6af5246.png?w=400",
+   "release": "2026-12-23",
+   "region": "JP",
+   "genres": [
+    "アクション",
+    "RPG",
+    "パズル"
+   ],
+   "tags": [],
+   "developer": "Eastasiasoft Limited",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "パズル×RPGの新感覚アドベンチャー！ユニットをマージし、武器を揃えて部隊を強化せよ！",
+   "price": "1,499円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10020436",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA40075",
+   "name": "Thunder Spikes Volleyball",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202612/0920/589c1d3be78df31deed58b1984f1d2cf727a7e0895809a97.png?w=400",
+   "release": "2026-12-23",
+   "region": "JP",
+   "genres": [
+    "スポーツ"
+   ],
+   "tags": [],
+   "developer": "Thunder Bros Srl",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "2Dだからこそ、バレーボールが躍動する",
+   "price": "2,310円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10020941",
+   "added_by": "psstore"
+  },
+  {
    "id": "72708",
    "name": "13Z -十三座戦記-",
    "native": "",
@@ -14031,5 +14073,5 @@
    "detail_at": "2026-11-07"
   }
  ],
- "psstore_at": "2026-12-22T01:25:35.121Z"
+ "psstore_at": "2026-12-22T23:50:18.286Z"
 }

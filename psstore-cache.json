@@ -5321,6 +5321,28 @@
    "concept": "10018507",
    "desc": "「Cast n Chill」は、美しい湖や川、海を自分のペースで探索する、リラックスできる魚釣りゲームです。",
    "checked": "2026-12-22"
+  },
+  "UP2005-PPSA39221_00-MERGEMATCHMARCH0": {
+   "release": "2026-12-23",
+   "genres": [
+    "アクション",
+    "RPG",
+    "パズル"
+   ],
+   "publisher": "Eastasiasoft Limited",
+   "concept": "10020436",
+   "desc": "パズル×RPGの新感覚アドベンチャー！ユニットをマージし、武器を揃えて部隊を強化せよ！",
+   "checked": "2026-12-22"
+  },
+  "UB2808-PPSA40075_00-0203582664138810": {
+   "release": "2026-12-23",
+   "genres": [
+    "スポーツ"
+   ],
+   "publisher": "Thunder Bros Srl",
+   "concept": "10020941",
+   "desc": "2Dだからこそ、バレーボールが躍動する",
+   "checked": "2026-12-22"
   }
  }
 }
