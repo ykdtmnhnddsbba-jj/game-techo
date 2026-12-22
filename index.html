@@ -155,7 +155,7 @@ footer{max-width:1200px;margin:0 auto;padding:0 16px 40px;color:var(--sub);font-
 </footer>
 <div id="modalRoot"></div>
 
-<script src="../portal/lib/techo-google.js"></script>
+<script src="../portal/lib/techo-google.js?v=2"></script>
 <script>
 'use strict';
 /* =============== utils =============== */
@@ -441,26 +441,24 @@ function gLoad(scope){const t=GA&&GA.token(scope);gToken=t?t.t:null;gExp=t?t.e:0
 gLoad();
 function gRedirect(prompt,scope){if(!GA)throw new Error(gAuthMsg||'共通ファイルを読み込めませんでした');return GA.redirect(prompt,scope||G_SCOPE)}
 async function driveAuth(interactive){
-  if(gLoad())return;                                   // ほかの手帖でログイン済みなら、そのトークンを使う
+  if(GA&&await GA.ensure(interactive)){gLoad();return}  // 切れていれば画面を動かさずに取り直す。ほかの手帖でログイン済みなら、そのトークンを使う
   if(!String(settings.google_client_id||'').trim())throw new Error('Google クライアントIDが未設定です（設定タブ）');
+  if(interactive&&navigator.onLine===false)throw new Error('いまは通信できません。変更はこの端末に残り、つながったら自動で同期します');
   if(interactive)return gRedirect('');
   throw new Error('再接続が必要です');
 }
-/* 起動時：トークンがあれば同期、無ければ1回だけ無言で再認証を試す（ループ防止つき） */
+/* 起動時：つないであれば同期する。トークンの取り直しと、開いている間の見回りは共通ファイルがする */
 function gStartup(){
   if(gAuthMsg){const m=gAuthMsg;gAuthMsg='';setTimeout(()=>toast(m,6000),400)}
   if(!settings.google_client_id||!GA)return;
-  if(gToken){driveSync(false);return}
-  if(!settings.drive_linked)return;
-  if(!GA.silentOk()){setSync('need');return}
-  gRedirect('none');
+  GA.boot(()=>settings.drive_linked,()=>driveSync(false));
 }
-window.addEventListener('pageshow',e=>{if(e.persisted){syncing=false;setSync('need')}});
+window.addEventListener('pageshow',e=>{if(e.persisted){syncing=false;if(settings.drive_linked)driveSync(false)}});
 const gFetch=(url,opt={})=>GA.fetch(url,opt);
 async function driveSync(interactive){
   if(syncing)return;syncing=true;setSync('busy');
   try{
-    if(!gToken||Date.now()>gExp-60000)await driveAuth(interactive);
+    await driveAuth(interactive);
     let remoteChanged=false;
     const id=await GA.syncFile(DRIVE_NAME,driveFileId,async remote=>{
       const before={r:db.ratings,c:db.custom_games};
@@ -475,17 +473,17 @@ async function driveSync(interactive){
       toast('他の端末の変更を反映しました（並びは再読込・条件変更のときに更新）');
     }
     return true;
-  }catch(e){if(e&&e.forget)driveFileId=null;setSync(interactive?'bad':'need');if(interactive)toast(e.message,5000);console.warn(e);return false}
+  }catch(e){if(e&&e.forget)driveFileId=null;setSync(interactive?'bad':GA?GA.failState(e):'need');if(interactive)toast(e.message,5000);console.warn(e);return false}
   finally{syncing=false}
 }
 function scheduleSync(){
   if(!settings.drive_linked)return;
   setSync('dirty');clearTimeout(syncTimer);
-  syncTimer=setTimeout(()=>{
-    if(gLoad()&&Date.now()<gExp-60000)driveSync(false);else setSync('need');
-  },2500);
+  const go=()=>{if(syncing){syncTimer=setTimeout(go,1000);return}driveSync(false)};   // 送っている間の変更は、終わってから送る
+  syncTimer=setTimeout(go,2500);
 }
 function setSync(s){
+  if(GA)GA.note(s);
   syncState=s;const c=$('#syncChip');
   const map={off:['☁ Drive未連携',''],need:['☁ 要再接続（クリック）','bad'],ok:['☁ 同期済み','ok'],dirty:['☁ 未同期…','bad'],busy:['☁ 同期中…',''],bad:['☁ 同期エラー（クリック）','bad']};
   const [t,cls]=map[s]||map.off;c.textContent=t;c.className='chip '+cls;
