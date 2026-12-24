@@ -13429,6 +13429,47 @@
    "added_by": "psstore"
   },
   {
+   "id": "ps-PPSA40401",
+   "name": "Lumi: 霧の中の猫",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/2212/eeb6c2c8aca94a463c3da1254b0e2950e5374e5f0a2b1d19.png?w=400",
+   "release": "2026-12-25",
+   "region": "JP",
+   "genres": [
+    "アクション",
+    "アドベンチャー"
+   ],
+   "tags": [],
+   "developer": "COMMANDO PANDA  SP. Z O.O.",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "君の村は今、静まり返っている。でも、幽霊たちにはまだ語りたい物語がある。",
+   "price": "2,640円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10021161",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA40779",
+   "name": "ドクター・ストレンジ・ダック",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/1121/d38a109ce39d17a465ed5c96a34e288ff9534fd41129ad8c.png?w=400",
+   "release": "2026-12-25",
+   "region": "JP",
+   "genres": [
+    "アドベンチャー"
+   ],
+   "tags": [],
+   "developer": "Cascadia Games LLC",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "真夜中の闇の中、魔法のアヒルが街の安全を守っている。",
+   "price": "1,430円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10021413",
+   "added_by": "psstore"
+  },
+  {
    "id": "72708",
    "name": "13Z -十三座戦記-",
    "native": "",
@@ -14218,5 +14259,5 @@
    "detail_at": "2026-11-07"
   }
  ],
- "psstore_at": "2026-12-23T23:44:09.767Z"
+ "psstore_at": "2026-12-24T23:28:01.627Z"
 }
