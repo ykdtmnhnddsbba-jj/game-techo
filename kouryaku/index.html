@@ -59,6 +59,11 @@ details.tip>summary{cursor:pointer;color:var(--accent);font-size:13px;margin-top
 details.tip>div{font-size:13.5px;margin-top:3px}
 .btn{font:inherit;padding:7px 14px;border:1px solid var(--accent);background:var(--card);color:var(--accent);border-radius:8px;cursor:pointer;margin:4px 6px 4px 0}
 .btn.pri{background:var(--accent);color:#fff}
+.kd{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:0 6px;margin-right:6px;border:1px solid var(--line);color:var(--sub);text-decoration:none}
+.kd.story{border-color:var(--accent);color:var(--accent)}.kd.boss{background:var(--accent);border-color:var(--accent);color:var(--card)}
+.kd.now{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}.kd.prep,.kd.check{background:var(--warn-bg);border-color:var(--warn);color:var(--warn)}
+details.more>summary{cursor:pointer;color:var(--accent);font-size:13px;margin-top:4px}
+details.more ul{padding-left:18px;margin:4px 0;font-size:13.5px}
 .btn.dng{border-color:var(--warn);color:var(--warn)}
 .small{font-size:12.5px;color:var(--sub)}
 ul.cv{padding-left:18px;margin:6px 0}
@@ -95,6 +100,7 @@ a{color:var(--accent)}
 var KEY = 'kouryaku.v1';          // 他サイトと localStorage を共有しても衝突しないよう固有の接頭辞
 var GRADE = {platinum:'プラチナ', gold:'ゴールド', silver:'シルバー', bronze:'ブロンズ'};
 var ROUTE_LABEL = {all:'共通', L:'Lルート', C:'Cルート', N:'Nルート', CN:'C/Nルート'};
+var KIND = {story:'本筋', boss:'ボス', now:'今やると得', side:'寄り道', prep:'準備', habit:'習慣', check:'チェック'};   // steps[].k（省略可）
 var game = null, manifest = null, tab = 'chart';
 var psn = {at:null, earned:{}, how:''};   // PSNから自動取得した取得済み（psn-earned.json）
 var filt = {grade:'', route:'', cat:'', status:'todo', miss:false};
@@ -160,7 +166,7 @@ function stepDone(id){ return !!gs().steps[id] || stepAuto(stepObj(id)); }
 function firstTodoStep(){
   for (var i=0;i<game.phases.length;i++){
     var st = game.phases[i].steps;
-    for (var j=0;j<st.length;j++) if (!stepDone(st[j].id)) return {phase:game.phases[i], step:st[j]};
+    for (var j=0;j<st.length;j++) if (st[j].k!=='habit' && !stepDone(st[j].id)) return {phase:game.phases[i], step:st[j]};
   }
   return null;
 }
@@ -173,11 +179,16 @@ function chipHtml(ids){
     return '<span class="chip' + (isGot(id) ? ' got' : '') + '" data-goto="' + id + '"><span class="g ' + t.grade + '">' + GRADE[t.grade][0] + '</span>' + esc(tName(t)) + '</span>';
   }).join('') + '</div>';
 }
+function kindHtml(s){ return s.k && KIND[s.k] ? '<span class="kd ' + s.k + '">' + KIND[s.k] + '</span>' : ''; }
+function moreHtml(s){ // 折りたたみの詳しい説明（steps[].d / dl）
+  if (!s.d || !s.d.length) return '';
+  return '<details class="more" data-more="' + s.id + '"><summary>' + esc(s.dl || 'くわしく見る') + '</summary><ul>' + s.d.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></details>';
+}
 function renderChart(){
   var nx = firstTodoStep();
   var h = '';
   if (nx){
-    h += '<div class="card next"><b>次にやること</b><div style="margin-top:4px">' + esc(nx.step.text) + '</div>' + chipHtml(nx.step.t) + '<div class="small" style="margin-top:4px">（' + esc(nx.phase.title) + '）</div></div>';
+    h += '<div class="card next"><b>次にやること</b><div style="margin-top:4px">' + kindHtml(nx.step) + esc(nx.step.text) + '</div>' + chipHtml(nx.step.t) + '<div class="small" style="margin-top:4px">（' + esc(nx.phase.title) + '）</div></div>';
   } else {
     h += '<div class="card next"><b>チャートはすべて完了しました。</b>' + (hasTrophies() ? ' 「トロフィー」タブで未取得を確認しましょう。' : '') + '</div>';
   }
@@ -187,8 +198,9 @@ function renderChart(){
     h += '<details class="card phase" data-ph="' + p.id + '"' + (open ? ' open' : '') + '><summary><span>' + esc(p.title) + '</span><span class="cnt">' + done + '/' + p.steps.length + '</span></summary>';
     h += '<div class="sum">' + esc(p.summary) + '</div>';
     p.steps.forEach(function(s){
-      h += '<div class="step' + (stepDone(s.id) ? ' done' : '') + (s.warn ? ' warn' : '') + '"><input type="checkbox" data-step="' + s.id + '"' + (stepDone(s.id) ? ' checked' : '') + (stepAuto(s) ? ' disabled title="PSNの取得状況から自動で完了"' : '') + ' aria-label="完了"><div style="flex:1"><div class="tx">' + esc(s.text) + '</div>' + chipHtml(s.t) + '</div></div>';
+      h += '<div class="step' + (stepDone(s.id) ? ' done' : '') + (s.warn ? ' warn' : '') + '"><input type="checkbox" data-step="' + s.id + '"' + (stepDone(s.id) ? ' checked' : '') + (stepAuto(s) ? ' disabled title="PSNの取得状況から自動で完了"' : '') + ' aria-label="完了"><div style="flex:1"><div class="tx">' + kindHtml(s) + esc(s.text) + '</div>' + moreHtml(s) + chipHtml(s.t) + '</div></div>';
     });
+    if (done < p.steps.length) h += '<button class="btn" data-allph="' + p.id + '">この章を全部済みにする</button>';
     h += '</details>';
   });
   return h;
@@ -299,6 +311,14 @@ function render(){
   renderProgress();
   Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function(b){ b.classList.toggle('on', b.getAttribute('data-tab')===tab); });
 }
+function renderKeep(){ // 開いている章・詳しい説明とスクロール位置を保ったまま描き直す
+  var sel = 'details[data-ph],details[data-more]', y = window.scrollY;
+  function key(d){ return d.getAttribute('data-ph') || 'm:' + d.getAttribute('data-more'); }
+  var open = {}; Array.prototype.forEach.call(document.querySelectorAll(sel), function(d){ if (d.open) open[key(d)] = true; });
+  render();
+  Array.prototype.forEach.call(document.querySelectorAll(sel), function(d){ if (open[key(d)]) d.open = true; });
+  window.scrollTo(0, y);
+}
 document.getElementById('tabs').addEventListener('click', function(e){
   var b = e.target.closest('button[data-tab]'); if (!b) return;
   tab = b.getAttribute('data-tab'); render(); window.scrollTo(0,0);
@@ -309,9 +329,7 @@ document.getElementById('main').addEventListener('change', function(e){
     var id = el.getAttribute('data-step');
     if (el.checked) gs().steps[id] = true; else delete gs().steps[id];
     saveDB();
-    var openIds = Array.prototype.map.call(document.querySelectorAll('details.phase[open]'), function(d){return d.getAttribute('data-ph')});
-    render();
-    openIds.forEach(function(pid){ var d=document.querySelector('details.phase[data-ph="'+pid+'"]'); if(d) d.open=true; });
+    renderKeep();
   } else if (el.hasAttribute('data-tr')){
     setGot(el.getAttribute('data-tr'), el.checked);
     var scroll = window.scrollY; render(); window.scrollTo(0, scroll);
@@ -347,6 +365,12 @@ document.getElementById('main').addEventListener('click', function(e){
     tab = 'trophy'; filt = {grade:'', route:'', cat:'', status:'', miss:false}; render();
     var el = document.getElementById('tr-' + id); if (el){ el.scrollIntoView({block:'center'}); el.style.outline='2px solid var(--accent)'; }
     return;
+  }
+  var ap = t.closest('button[data-allph]');
+  if (ap){
+    var ph = game.phases.find(function(p){ return p.id===ap.getAttribute('data-allph'); });
+    ph.steps.forEach(function(s){ gs().steps[s.id] = true; });
+    saveDB(); renderKeep(); toast('この章を済みにしました'); return;
   }
   var fb = t.closest('button[data-f]');
   if (fb){
