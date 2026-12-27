@@ -62,6 +62,8 @@ details.tip>div{font-size:13.5px;margin-top:3px}
 .kd{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:0 6px;margin-right:6px;border:1px solid var(--line);color:var(--sub);text-decoration:none}
 .kd.story{border-color:var(--accent);color:var(--accent)}.kd.boss{background:var(--accent);border-color:var(--accent);color:var(--card)}
 .kd.now{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}.kd.prep,.kd.check{background:var(--warn-bg);border-color:var(--warn);color:var(--warn)}
+.kd.pig{background:#a8456b;border-color:#a8456b;color:#fff}
+.cnt2{display:inline-block;font-size:13px;font-weight:700;background:var(--ok-bg);color:var(--ok);border-radius:6px;padding:1px 8px;margin-top:4px}
 details.more>summary{cursor:pointer;color:var(--accent);font-size:13px;margin-top:4px}
 details.more ul{padding-left:18px;margin:4px 0;font-size:13.5px}
 .bs{font-size:13.5px;border-left:3px solid var(--line);padding-left:10px;margin:4px 0}
@@ -108,7 +110,7 @@ a{color:var(--accent)}
 var KEY = 'kouryaku.v1';          // 他サイトと localStorage を共有しても衝突しないよう固有の接頭辞
 var GRADE = {platinum:'プラチナ', gold:'ゴールド', silver:'シルバー', bronze:'ブロンズ'};
 var ROUTE_LABEL = {all:'共通', L:'Lルート', C:'Cルート', N:'Nルート', CN:'C/Nルート'};
-var KIND = {story:'本筋', boss:'ボス', now:'今やると得', side:'寄り道', prep:'準備', habit:'習慣', check:'チェック'};   // steps[].k（省略可）
+var KIND = {story:'本筋', boss:'ボス', now:'今やると得', side:'寄り道', prep:'準備', habit:'習慣', check:'チェック', pig:'プーギー'};   // steps[].k（省略可）
 var game = null, manifest = null, tab = 'chart';
 var psn = {at:null, earned:{}, how:''};   // PSNから自動取得した取得済み（psn-earned.json）
 var filt = {grade:'', route:'', cat:'', status:'todo', miss:false};
@@ -187,6 +189,7 @@ function chipHtml(ids){
     return '<span class="chip' + (isGot(id) ? ' got' : '') + '" data-goto="' + id + '"><span class="g ' + t.grade + '">' + GRADE[t.grade][0] + '</span>' + esc(tName(t)) + '</span>';
   }).join('') + '</div>';
 }
+function cntHtml(s){ return s.cnt ? '<div class="cnt2">' + esc(s.cnt) + '</div>' : ''; }   // 「ここまでで何匹」の目安（steps[].cnt）
 function kindHtml(s){ return s.k && KIND[s.k] ? '<span class="kd ' + s.k + '">' + KIND[s.k] + '</span>' : ''; }
 function moreHtml(s){ // 折りたたみの詳しい説明（steps[].d / dl）
   if (!s.d || !s.d.length) return '';
@@ -212,7 +215,7 @@ function renderChart(){
   var nx = firstTodoStep();
   var h = '';
   if (nx){
-    h += '<div class="card next"><b>次にやること</b><div style="margin-top:4px">' + kindHtml(nx.step) + esc(nx.step.text) + '</div>' + chipHtml(nx.step.t) + '<div class="small" style="margin-top:4px">（' + esc(nx.phase.title) + '）</div></div>';
+    h += '<div class="card next"><b>次にやること</b><div style="margin-top:4px">' + kindHtml(nx.step) + esc(nx.step.text) + '</div>' + cntHtml(nx.step) + chipHtml(nx.step.t) + '<div class="small" style="margin-top:4px">（' + esc(nx.phase.title) + '）</div></div>';
   } else {
     h += '<div class="card next"><b>チャートはすべて完了しました。</b>' + (hasTrophies() ? ' 「トロフィー」タブで未取得を確認しましょう。' : '') + '</div>';
   }
@@ -222,7 +225,7 @@ function renderChart(){
     h += '<details class="card phase" data-ph="' + p.id + '"' + (open ? ' open' : '') + '><summary><span>' + esc(p.title) + '</span><span class="cnt">' + done + '/' + p.steps.length + '</span></summary>';
     h += '<div class="sum">' + esc(p.summary) + '</div>';
     p.steps.forEach(function(s){
-      h += '<div class="step' + (stepDone(s.id) ? ' done' : '') + (s.warn ? ' warn' : '') + '"><input type="checkbox" data-step="' + s.id + '"' + (stepDone(s.id) ? ' checked' : '') + (stepAuto(s) ? ' disabled title="PSNの取得状況から自動で完了"' : '') + ' aria-label="完了"><div style="flex:1"><div class="tx">' + kindHtml(s) + esc(s.text) + '</div>' + moreHtml(s) + bossHtml(s) + chipHtml(s.t) + '</div></div>';
+      h += '<div class="step' + (stepDone(s.id) ? ' done' : '') + (s.warn ? ' warn' : '') + '"><input type="checkbox" data-step="' + s.id + '"' + (stepDone(s.id) ? ' checked' : '') + (stepAuto(s) ? ' disabled title="PSNの取得状況から自動で完了"' : '') + ' aria-label="完了"><div style="flex:1"><div class="tx">' + kindHtml(s) + esc(s.text) + '</div>' + cntHtml(s) + moreHtml(s) + bossHtml(s) + chipHtml(s.t) + '</div></div>';
     });
     if (done < p.steps.length) h += '<button class="btn" data-allph="' + p.id + '">この章を全部済みにする</button>';
     h += '</details>';
