@@ -9225,7 +9225,7 @@
    "id": "ps-PPSA40486",
    "name": "キャットガールファンタジー ～夜の誓い～",
    "native": "",
-   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202611/1106/7380cfea4f72bdc12762e825ee840eef208ed0fa7aee3fad.png?w=400",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202612/2802/447bbf13e6ecc85470a9964541d722671ac602a28b0ef975.png?w=400",
    "release": "2026-11-20",
    "region": "JP",
    "genres": [
@@ -13490,6 +13490,27 @@
    "added_by": "psstore"
   },
   {
+   "id": "ps-PPSA38624",
+   "name": "The Awakener: Battle Tendency",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202608/0609/c487b31490ec5d4f4e5a8a83b4c4e1aeb3b1d50267e2907c.png?w=400",
+   "release": "2026-12-28",
+   "region": "JP",
+   "genres": [
+    "アクション",
+    "アドベンチャー"
+   ],
+   "tags": [],
+   "developer": "Shanghai Minghuan Software Technology Co., Ltd",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "三人称視点の戦闘と無双系の大群バトルが融合したファンタジーアクション三人称視点の戦闘と無双系の大群バトルが融合したファンタジーアクション",
+   "price": "1,650円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10020099",
+   "added_by": "psstore"
+  },
+  {
    "id": "72708",
    "name": "13Z -十三座戦記-",
    "native": "",
@@ -14279,5 +14300,5 @@
    "detail_at": "2026-11-07"
   }
  ],
- "psstore_at": "2026-12-27T07:54:02.734Z"
+ "psstore_at": "2026-12-29T02:24:31.456Z"
 }
