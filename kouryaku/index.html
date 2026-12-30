@@ -20,7 +20,7 @@ header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px
 .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 h1{font-size:16px;margin:0}
 select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);max-width:60vw}
-.prog{margin:8px 0 6px}
+.prog{margin:8px 0 2px}
 .prog .bar{height:8px;background:var(--line);border-radius:5px;overflow:hidden}
 .prog .bar>i{display:block;height:100%;background:var(--ok);width:0}
 .prog .meta{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);margin-top:4px}
@@ -28,6 +28,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 .tabs button{flex:1;min-width:max-content;padding:8px 10px;border:0;background:none;color:var(--sub);font:inherit;border-bottom:3px solid transparent;cursor:pointer}
 @media (max-width:430px){.tabs{gap:0}.tabs button{padding:8px 3px;font-size:14px}}
 .tabs button.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+main{overflow-wrap:anywhere}
 main{max-width:860px;margin:0 auto;padding:12px 12px 80px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
 .next{background:var(--accent-bg);border-color:var(--accent)}
@@ -48,7 +49,7 @@ main{max-width:860px;margin:0 auto;padding:12px 12px 80px}
 .g.platinum{background:var(--plat)}.g.gold{background:var(--gold)}.g.silver{background:var(--silver)}.g.bronze{background:var(--bronze)}
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .filters button{font:inherit;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);cursor:pointer}
-.filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.filters button.on{background:var(--accent);border-color:var(--accent);color:var(--card)}
 .tr{display:flex;gap:10px}
 .tr input{margin-top:5px;width:20px;height:20px;flex:none}
 .tr .nm{font-weight:600}
@@ -59,7 +60,7 @@ main{max-width:860px;margin:0 auto;padding:12px 12px 80px}
 details.tip>summary{cursor:pointer;color:var(--accent);font-size:13px;margin-top:3px}
 details.tip>div{font-size:13.5px;margin-top:3px}
 .btn{font:inherit;padding:7px 14px;border:1px solid var(--accent);background:var(--card);color:var(--accent);border-radius:8px;cursor:pointer;margin:4px 6px 4px 0}
-.btn.pri{background:var(--accent);color:#fff}
+.btn.pri{background:var(--accent);color:var(--card)}
 .kd{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:0 6px;margin-right:6px;border:1px solid var(--line);color:var(--sub);text-decoration:none}
 .kd.story{border-color:var(--accent);color:var(--accent)}.kd.boss{background:var(--accent);border-color:var(--accent);color:var(--card)}
 .kd.now{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}.kd.prep,.kd.check{background:var(--warn-bg);border-color:var(--warn);color:var(--warn)}
@@ -74,6 +75,7 @@ details.more ul li{white-space:pre-line}
 .bs ol{padding-left:24px;margin:2px 0}.bs li{margin:2px 0}
 .bs li.mv{list-style:none;margin-left:-20px;color:var(--sub)}
 .bs .rp{color:var(--sub);font-size:12px;white-space:nowrap}.bs .all{color:var(--warn)}
+.mon{scroll-margin-top:130px}
 .monbox{background:var(--accent-bg);border-radius:8px;padding:8px 10px;margin:6px 0;font-size:13.5px}
 .mon{border-top:1px solid var(--line);padding:6px 0}.ml{font-size:11.5px;font-weight:700;color:var(--sub);margin-right:6px}
 .gr{white-space:pre-line}.pk{font-size:13.5px}
@@ -88,6 +90,43 @@ a{color:var(--accent)}
 .err{color:var(--warn);background:var(--warn-bg);padding:10px;border-radius:8px}
 .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
 .toast.on{opacity:.95}
+.toast.act{pointer-events:auto}.toast{display:flex;align-items:center;gap:12px;width:max-content;max-width:92vw}
+.toast button{font:inherit;font-weight:700;color:#9fd0ff;background:none;border:0;padding:6px 4px;cursor:pointer;white-space:nowrap}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ico{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:5px 10px;cursor:pointer;white-space:nowrap}
+.ico.on{background:var(--accent);border-color:var(--accent);color:var(--card)}
+#q{display:none;width:100%;font:inherit;font-size:16px;padding:7px 10px;margin-top:8px;border:1px solid var(--accent);border-radius:8px;background:var(--card);color:var(--ink)}
+#q.on{display:block}
+.chs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:thin}
+.chs button{flex:none;display:flex;gap:8px;align-items:center;justify-content:space-between;max-width:70vw;font:inherit;font-size:13.5px;padding:6px 12px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+.chs button>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chs button>i{font-style:normal;font-size:12px;color:var(--sub);white-space:nowrap}
+.chs button.fin>i{color:var(--ok);font-weight:700}
+.chs button.on{background:var(--accent);border-color:var(--accent);color:var(--card);font-weight:700}.chs button.on>i{color:inherit}
+.chead{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.chead b{font-size:17px}
+.step .ck{flex:none;display:flex;justify-content:center;width:40px;margin:-9px 0 -9px -10px;padding-top:9px;cursor:pointer}
+.step{gap:4px}.step .ck input{width:20px;height:20px;margin-top:3px;cursor:pointer}
+.step.nx{background:var(--accent-bg);border:1px solid var(--accent);border-radius:8px;margin:6px -8px;padding:9px 8px}
+.step.nx+.step{border-top:0}
+.nxl{font-size:12px;font-weight:700;color:var(--accent)}
+.lnk{font:inherit;font-size:13.5px;border:0;background:none;color:var(--accent);padding:6px 0;cursor:pointer;text-align:left;text-decoration:underline}
+.nav2{display:flex;gap:8px;margin-top:12px}.nav2 .btn{flex:1;margin:0;min-width:0}
+.goon{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;font-size:13.5px}.goon .btn{margin:0;white-space:nowrap}
+.fsel{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.fsel select{flex:1 1 40%;max-width:none;min-width:0;padding:7px 6px}
+.gsum{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:13px}
+.flash{animation:fl 2.2s}@keyframes fl{0%,60%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 3px transparent}}
+mark{background:var(--warn-bg);color:inherit;font-weight:700;border-radius:3px}
+.hit{display:block;width:100%;text-align:left;font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:7px 0;cursor:pointer}
+.step,.card{scroll-margin-top:130px}
+h1{white-space:nowrap}#gameSel{flex:1;min-width:0;max-width:460px}
+@media (max-width:640px){h1{display:none}header{padding:8px 12px 0}.top{gap:8px;flex-wrap:nowrap}#backLink{white-space:nowrap}}
+@media (min-width:900px){
+  main.side{max-width:1120px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;align-items:start}
+  main.side .chs{flex-direction:column;position:sticky;top:130px;max-height:calc(100vh - 150px);overflow:auto;margin-top:10px}
+  main.side .chs button{max-width:none;border-radius:8px;width:100%}
+  header .top,header .prog,header .tabs{max-width:1096px;margin-left:auto;margin-right:auto}
+}
+@media (prefers-reduced-motion:reduce){.flash{animation:none;outline:2px solid var(--accent)}}
 </style>
 </head>
 <body>
@@ -95,8 +134,10 @@ a{color:var(--accent)}
   <div class="top">
     <h1>攻略手帖</h1>
     <select id="gameSel" aria-label="ゲームを選ぶ"></select>
-    <a id="backLink" class="small" href="../" style="margin-left:auto">← ゲーム手帖へ</a>
+    <button class="ico" id="qBtn" aria-expanded="false" aria-controls="q">検索</button>
+    <a id="backLink" class="small" href="../" style="margin-left:auto">ゲーム手帖</a>
   </div>
+  <input id="q" type="search" placeholder="このゲームの中を検索" aria-label="このゲームの中を検索" autocomplete="off">
   <div class="prog">
     <div class="bar"><i id="barFill"></i></div>
     <div class="meta" id="progMeta"></div>
@@ -106,11 +147,10 @@ a{color:var(--accent)}
     <button data-tab="pick" style="display:none">おすすめ</button>
     <button data-tab="trophy">トロフィー</button>
     <button data-tab="route">ルート</button>
-    <button data-tab="data">データ</button>
   </nav>
 </header>
 <main id="main"><div class="card">読み込み中…</div></main>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 (function(){
@@ -134,12 +174,23 @@ function saveDB(){
   DB.updated_at = new Date().toISOString();
   try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch(e){ toast('保存できませんでした（ブラウザの設定を確認）'); }
 }
+function ui(){ return DB.ui || (DB.ui = {}); }   // 表示の好み（showDone=済んだ手順も見せる）
 function gs(){ // 現在のゲームの状態
   var id = game.id;
   if (!DB.games[id]) DB.games[id] = {trophies:{}, steps:{}};
   return DB.games[id];
 }
-function toast(t){ var e=document.getElementById('toast'); e.textContent=t; e.classList.add('on'); setTimeout(function(){e.classList.remove('on')},1800); }
+var toastT = 0;
+function toast(t, undo){ // undo を渡すと「元に戻す」ボタンを付ける
+  var e=document.getElementById('toast'); e.textContent=t; clearTimeout(toastT);
+  if (undo){ var b=document.createElement('button'); b.textContent='元に戻す'; b.onclick=function(){ undo(); e.classList.remove('on','act'); }; e.appendChild(b); }
+  e.classList.add('on'); e.classList.toggle('act', !!undo);
+  toastT = setTimeout(function(){e.classList.remove('on','act')}, undo ? 6000 : 1800);
+}
+function undoer(){ // 今の記録を控えて、戻すための関数を返す
+  var id = game.id, snap = JSON.stringify(gs());
+  return function(){ DB.games[id] = JSON.parse(snap); saveDB(); if (game.id===id) renderKeep(); };
+}
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}); }
 
 /* ---------- 集計 ---------- */
@@ -160,21 +211,18 @@ function counts(){
   return c;
 }
 function hasTrophies(){ return !!(game && game.trophies && game.trophies.length); }
+function chartCount(p){ // 章（省略時は全体）の [済み, 全部]
+  var r = [0,0]; (p ? [p] : game.phases).forEach(function(q){ q.steps.forEach(function(s){ r[1]++; if (stepDone(s.id)) r[0]++; }); }); return r;
+}
 function renderProgress(){
-  if (!hasTrophies()){   // スマホゲームなどトロフィーが無いゲームは、チャートの進み具合を出す
-    var tot=0, dn=0; game.phases.forEach(function(p){ p.steps.forEach(function(s){ tot++; if (stepDone(s.id)) dn++; }); });
-    document.getElementById('barFill').style.width = (tot ? dn/tot*100 : 0) + '%';
-    document.getElementById('progMeta').innerHTML = '<b>チャート ' + dn + ' / ' + tot + '</b><span>トロフィーの無いゲーム</span>';
-    return;
-  }
-  var c = counts();
-  document.getElementById('barFill').style.width = (c.total ? c.done/c.total*100 : 0) + '%';
-  var parts = ['<b>' + c.done + ' / ' + c.total + '</b>'];
-  ['platinum','gold','silver','bronze'].forEach(function(g){
-    parts.push('<span><span class="g ' + g + '">' + GRADE[g] + '</span>' + c.g[g][0] + '/' + c.g[g][1] + '</span>');
-  });
-  if (psn.at) { var d = new Date(psn.at); parts.push('<span>PSN反映 ' + (d.getMonth()+1) + '/' + d.getDate() + ' ' + ('0'+d.getHours()).slice(-2) + ':' + ('0'+d.getMinutes()).slice(-2) + '</span>'); }
-  document.getElementById('progMeta').innerHTML = parts.join('');
+  var ch = chartCount(), c = hasTrophies() ? counts() : null, a = c ? [c.done, c.total] : ch;   // トロフィーが無いゲームはチャートの進み具合
+  document.getElementById('barFill').style.width = (a[1] ? a[0]/a[1]*100 : 0) + '%';
+  document.getElementById('progMeta').innerHTML = (c ? '<span>トロフィー <b>' + c.done + ' / ' + c.total + '</b></span>' : '') + '<span>チャート <b>' + ch[0] + ' / ' + ch[1] + '</b></span>';
+}
+function gradeSum(){
+  var c = counts(), d = psn.at && new Date(psn.at);
+  return '<div class="card gsum">' + ['platinum','gold','silver','bronze'].map(function(g){ return '<span><span class="g ' + g + '">' + GRADE[g] + '</span>' + c.g[g][0] + '/' + c.g[g][1] + '</span>'; }).join('') +
+    (d ? '<span class="small">PSN反映 ' + (d.getMonth()+1) + '/' + d.getDate() + ' ' + ('0'+d.getHours()).slice(-2) + ':' + ('0'+d.getMinutes()).slice(-2) + '</span>' : '') + '</div>';
 }
 
 /* ---------- チャート ---------- */
@@ -223,60 +271,103 @@ function lvHtml(p){ // チャートの章の先頭：推奨レベルと「おす
   if (!p.mon) return '';
   return '<div class="monbox"><b>推奨レベル</b> ' + esc(p.mon.lv || '') + '<br><button class="btn" data-pick="' + p.id + '">この章のおすすめモンスター・装備</button></div>';
 }
-var pick = {ph:'', kind:'m'};   // おすすめタブで見ている章と種類（m=モンスター / g=武器・防具）
+var view = {ph:'', kind:'m'};   // 見ている章（チャートとおすすめで共通。空なら今進めている章）と、おすすめの種類（m=モンスター / g=武器・防具）
+function shortT(p){ return p.title.replace(/（.*$/, ''); }
+function curPhase(){
+  var nx = firstTodoStep();
+  return game.phases.filter(function(p){ return p.id===view.ph; })[0] || (nx ? nx.phase : game.phases[game.phases.length-1]);
+}
+function chNav(ps, cur, attr){ // 章の切り替え（スマホは横スクロール、PCは左の一覧）
+  return '<nav class="chs" aria-label="章">' + ps.map(function(p){
+    var c = chartCount(p), fin = c[0]===c[1];
+    return '<button ' + attr + '="' + p.id + '" class="' + (p===cur?'on':'') + (fin?' fin':'') + '"' + (p===cur?' aria-current="true"':'') + '><span>' + esc(shortT(p)) + '</span><i>' + (fin ? '済' : c[0] + '/' + c[1]) + '</i></button>';
+  }).join('') + '</nav>';
+}
 function pickPhases(){ return game ? game.phases.filter(function(p){ return p.mon; }) : []; }
-function pickPhase(){ // 選んだ章。まだ選んでいなければ、今進めている章
-  var ps = pickPhases(), id = pick.ph, nx = firstTodoStep(), order = game.phases.indexOf(nx && nx.phase);
-  var hit = ps.filter(function(p){ return p.id === id; })[0];
-  if (hit) return hit;
-  if (order < 0) return ps[ps.length-1];
-  return ps.filter(function(p){ return game.phases.indexOf(p) >= order; })[0] || ps[ps.length-1];
+function pickPhase(){ // 見ている章。おすすめの無い章なら、その次のある章
+  var ps = pickPhases(), at = game.phases.indexOf(curPhase());
+  return ps.filter(function(p){ return game.phases.indexOf(p) >= at; })[0] || ps[ps.length-1];
 }
 function ulHtml(a){ return a && a.length ? '<ul class="cv">' + a.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : ''; }
 function rowHtml(l, x){ return '<div class="gr"><span class="ml">' + l + '</span>' + (x.indexOf('\n')<0 ? '' : '<br>') + esc(x) + '</div>'; }
 function renderPick(){ // おすすめタブ：章ごとのモンスター（mon.m / tip）と武器・防具（mon.g / gt）
-  var p = pickPhase(), o = p.mon, kind = o.g ? pick.kind : 'm';
-  var h = '<div class="filters">' + pickPhases().map(function(q){
-    return '<button data-pick="' + q.id + '"' + (q === p ? ' class="on"' : '') + '>' + esc(q.title.replace(/（.*$/, '')) + '</button>';
-  }).join('') + '</div>';
-  h += '<div class="card"><b>' + esc(p.title.replace(/（.*$/, '')) + '</b><div style="font-size:13.5px"><b>推奨レベル</b> ' + esc(o.lv || '') + '</div>';
+  var p = pickPhase(), o = p.mon, kind = o.g ? view.kind : 'm';
+  var h = chNav(pickPhases(), p, 'data-pick') + '<div class="card"><div class="chead"><b>' + esc(shortT(p)) + '</b></div><div style="font-size:13.5px"><b>推奨レベル</b> ' + esc(o.lv || '') + '</div>';
   if (o.g) h += '<div class="seg"><button data-kind="m"' + (kind==='m' ? ' class="on"' : '') + '>モンスター</button><button data-kind="g"' + (kind==='g' ? ' class="on"' : '') + '>武器・防具</button></div>';
   h += '<div class="pk">';
-  if (kind==='m') h += ulHtml(o.tip) + o.m.map(function(m){
+  if (kind==='m') h += ulHtml(o.tip) + o.m.map(function(m, i){
     var a = ACT[m[0]];
-    return '<div class="mon"><div>' + (a ? '<span class="ac ' + m[0] + '">' + a[0] + '</span>' : '') + '<b>' + esc(m[1]) + '</b> <span class="small">' + esc(m[2]) + '</span></div>' + rowHtml('入手', m[3]) + rowHtml('使い道', m[4]) + '</div>';
+    return '<div class="mon" id="pk-' + i + '"><div>' + (a ? '<span class="ac ' + m[0] + '">' + a[0] + '</span>' : '') + '<b>' + esc(m[1]) + '</b> <span class="small">' + esc(m[2]) + '</span></div>' + rowHtml('入手', m[3]) + rowHtml('使い道', m[4]) + '</div>';
   }).join('');
-  else h += ulHtml(o.gt) + o.g.map(function(m){
-    return '<div class="mon"><div><span class="ac">' + esc(m[0]) + '</span><b>' + esc(m[1]) + '</b></div><div class="small">' + esc(m[2]) + '</div>' + rowHtml('素材', m[3]) + rowHtml('取り方', m[4]) + rowHtml('使い道', m[5]) + '</div>';
+  else h += ulHtml(o.gt) + o.g.map(function(m, i){
+    return '<div class="mon" id="pk-' + i + '"><div><span class="ac">' + esc(m[0]) + '</span><b>' + esc(m[1]) + '</b></div><div class="small">' + esc(m[2]) + '</div>' + rowHtml('素材', m[3]) + rowHtml('取り方', m[4]) + rowHtml('使い道', m[5]) + '</div>';
   }).join('');
   return h + '</div></div>';
 }
-function renderChart(){
-  var nx = firstTodoStep();
-  var h = '';
-  if (nx){
-    h += '<div class="card next"><b>次にやること</b><div style="margin-top:4px">' + kindHtml(nx.step) + esc(nx.step.text) + '</div>' + cntHtml(nx.step) + chipHtml(nx.step.t) + '<div class="small" style="margin-top:4px">（' + esc(nx.phase.title) + '）</div></div>';
-  } else {
-    h += '<div class="card next"><b>チャートはすべて完了しました。</b>' + (hasTrophies() ? ' 「トロフィー」タブで未取得を確認しましょう。' : '') + '</div>';
+function stepHtml(s, nx){
+  var dn = stepDone(s.id), au = stepAuto(s);
+  return '<div id="st-' + s.id + '" class="step' + (dn ? ' done' : '') + (s.warn ? ' warn' : '') + (nx ? ' nx' : '') + '"><label class="ck"><input type="checkbox" data-step="' + s.id + '"' + (dn ? ' checked' : '') + (au ? ' disabled title="PSNの取得状況から自動で完了"' : '') + ' aria-label="完了"></label><div style="flex:1;min-width:0">' + (nx ? '<div class="nxl">次にやること</div>' : '') + '<div class="tx">' + kindHtml(s) + esc(s.text) + '</div>' + cntHtml(s) + moreHtml(s) + bossHtml(s) + chipHtml(s.t) + '</div></div>';
+}
+function renderChart(){ // 1章ずつ表示。済んだ手順はたたむ（ui().showDone で全部見せる）
+  var nx = firstTodoStep(), p = curPhase(), i = game.phases.indexOf(p), c = chartCount(p), show = !!ui().showDone;
+  var pv = game.phases[i-1], nt = game.phases[i+1], left = p.steps.some(function(s){ return s.k!=='habit' && !stepDone(s.id); });
+  var h = chNav(game.phases, p, 'data-ch') + '<div>';
+  if (!nx) h += '<div class="card next"><b>チャートはすべて完了しました。</b>' + (hasTrophies() ? ' 「トロフィー」タブで未取得を確認しましょう。' : '') + '</div>';
+  else if (nx.phase !== p) h += '<div class="card next goon"><span>進行中：<b>' + esc(shortT(nx.phase)) + '</b></span><button class="btn" data-ch="' + nx.phase.id + '">開く</button></div>';
+  h += '<section class="card phase" data-ph="' + p.id + '"><div class="chead"><b>' + esc(p.title) + '</b><span class="cnt">' + c[0] + '/' + c[1] + '</span></div><div class="sum">' + esc(p.summary) + '</div>' + lvHtml(p);
+  if (c[0]) h += '<button class="lnk" data-showdone="1">' + (show ? '済んだ手順をたたむ' : '済んだ手順 ' + c[0] + '個を表示') + '</button>';
+  p.steps.forEach(function(s){ if (show || !stepDone(s.id)) h += stepHtml(s, nx && nx.step===s); });
+  if (!left && nx) h += '<div class="small" style="margin-top:8px">' + (c[0]===c[1] ? 'この章は完了です。' : '残りは、続けておく習慣だけです。') + '</div>';
+  if (c[0] < c[1]) h += '<button class="btn" data-allph="' + p.id + '" style="margin-top:10px">この章を全部済みにする</button>';
+  h += '<div class="nav2">' + (pv ? '<button class="btn" data-ch="' + pv.id + '">前の章</button>' : '') + (nt ? '<button class="btn' + (left ? '' : ' pri') + '" data-ch="' + nt.id + '">次の章へ</button>' : '') + '</div>';
+  return h + '</section></div>';
+}
+
+/* ---------- 検索 ---------- */
+function norm(s){ // 大文字小文字・全角半角・ひらがなカタカナを同じに扱う（文字数は変えない）
+  return String(s==null?'':s).replace(/[\uFF01-\uFF5E]/g, function(c){ return String.fromCharCode(c.charCodeAt(0)-0xFEE0); }).replace(/[ぁ-ゖ]/g, function(c){ return String.fromCharCode(c.charCodeAt(0)+0x60); }).replace(/[A-Z]/g, function(c){ return c.toLowerCase(); }).replace(/\u3000/g, ' ');
+}
+var query = '';
+function renderSearch(){
+  var ws = norm(query).split(' ').filter(Boolean);
+  if (!ws.length) return '<div class="card small">手順、詳しい説明、おすすめ、トロフィーから探します。言葉を空白で区切ると、全部を含むものだけ出ます。</div>';
+  function has(x){ var n = norm(x); return ws.every(function(w){ return n.indexOf(w)>=0; }); }
+  function mk(x){ // 最初に一致した所の前後を抜き出して印を付ける
+    x = String(x).replace(/\n/g, ' '); var n = norm(x), at = -1;
+    ws.forEach(function(w){ var k = n.indexOf(w); if (k>=0 && (at<0 || k<at)) at = k; });
+    var a = Math.max(0, at-25), b = Math.min(x.length, a+110), o = '', i = a;
+    while (i<b){ var w = ws.filter(function(v){ return n.substr(i, v.length)===v; }).sort(function(p,q){ return q.length-p.length; })[0];
+      if (w){ o += '<mark>' + esc(x.substr(i, w.length)) + '</mark>'; i += w.length; } else o += esc(x.charAt(i++)); }
+    return (a ? '…' : '') + o + (b<x.length ? '…' : '');
   }
-  game.phases.forEach(function(p, i){
-    var done = p.steps.filter(function(s){return stepDone(s.id)}).length;
-    var open = nx && nx.phase.id === p.id;
-    h += '<details class="card phase" data-ph="' + p.id + '"' + (open ? ' open' : '') + '><summary><span>' + esc(p.title) + '</span><span class="cnt">' + done + '/' + p.steps.length + '</span></summary>';
-    h += '<div class="sum">' + esc(p.summary) + '</div>' + lvHtml(p);
+  function hit(attr, label, body){ out.push('<button class="hit" ' + attr + '><span class="small">' + label + '</span><br>' + body + '</button>'); }
+  var out = [];
+  game.phases.forEach(function(p){
+    var ti = esc(shortT(p));
     p.steps.forEach(function(s){
-      h += '<div class="step' + (stepDone(s.id) ? ' done' : '') + (s.warn ? ' warn' : '') + '"><input type="checkbox" data-step="' + s.id + '"' + (stepDone(s.id) ? ' checked' : '') + (stepAuto(s) ? ' disabled title="PSNの取得状況から自動で完了"' : '') + ' aria-label="完了"><div style="flex:1"><div class="tx">' + kindHtml(s) + esc(s.text) + '</div>' + cntHtml(s) + moreHtml(s) + bossHtml(s) + chipHtml(s.t) + '</div></div>';
+      var d = (s.d||[]).join(' '), b = s.b ? JSON.stringify(s.b) : '';
+      if (!has([s.text, s.cnt, s.dl, d, b].join(' '))) return;
+      var in1 = has(s.text), dh = !in1 && (s.d||[]).filter(has)[0];
+      hit('data-st="' + s.id + '"' + (in1 ? '' : ' data-open="1"'), 'チャート・' + ti + (stepDone(s.id) ? '・済' : ''), mk(s.text) + (dh ? '<br><span class="small">' + mk(dh) + '</span>' : !in1 && b && has(b) ? '<br><span class="small">行動順の中に一致</span>' : ''));
     });
-    if (done < p.steps.length) h += '<button class="btn" data-allph="' + p.id + '">この章を全部済みにする</button>';
-    h += '</details>';
+    if (p.mon) [['m',p.mon.m,'モンスター',1],['g',p.mon.g,'武器・防具',1]].forEach(function(k){
+      (k[1]||[]).forEach(function(m, i){ var x = m.slice(1).join(' '); if (has(x)) hit('data-pk="' + p.id + '|' + k[0] + '|' + i + '"', 'おすすめ' + k[2] + '・' + ti, '<b>' + mk(m[1]) + '</b><br><span class="small">' + mk(m.slice(2).join(' ')) + '</span>'); });
+    });
   });
-  return h;
+  game.trophies.forEach(function(t){
+    if (!has([t.name, t.cond, t.tip].join(' '))) return;
+    hit('data-goto="' + t.id + '"', 'トロフィー' + (isGot(t.id) ? '・取得済み' : ''), '<b>' + (hideName(t) ? esc(tName(t)) : mk(t.name)) + '</b>' + (hideName(t) ? '' : '<br><span class="small">' + mk(has(t.cond) || !has(t.tip) ? t.cond : t.tip) + '</span>'));
+  });
+  return '<div class="small">' + out.length + '件' + (out.length>80 ? '（先頭の80件を表示）' : '') + '</div>' + (out.slice(0,80).join('') || '<div class="card">見つかりませんでした。短い言葉で試してください。</div>');
 }
 
 /* ---------- トロフィー ---------- */
-function btn(label, group, val){
-  var on = (group==='miss') ? filt.miss===val : filt[group]===val;
-  return '<button class="' + (on?'on':'') + '" data-f="' + group + '" data-v="' + esc(val) + '">' + label + '</button>';
+function sel(group, label, opts){
+  return '<select data-fs="' + group + '" aria-label="' + label + '">' + opts.map(function(o){ return '<option value="' + esc(o[0]) + '"' + (filt[group]===o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>';
+}
+function stepFor(id){ // このトロフィーに関わるチャートの手順（まだの手順を優先）
+  var a = []; game.phases.forEach(function(p){ p.steps.forEach(function(s){ if ((s.t||[]).indexOf(id)>=0) a.push(s); }); });
+  return a.filter(function(s){ return !stepDone(s.id); })[0] || a[0];
 }
 function uniqCats(){ var a=[]; game.trophies.forEach(function(t){ if (t.chapter && t.chapter!=='全体' && a.indexOf(t.chapter)<0) a.push(t.chapter); }); return a; }
 function routeMatch(t, r){
@@ -285,15 +376,10 @@ function routeMatch(t, r){
   return t.route.indexOf(r) >= 0;
 }
 function renderTrophy(){
-  var h = '<div class="filters">' +
-    btn('すべて','status','') + btn('未取得','status','todo') + btn('取得済み','status','done') + '</div>' +
-    '<div class="filters">' +
-    btn('全ランク','grade','') + btn('ブロンズ','grade','bronze') + btn('シルバー','grade','silver') + btn('ゴールド','grade','gold') + btn('プラチナ','grade','platinum') + '</div>' +
-    '<div class="filters">' +
-    (hasRoutes()
-      ? btn('全ルート','route','') + btn('共通','route','all') + btn('L','route','L') + btn('C','route','C') + btn('N','route','N')
-      : btn('全分類','cat','') + uniqCats().map(function(c){ return btn(esc(c),'cat',c); }).join('')) +
-    (game.trophies.some(function(t){return t.missable}) ? '<button class="' + (filt.miss?'on':'') + '" data-f="miss" data-v="1">取り逃し注意</button>' : '') + '</div>';
+  var h = gradeSum() + '<div class="seg">' + [['todo','未取得'],['done','取得済み'],['','すべて']].map(function(o){ return '<button data-f="status" data-v="' + o[0] + '"' + (filt.status===o[0] ? ' class="on"' : '') + '>' + o[1] + '</button>'; }).join('') + '</div><div class="fsel">' +
+    sel('grade','ランク',[['','全ランク'],['platinum','プラチナ'],['gold','ゴールド'],['silver','シルバー'],['bronze','ブロンズ']]) +
+    (hasRoutes() ? sel('route','ルート',[['','全ルート'],['all','共通'],['L','L'],['C','C'],['N','N']]) : sel('cat','分類',[['','全分類']].concat(uniqCats().map(function(c){ return [c,c]; })))) + '</div>' +
+    (game.trophies.some(function(t){return t.missable}) ? '<div class="filters"><button class="' + (filt.miss?'on':'') + '" data-f="miss" data-v="1">取り逃し注意だけ</button></div>' : '');
   var list = game.trophies.filter(function(t){
     if (filt.status==='todo' && isGot(t.id)) return false;
     if (filt.status==='done' && !isGot(t.id)) return false;
@@ -305,11 +391,12 @@ function renderTrophy(){
   });
   h += '<div class="small">' + list.length + '件</div>';
   list.forEach(function(t){
-    var got = isGot(t.id);
+    var got = isGot(t.id), st = stepFor(t.id);
     h += '<div class="card tr' + (got?' done':'') + '" id="tr-' + t.id + '"><input type="checkbox" data-tr="' + t.id + '"' + (got?' checked':'') + (isPsn(t.id)?' disabled title="PSNから自動取得"':'') + ' aria-label="取得済み"><div style="flex:1">' +
       '<div><span class="g ' + t.grade + '">' + GRADE[t.grade] + '</span><span class="nm">' + esc(tName(t)) + '</span>' + (hasRoutes() ? '<span class="rt">' + (ROUTE_LABEL[t.route]||t.route) + '</span>' : '') + '<span class="rt">' + esc(t.chapter) + '</span>' + (t.missable ? '<span class="rt miss">取り逃し注意</span>' : '') + (isPsn(t.id) ? '<span class="rt" style="border-color:var(--ok);color:var(--ok)">PSN</span>' : '') + '</div>' +
       (hideName(t) ? '<details class="tip"><summary>名前と条件を見る（ネタバレ）</summary><div><b>' + esc(t.name) + '</b><br>' + esc(t.cond) + '</div></details>' : '<div class="cond">' + esc(t.cond) + '</div>') +
       (t.tip ? '<details class="tip"><summary>取り方（ネタバレ）</summary><div>' + esc(t.tip) + '</div></details>' : '') +
+      (st ? '<button class="lnk" data-st="' + st.id + '">チャートの手順を見る</button>' : '') +
       '</div></div>';
   });
   if (!list.length) h += '<div class="card">該当するトロフィーはありません。</div>';
@@ -326,9 +413,9 @@ function renderRoute(){
     });
     h += '</ul></div>';
   }
-  h += '<div class="card"><b>' + (hasRoutes() ? '注意（W.O.R.L.D. など）' : '注意') + '</b><ul class="cv">';
+  h += '<details class="card"' + (game.caveats.length<=4 ? ' open' : '') + '><summary><b>' + (hasRoutes() ? '注意（W.O.R.L.D. など）' : '注意') + '</b> <span class="small">' + game.caveats.length + '件</span></summary><ul class="cv">';
   game.caveats.forEach(function(c){ h += '<li>' + esc(c) + '</li>'; });
-  h += '</ul></div>';
+  h += '</ul></details>';
   if (hasRoutes()) {
     h += '<div class="card"><b>ルート別トロフィー数</b><ul class="cv">';
     ['all','L','C','N'].forEach(function(r){
@@ -337,7 +424,7 @@ function renderRoute(){
       h += '<li>' + (r==='all' ? '共通（プラチナ含む）' : r + 'ルート（C/N共通を含む）') + '：' + got + ' / ' + ts.length + '</li>';
     });
     h += '</ul></div>';
-  } else {
+  } else if (hasTrophies()) {
     h += '<div class="card"><b>分類別トロフィー数</b><ul class="cv">';
     uniqCats().forEach(function(c){
       var ts = game.trophies.filter(function(t){ return t.chapter===c; });
@@ -346,9 +433,9 @@ function renderRoute(){
     });
     h += '</ul></div>';
   }
-  h += '<div class="card"><b>参考にしたページ</b><ul class="cv">';
+  h += '<details class="card"><summary><b>参考にしたページ</b> <span class="small">' + game.sources.length + '件</span></summary><ul class="cv">';
   game.sources.forEach(function(s){ h += '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.title) + '</a></li>'; });
-  h += '</ul><div class="small">更新日：' + esc(game.updated) + '。攻略情報はウェブ上の情報をもとにしています。ゲーム内の表示と違う場合はゲーム内を優先してください。</div></div>';
+  h += '</ul><div class="small">更新日：' + esc(game.updated) + '。攻略情報はウェブ上の情報をもとにしています。ゲーム内の表示と違う場合はゲーム内を優先してください。</div></details>';
   return h;
 }
 
@@ -372,22 +459,59 @@ function renderData(){
 /* ---------- 描画と操作 ---------- */
 function render(){
   var m = document.getElementById('main');
-  var rb = document.querySelector('#tabs button[data-tab="route"]'); if (rb && game) rb.textContent = hasRoutes() ? 'ルート' : '注意・出典';
+  var rb = document.querySelector('#tabs button[data-tab="route"]'); if (rb && game) rb.textContent = hasRoutes() ? 'ルート・設定' : '注意・設定';
   var tb = document.querySelector('#tabs button[data-tab="trophy"]'); if (tb && game){ tb.style.display = hasTrophies() ? '' : 'none'; if (!hasTrophies() && tab==='trophy') tab = 'chart'; }
   var pb = document.querySelector('#tabs button[data-tab="pick"]'), hasPick = pickPhases().length > 0;   // おすすめがあるゲームだけタブを出す
   pb.style.display = hasPick ? '' : 'none'; if (!hasPick && tab==='pick') tab = 'chart';
-  m.innerHTML = tab==='chart' ? renderChart() : tab==='pick' ? renderPick() : tab==='trophy' ? renderTrophy() : tab==='route' ? renderRoute() : renderData();
+  m.className = tab==='chart' || tab==='pick' ? 'side' : '';
+  var cs = m.querySelector('.chs'), sx = cs ? cs.scrollLeft : 0;
+  m.innerHTML = tab==='chart' ? renderChart() : tab==='pick' ? renderPick() : tab==='trophy' ? renderTrophy() : tab==='search' ? renderSearch() : renderRoute() + renderData();
+  if ((cs = m.querySelector('.chs'))){ // 選んでいる章のボタンが見える位置まで横に送る
+    var on = cs.querySelector('.on'); cs.scrollLeft = sx;
+    if (on && (on.offsetLeft - cs.offsetLeft < cs.scrollLeft || on.offsetLeft - cs.offsetLeft + on.offsetWidth > cs.scrollLeft + cs.clientWidth)) cs.scrollLeft = on.offsetLeft - cs.offsetLeft - 20;
+  }
+  var qi = document.getElementById('q'), qb = document.getElementById('qBtn'); qi.classList.toggle('on', tab==='search'); qb.classList.toggle('on', tab==='search'); qb.setAttribute('aria-expanded', tab==='search');
   renderProgress();
   Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function(b){ b.classList.toggle('on', b.getAttribute('data-tab')===tab); });
 }
 function renderKeep(){ // 開いている章・詳しい説明とスクロール位置を保ったまま描き直す
-  var sel = 'details[data-ph],details[data-more]', y = window.scrollY;
-  function key(d){ return d.getAttribute('data-ph') || 'm:' + d.getAttribute('data-more'); }
-  var open = {}; Array.prototype.forEach.call(document.querySelectorAll(sel), function(d){ if (d.open) open[key(d)] = true; });
+  var q = 'details[data-more]', y = window.scrollY;
+  function key(d){ return d.getAttribute('data-more'); }
+  var open = {}; Array.prototype.forEach.call(document.querySelectorAll(q), function(d){ if (d.open) open[key(d)] = true; });
   render();
-  Array.prototype.forEach.call(document.querySelectorAll(sel), function(d){ if (open[key(d)]) d.open = true; });
+  Array.prototype.forEach.call(document.querySelectorAll(q), function(d){ if (open[key(d)]) d.open = true; });
   window.scrollTo(0, y);
 }
+/* 別の場所へ飛ぶ。ブラウザの「戻る」で元の場所に戻れるように、今の場所を履歴に残す */
+function here(){ return {gid:game.id, tab:tab, ph:view.ph, kind:view.kind, filt:JSON.parse(JSON.stringify(filt)), q:query, y:window.scrollY}; }
+function jump(change, target, open){
+  if (!view.ph && tab==='chart') view.ph = curPhase().id;
+  history.replaceState(here(), ''); change(); render();
+  var el = target && document.getElementById(target);
+  if (el){ if (open) Array.prototype.forEach.call(el.querySelectorAll('details'), function(d){ d.open = true; }); el.scrollIntoView({block:'start'}); el.classList.add('flash'); }
+  else window.scrollTo(0,0);
+  history.pushState(here(), '');
+}
+function restore(v){
+  tab = v.tab; view.ph = v.ph; view.kind = v.kind; filt = v.filt; query = v.q; document.getElementById('q').value = query;
+  render(); window.scrollTo(0, v.y);
+}
+window.addEventListener('popstate', function(e){
+  var v = e.state; if (!v || !v.gid || !game) return;
+  if (v.gid===game.id) return restore(v);
+  var en = manifest.games.find(function(g){ return g.id===v.gid; }); if (en) loadGame(en).then(function(){ restore(v); });
+});
+window.addEventListener('hashchange', function(){
+  if (history.state || !manifest) return;
+  var w = location.hash.replace('#',''), en = manifest.games.find(function(g){ return g.id===w || g.slug===w; });
+  if (en && en.id!==game.id) loadGame(en);
+});
+document.getElementById('qBtn').addEventListener('click', function(){
+  var qi = document.getElementById('q');
+  if (tab==='search'){ tab = 'chart'; render(); window.scrollTo(0,0); return; }
+  jump(function(){ tab = 'search'; }); qi.focus(); qi.select();
+});
+document.getElementById('q').addEventListener('input', function(){ query = this.value; if (tab==='search') render(); });
 document.getElementById('tabs').addEventListener('click', function(e){
   var b = e.target.closest('button[data-tab]'); if (!b) return;
   tab = b.getAttribute('data-tab'); render(); window.scrollTo(0,0);
@@ -396,12 +520,14 @@ document.getElementById('main').addEventListener('change', function(e){
   var el = e.target;
   if (el.hasAttribute('data-step')){
     var id = el.getAttribute('data-step');
+    var un = undoer(); view.ph = curPhase().id;   // 章の最後を済ませても、勝手に次の章へ飛ばない
     if (el.checked) gs().steps[id] = true; else delete gs().steps[id];
-    saveDB();
-    renderKeep();
+    saveDB(); renderKeep(); toast(el.checked ? '済みにしました' : '未完了に戻しました', un);
   } else if (el.hasAttribute('data-tr')){
-    setGot(el.getAttribute('data-tr'), el.checked);
-    var scroll = window.scrollY; render(); window.scrollTo(0, scroll);
+    var un2 = undoer(); setGot(el.getAttribute('data-tr'), el.checked);
+    renderKeep(); toast(el.checked ? '取得済みにしました' : '未取得に戻しました', un2);
+  } else if (el.hasAttribute('data-fs')){
+    filt[el.getAttribute('data-fs')] = el.value; render();
   } else if (el.id==='impFile'){
     var f = el.files && el.files[0]; if (!f) return;
     var rd = new FileReader();
@@ -428,30 +554,38 @@ document.getElementById('main').addEventListener('change', function(e){
 });
 document.getElementById('main').addEventListener('click', function(e){
   var t = e.target;
-  var pk = t.closest('[data-pick],[data-kind]');
-  if (pk){
-    if (pk.hasAttribute('data-kind')) pick.kind = pk.getAttribute('data-kind');
-    else pick.ph = pk.getAttribute('data-pick');
-    var jump = tab !== 'pick'; tab = 'pick'; render(); if (jump) window.scrollTo(0,0);
+  var c = t.closest('[data-ch]');
+  if (c){ view.ph = c.getAttribute('data-ch'); var nv = !!c.closest('.chs'); render(); if (!nv || window.innerWidth>=900) window.scrollTo(0,0); return; }
+  if (t.closest('[data-showdone]')){ ui().showDone = !ui().showDone; saveDB(); renderKeep(); return; }
+  if ((c = t.closest('[data-kind]'))){ view.kind = c.getAttribute('data-kind'); render(); return; }
+  if ((c = t.closest('[data-pick]'))){
+    var pid = c.getAttribute('data-pick');
+    if (tab==='pick'){ view.ph = pid; render(); if (window.innerWidth>=900) window.scrollTo(0,0); }
+    else jump(function(){ tab = 'pick'; view.ph = pid; });
     return;
   }
-  var chip = t.closest('.chip[data-goto]');
-  if (chip){
-    var id = chip.getAttribute('data-goto');
-    tab = 'trophy'; filt = {grade:'', route:'', cat:'', status:'', miss:false}; render();
-    var el = document.getElementById('tr-' + id); if (el){ el.scrollIntoView({block:'center'}); el.style.outline='2px solid var(--accent)'; }
-    return;
+  if ((c = t.closest('[data-pk]'))){
+    var a3 = c.getAttribute('data-pk').split('|');
+    jump(function(){ tab = 'pick'; view.ph = a3[0]; view.kind = a3[1]; }, 'pk-' + a3[2]); return;
+  }
+  if ((c = t.closest('[data-st]'))){
+    var sid = c.getAttribute('data-st'), sp = game.phases.find(function(p){ return p.steps.some(function(s){ return s.id===sid; }); });
+    jump(function(){ tab = 'chart'; view.ph = sp.id; if (stepDone(sid)) { ui().showDone = true; saveDB(); } }, 'st-' + sid, c.hasAttribute('data-open')); return;
+  }
+  if ((c = t.closest('[data-goto]'))){
+    jump(function(){ tab = 'trophy'; filt = {grade:'', route:'', cat:'', status:'', miss:false}; }, 'tr-' + c.getAttribute('data-goto')); return;
   }
   var ap = t.closest('button[data-allph]');
   if (ap){
     var ph = game.phases.find(function(p){ return p.id===ap.getAttribute('data-allph'); });
+    var un3 = undoer(); view.ph = ph.id;
     ph.steps.forEach(function(s){ gs().steps[s.id] = true; });
-    saveDB(); renderKeep(); toast('この章を済みにしました'); return;
+    saveDB(); renderKeep(); toast('この章を済みにしました', un3); return;
   }
   var fb = t.closest('button[data-f]');
   if (fb){
     var g = fb.getAttribute('data-f'), v = fb.getAttribute('data-v');
-    if (g==='miss') filt.miss = !filt.miss; else filt[g] = (filt[g]===v && v!=='') ? '' : v;
+    if (g==='miss') filt.miss = !filt.miss; else filt[g] = v;
     render(); return;
   }
   if (t.id==='bulkLikely'){
@@ -478,7 +612,7 @@ function fetchJSON(u){
 function loadGame(entry){
   var p = window.KOURYAKU_INLINE ? Promise.resolve(window.KOURYAKU_INLINE.data[entry.id]) : fetchJSON(entry.file);
   return p.then(function(g){
-    game = g; pick.ph = ''; DB.last_game = g.id; saveDB();
+    game = g; view.ph = ''; query = ''; document.getElementById('q').value = ''; if (tab==='search') tab = 'chart'; filt = {grade:'', route:'', cat:'', status:'todo', miss:false}; document.getElementById('gameSel').value = entry.id; DB.last_game = g.id; saveDB();
     document.title = g.title + '｜攻略手帖';
     psn = {at:null, earned:{}, how:''};
     var q = window.KOURYAKU_INLINE ? Promise.resolve(window.KOURYAKU_INLINE.psn) : fetchJSON('psn-earned.json').catch(function(){ return null; });
