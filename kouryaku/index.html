@@ -26,6 +26,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 .prog .meta{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);margin-top:4px}
 .tabs{display:flex;gap:2px;margin-top:6px;overflow-x:auto}
 .tabs button{flex:1;min-width:max-content;padding:8px 10px;border:0;background:none;color:var(--sub);font:inherit;border-bottom:3px solid transparent;cursor:pointer}
+@media (max-width:430px){.tabs{gap:0}.tabs button{padding:8px 3px;font-size:14px}}
 .tabs button.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
 main{max-width:860px;margin:0 auto;padding:12px 12px 80px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
@@ -75,7 +76,9 @@ details.more ul li{white-space:pre-line}
 .bs .rp{color:var(--sub);font-size:12px;white-space:nowrap}.bs .all{color:var(--warn)}
 .monbox{background:var(--accent-bg);border-radius:8px;padding:8px 10px;margin:6px 0;font-size:13.5px}
 .mon{border-top:1px solid var(--line);padding:6px 0}.ml{font-size:11.5px;font-weight:700;color:var(--sub);margin-right:6px}
-.gr{white-space:pre-line}
+.gr{white-space:pre-line}.pk{font-size:13.5px}
+.seg{display:flex;margin:8px 0;border:1px solid var(--accent);border-radius:8px;overflow:hidden}
+.seg button{flex:1;font:inherit;padding:7px;border:0;background:var(--card);color:var(--accent);cursor:pointer}.seg button.on{background:var(--accent);color:var(--card);font-weight:700}
 .ac{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:0 5px;margin-right:6px;border:1px solid var(--line);color:var(--sub)}
 .ac.P{background:#b3362b;border-color:#b3362b;color:#fff}.ac.T{background:#2f7a45;border-color:#2f7a45;color:#fff}.ac.S{background:#2b62a8;border-color:#2b62a8;color:#fff}
 .btn.dng{border-color:var(--warn);color:var(--warn)}
@@ -100,6 +103,7 @@ a{color:var(--accent)}
   </div>
   <nav class="tabs" id="tabs">
     <button data-tab="chart" class="on">チャート</button>
+    <button data-tab="pick" style="display:none">おすすめ</button>
     <button data-tab="trophy">トロフィー</button>
     <button data-tab="route">ルート</button>
     <button data-tab="data">データ</button>
@@ -215,26 +219,37 @@ function bossHtml(s){ // ボスの行動順（steps[].b）。行動の先頭1文
     }).join('') + (m.tip ? '<ul>' + m.tip.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '');
   }).join('') + '<div class="small">スタン・ダウン・部位破壊・絆技での阻止が入ると、順番はずれます。</div></div></details>';
 }
-function monHtml(p){ // 章ごとの推奨レベルとおすすめモンスター（phases[].mon）
-  var o = p.mon; if (!o) return '';
-  return '<div class="monbox">' + (o.lv ? '<div><b>推奨レベル</b> ' + esc(o.lv) + '</div>' : '') +
-    '<details class="more" data-more="' + p.id + ':m"><summary>この章のおすすめモンスターと入手方法（名前が出ます）</summary>' +
-    (o.tip ? '<ul>' + o.tip.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
-    o.m.map(function(m){
-      var a = ACT[m[0]];
-      return '<div class="mon"><div>' + (a ? '<span class="ac ' + m[0] + '">' + a[0] + '</span>' : '') + '<b>' + esc(m[1]) + '</b> <span class="small">' + esc(m[2]) + '</span></div>' +
-        '<div><span class="ml">入手</span>' + esc(m[3]) + '</div><div><span class="ml">使い道</span>' + esc(m[4]) + '</div></div>';
-    }).join('') + '</details>' + gearHtml(p) + '</div>';
+function lvHtml(p){ // チャートの章の先頭：推奨レベルと「おすすめ」タブへのボタン（phases[].mon）
+  if (!p.mon) return '';
+  return '<div class="monbox"><b>推奨レベル</b> ' + esc(p.mon.lv || '') + '<br><button class="btn" data-pick="' + p.id + '">この章のおすすめモンスター・装備</button></div>';
 }
-function gearHtml(p){ // 章ごとのおすすめ装備（phases[].mon.g / gt）
-  var o = p.mon; if (!o.g) return '';
-  function row(l, x){ return '<div class="gr"><span class="ml">' + l + '</span>' + esc(x) + '</div>'; }
-  return '<details class="more" data-more="' + p.id + ':g"><summary>この章のおすすめ武器・防具と素材（名前が出ます）</summary>' +
-    (o.gt ? '<ul>' + o.gt.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
-    o.g.map(function(m){
-      return '<div class="mon"><div><span class="ac">' + esc(m[0]) + '</span><b>' + esc(m[1]) + '</b></div><div class="small">' + esc(m[2]) + '</div>' +
-        '<div class="gr"><span class="ml">素材</span>' + (m[3].indexOf('\n')<0 ? '' : '<br>') + esc(m[3]) + '</div>' + row('取り方', m[4]) + row('使い道', m[5]) + '</div>';
-    }).join('') + '</details>';
+var pick = {ph:'', kind:'m'};   // おすすめタブで見ている章と種類（m=モンスター / g=武器・防具）
+function pickPhases(){ return game ? game.phases.filter(function(p){ return p.mon; }) : []; }
+function pickPhase(){ // 選んだ章。まだ選んでいなければ、今進めている章
+  var ps = pickPhases(), id = pick.ph, nx = firstTodoStep(), order = game.phases.indexOf(nx && nx.phase);
+  var hit = ps.filter(function(p){ return p.id === id; })[0];
+  if (hit) return hit;
+  if (order < 0) return ps[ps.length-1];
+  return ps.filter(function(p){ return game.phases.indexOf(p) >= order; })[0] || ps[ps.length-1];
+}
+function ulHtml(a){ return a && a.length ? '<ul class="cv">' + a.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : ''; }
+function rowHtml(l, x){ return '<div class="gr"><span class="ml">' + l + '</span>' + (x.indexOf('\n')<0 ? '' : '<br>') + esc(x) + '</div>'; }
+function renderPick(){ // おすすめタブ：章ごとのモンスター（mon.m / tip）と武器・防具（mon.g / gt）
+  var p = pickPhase(), o = p.mon, kind = o.g ? pick.kind : 'm';
+  var h = '<div class="filters">' + pickPhases().map(function(q){
+    return '<button data-pick="' + q.id + '"' + (q === p ? ' class="on"' : '') + '>' + esc(q.title.replace(/（.*$/, '')) + '</button>';
+  }).join('') + '</div>';
+  h += '<div class="card"><b>' + esc(p.title.replace(/（.*$/, '')) + '</b><div style="font-size:13.5px"><b>推奨レベル</b> ' + esc(o.lv || '') + '</div>';
+  if (o.g) h += '<div class="seg"><button data-kind="m"' + (kind==='m' ? ' class="on"' : '') + '>モンスター</button><button data-kind="g"' + (kind==='g' ? ' class="on"' : '') + '>武器・防具</button></div>';
+  h += '<div class="pk">';
+  if (kind==='m') h += ulHtml(o.tip) + o.m.map(function(m){
+    var a = ACT[m[0]];
+    return '<div class="mon"><div>' + (a ? '<span class="ac ' + m[0] + '">' + a[0] + '</span>' : '') + '<b>' + esc(m[1]) + '</b> <span class="small">' + esc(m[2]) + '</span></div>' + rowHtml('入手', m[3]) + rowHtml('使い道', m[4]) + '</div>';
+  }).join('');
+  else h += ulHtml(o.gt) + o.g.map(function(m){
+    return '<div class="mon"><div><span class="ac">' + esc(m[0]) + '</span><b>' + esc(m[1]) + '</b></div><div class="small">' + esc(m[2]) + '</div>' + rowHtml('素材', m[3]) + rowHtml('取り方', m[4]) + rowHtml('使い道', m[5]) + '</div>';
+  }).join('');
+  return h + '</div></div>';
 }
 function renderChart(){
   var nx = firstTodoStep();
@@ -248,7 +263,7 @@ function renderChart(){
     var done = p.steps.filter(function(s){return stepDone(s.id)}).length;
     var open = nx && nx.phase.id === p.id;
     h += '<details class="card phase" data-ph="' + p.id + '"' + (open ? ' open' : '') + '><summary><span>' + esc(p.title) + '</span><span class="cnt">' + done + '/' + p.steps.length + '</span></summary>';
-    h += '<div class="sum">' + esc(p.summary) + '</div>' + monHtml(p);
+    h += '<div class="sum">' + esc(p.summary) + '</div>' + lvHtml(p);
     p.steps.forEach(function(s){
       h += '<div class="step' + (stepDone(s.id) ? ' done' : '') + (s.warn ? ' warn' : '') + '"><input type="checkbox" data-step="' + s.id + '"' + (stepDone(s.id) ? ' checked' : '') + (stepAuto(s) ? ' disabled title="PSNの取得状況から自動で完了"' : '') + ' aria-label="完了"><div style="flex:1"><div class="tx">' + kindHtml(s) + esc(s.text) + '</div>' + cntHtml(s) + moreHtml(s) + bossHtml(s) + chipHtml(s.t) + '</div></div>';
     });
@@ -359,7 +374,9 @@ function render(){
   var m = document.getElementById('main');
   var rb = document.querySelector('#tabs button[data-tab="route"]'); if (rb && game) rb.textContent = hasRoutes() ? 'ルート' : '注意・出典';
   var tb = document.querySelector('#tabs button[data-tab="trophy"]'); if (tb && game){ tb.style.display = hasTrophies() ? '' : 'none'; if (!hasTrophies() && tab==='trophy') tab = 'chart'; }
-  m.innerHTML = tab==='chart' ? renderChart() : tab==='trophy' ? renderTrophy() : tab==='route' ? renderRoute() : renderData();
+  var pb = document.querySelector('#tabs button[data-tab="pick"]'), hasPick = pickPhases().length > 0;   // おすすめがあるゲームだけタブを出す
+  pb.style.display = hasPick ? '' : 'none'; if (!hasPick && tab==='pick') tab = 'chart';
+  m.innerHTML = tab==='chart' ? renderChart() : tab==='pick' ? renderPick() : tab==='trophy' ? renderTrophy() : tab==='route' ? renderRoute() : renderData();
   renderProgress();
   Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function(b){ b.classList.toggle('on', b.getAttribute('data-tab')===tab); });
 }
@@ -411,6 +428,13 @@ document.getElementById('main').addEventListener('change', function(e){
 });
 document.getElementById('main').addEventListener('click', function(e){
   var t = e.target;
+  var pk = t.closest('[data-pick],[data-kind]');
+  if (pk){
+    if (pk.hasAttribute('data-kind')) pick.kind = pk.getAttribute('data-kind');
+    else pick.ph = pk.getAttribute('data-pick');
+    var jump = tab !== 'pick'; tab = 'pick'; render(); if (jump) window.scrollTo(0,0);
+    return;
+  }
   var chip = t.closest('.chip[data-goto]');
   if (chip){
     var id = chip.getAttribute('data-goto');
@@ -454,7 +478,7 @@ function fetchJSON(u){
 function loadGame(entry){
   var p = window.KOURYAKU_INLINE ? Promise.resolve(window.KOURYAKU_INLINE.data[entry.id]) : fetchJSON(entry.file);
   return p.then(function(g){
-    game = g; DB.last_game = g.id; saveDB();
+    game = g; pick.ph = ''; DB.last_game = g.id; saveDB();
     document.title = g.title + '｜攻略手帖';
     psn = {at:null, earned:{}, how:''};
     var q = window.KOURYAKU_INLINE ? Promise.resolve(window.KOURYAKU_INLINE.psn) : fetchJSON('psn-earned.json').catch(function(){ return null; });
