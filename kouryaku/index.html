@@ -73,6 +73,8 @@ details.more ul li{white-space:pre-line}
 .bs ol{padding-left:24px;margin:2px 0}.bs li{margin:2px 0}
 .bs li.mv{list-style:none;margin-left:-20px;color:var(--sub)}
 .bs .rp{color:var(--sub);font-size:12px;white-space:nowrap}.bs .all{color:var(--warn)}
+.monbox{background:var(--accent-bg);border-radius:8px;padding:8px 10px;margin:6px 0;font-size:13.5px}
+.mon{border-top:1px solid var(--line);padding:6px 0}.ml{font-size:11.5px;font-weight:700;color:var(--sub);margin-right:6px}
 .ac{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:0 5px;margin-right:6px;border:1px solid var(--line);color:var(--sub)}
 .ac.P{background:#b3362b;border-color:#b3362b;color:#fff}.ac.T{background:#2f7a45;border-color:#2f7a45;color:#fff}.ac.S{background:#2b62a8;border-color:#2b62a8;color:#fff}
 .btn.dng{border-color:var(--warn);color:var(--warn)}
@@ -212,6 +214,17 @@ function bossHtml(s){ // ボスの行動順（steps[].b）。行動の先頭1文
     }).join('') + (m.tip ? '<ul>' + m.tip.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '');
   }).join('') + '<div class="small">スタン・ダウン・部位破壊・絆技での阻止が入ると、順番はずれます。</div></div></details>';
 }
+function monHtml(p){ // 章ごとの推奨レベルとおすすめモンスター（phases[].mon）
+  var o = p.mon; if (!o) return '';
+  return '<div class="monbox">' + (o.lv ? '<div><b>推奨レベル</b> ' + esc(o.lv) + '</div>' : '') +
+    '<details class="more" data-more="' + p.id + ':m"><summary>この章のおすすめモンスターと入手方法（名前が出ます）</summary>' +
+    (o.tip ? '<ul>' + o.tip.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+    o.m.map(function(m){
+      var a = ACT[m[0]];
+      return '<div class="mon"><div>' + (a ? '<span class="ac ' + m[0] + '">' + a[0] + '</span>' : '') + '<b>' + esc(m[1]) + '</b> <span class="small">' + esc(m[2]) + '</span></div>' +
+        '<div><span class="ml">入手</span>' + esc(m[3]) + '</div><div><span class="ml">使い道</span>' + esc(m[4]) + '</div></div>';
+    }).join('') + '</details></div>';
+}
 function renderChart(){
   var nx = firstTodoStep();
   var h = '';
@@ -224,7 +237,7 @@ function renderChart(){
     var done = p.steps.filter(function(s){return stepDone(s.id)}).length;
     var open = nx && nx.phase.id === p.id;
     h += '<details class="card phase" data-ph="' + p.id + '"' + (open ? ' open' : '') + '><summary><span>' + esc(p.title) + '</span><span class="cnt">' + done + '/' + p.steps.length + '</span></summary>';
-    h += '<div class="sum">' + esc(p.summary) + '</div>';
+    h += '<div class="sum">' + esc(p.summary) + '</div>' + monHtml(p);
     p.steps.forEach(function(s){
       h += '<div class="step' + (stepDone(s.id) ? ' done' : '') + (s.warn ? ' warn' : '') + '"><input type="checkbox" data-step="' + s.id + '"' + (stepDone(s.id) ? ' checked' : '') + (stepAuto(s) ? ' disabled title="PSNの取得状況から自動で完了"' : '') + ' aria-label="完了"><div style="flex:1"><div class="tx">' + kindHtml(s) + esc(s.text) + '</div>' + cntHtml(s) + moreHtml(s) + bossHtml(s) + chipHtml(s.t) + '</div></div>';
     });
