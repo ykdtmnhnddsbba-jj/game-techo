@@ -75,6 +75,7 @@ details.more ul li{white-space:pre-line}
 .bs .rp{color:var(--sub);font-size:12px;white-space:nowrap}.bs .all{color:var(--warn)}
 .monbox{background:var(--accent-bg);border-radius:8px;padding:8px 10px;margin:6px 0;font-size:13.5px}
 .mon{border-top:1px solid var(--line);padding:6px 0}.ml{font-size:11.5px;font-weight:700;color:var(--sub);margin-right:6px}
+.gr{white-space:pre-line}
 .ac{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:0 5px;margin-right:6px;border:1px solid var(--line);color:var(--sub)}
 .ac.P{background:#b3362b;border-color:#b3362b;color:#fff}.ac.T{background:#2f7a45;border-color:#2f7a45;color:#fff}.ac.S{background:#2b62a8;border-color:#2b62a8;color:#fff}
 .btn.dng{border-color:var(--warn);color:var(--warn)}
@@ -223,7 +224,17 @@ function monHtml(p){ // 章ごとの推奨レベルとおすすめモンスタ�
       var a = ACT[m[0]];
       return '<div class="mon"><div>' + (a ? '<span class="ac ' + m[0] + '">' + a[0] + '</span>' : '') + '<b>' + esc(m[1]) + '</b> <span class="small">' + esc(m[2]) + '</span></div>' +
         '<div><span class="ml">入手</span>' + esc(m[3]) + '</div><div><span class="ml">使い道</span>' + esc(m[4]) + '</div></div>';
-    }).join('') + '</details></div>';
+    }).join('') + '</details>' + gearHtml(p) + '</div>';
+}
+function gearHtml(p){ // 章ごとのおすすめ装備（phases[].mon.g / gt）
+  var o = p.mon; if (!o.g) return '';
+  function row(l, x){ return '<div class="gr"><span class="ml">' + l + '</span>' + esc(x) + '</div>'; }
+  return '<details class="more" data-more="' + p.id + ':g"><summary>この章のおすすめ武器・防具と素材（名前が出ます）</summary>' +
+    (o.gt ? '<ul>' + o.gt.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+    o.g.map(function(m){
+      return '<div class="mon"><div><span class="ac">' + esc(m[0]) + '</span><b>' + esc(m[1]) + '</b></div><div class="small">' + esc(m[2]) + '</div>' +
+        '<div class="gr"><span class="ml">素材</span>' + (m[3].indexOf('\n')<0 ? '' : '<br>') + esc(m[3]) + '</div>' + row('取り方', m[4]) + row('使い道', m[5]) + '</div>';
+    }).join('') + '</details>';
 }
 function renderChart(){
   var nx = firstTodoStep();
