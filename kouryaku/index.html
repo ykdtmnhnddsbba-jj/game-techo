@@ -87,6 +87,13 @@ details.more ul li{white-space:pre-line}
 .x{flex:none;font:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--sub);height:38px;padding:0 8px;cursor:pointer}
 .eadd{width:100%;max-width:none;margin-top:8px;padding:8px 6px}
 .sync{margin-left:auto;font:inherit;font-size:12px;border:0;background:none;color:var(--accent);text-decoration:underline;cursor:pointer;padding:2px 0}.sync.ok{color:var(--ok);text-decoration:none}.sync.need,.sync.bad,.sync.dirty{color:var(--warn)}
+.tm{border-top:1px solid var(--line);padding:9px 0}
+.ts{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.ts>div{flex:1 1 92px;max-width:180px;border:1px solid var(--line);border-radius:8px;padding:5px 2px;text-align:center;font-size:12px;line-height:1.5}
+.ts .l{color:var(--sub);font-weight:700}.ts .ac{margin:0;font-size:12.5px;padding:0 8px}.ts .w{display:block;font-weight:700;font-size:12px;white-space:nowrap}
+.ts>.b0{background:var(--bg)}
+#triQ{width:100%;font:inherit;font-size:16px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+@media (max-width:380px){.ts .w{font-size:11.5px}.tabs button{font-size:13px;padding:8px 1px}}
 .monbox{background:var(--accent-bg);border-radius:8px;padding:8px 10px;margin:6px 0;font-size:13.5px}
 .mon{border-top:1px solid var(--line);padding:6px 0}.ml{font-size:11.5px;font-weight:700;color:var(--sub);margin-right:6px}
 .gr{white-space:pre-line}.pk{font-size:13.5px}
@@ -157,6 +164,7 @@ h1{white-space:nowrap}#gameSel{flex:1;min-width:0;max-width:460px}
     <button data-tab="chart" class="on">チャート</button>
     <button data-tab="pick" style="display:none">おすすめ</button>
     <button data-tab="eco" style="display:none">里孵し</button>
+    <button data-tab="tri" style="display:none">3すくみ</button>
     <button data-tab="trophy">トロフィー</button>
     <button data-tab="route">ルート</button>
   </nav>
@@ -526,6 +534,41 @@ function renderEco(){
 }
 function ecoRegOf(id){ return game.eco.regions.filter(function(r){ return r.areas.some(function(a){ return a.id===id; }); })[0].n; }
 
+/* ---------- 3すくみ（game.tri があるゲームだけ）：土地ごとに出る敵の、通常と怒りなどでの型 ---------- */
+var triQ = '', TNAME = {P:'パワー', T:'テクニック', S:'スピード'}, TWIN = {P:'S', S:'T', T:'P'};   // TWIN=その型に勝つ型
+function triSeen(n){ return !game.tri.mons[n].h || (gs().ecoSeen||{})[n] || (game.eco && game.eco.mons[n] && ecoSeen(n)); }
+function triCur(){ return ecoArea(ui().triArea) || ecoAreas()[0]; }
+function triRow(n, note){
+  var m = game.tri.mons[n];
+  if (!triSeen(n)) return '<div class="tm" style="display:flex;align-items:center;gap:8px"><span style="flex:1">？？？ <span class="small">古龍など' + (note ? '・' + esc(note) : '') + '</span></span><button class="x" data-trisee="' + esc(n) + '">名前を見る</button></div>';
+  return '<div class="tm" data-tm="' + esc(n) + '"><b>' + esc(n) + '</b>' + (note ? ' <span class="small">' + esc(note) + '</span>' : '') + '<div class="ts">' + m.s.map(function(x, i){
+    return '<div' + (i ? '' : ' class="b0"') + '><span class="l">' + esc(x[0]) + '</span><br>' + (TNAME[x[1]] ? '<span class="ac ' + x[1] + '">' + TNAME[x[1]] + '</span><span class="w">' + TNAME[TWIN[x[1]]] + 'で勝つ</span>' : '<span class="ac">未確認</span><span class="w">資料が割れる</span>') + '</div>';
+  }).join('') + '</div>' + (m.q ? '<div class="small" style="margin-top:3px">' + esc(m.q) + '</div>' : '') + '</div>';
+}
+function triList(){
+  var q = norm(triQ).trim();
+  if (q){ // 名前で探すときは、土地に関係なく全部から
+    var ns = Object.keys(game.tri.mons).filter(function(n){ return norm(n).indexOf(q)>=0 && (triSeen(n) || norm(n)===q); });
+    return '<section class="card"><div class="chead"><b>「' + esc(triQ.trim()) + '」</b><span class="cnt small">' + ns.length + '件</span></div>' + (ns.map(function(n){ return triRow(n, triWhere(n)); }).join('') || '<div class="small">見つかりませんでした。</div>') + '</section>';
+  }
+  var a = triCur(), z = game.tri.areas[a.id], mine = ecoRec(a.id).s, r = game.eco.regions.filter(function(x){ return x.areas.indexOf(a)>=0; })[0];
+  function grp(t, rows){ return rows.length ? '<div class="eh">' + t + '</div>' + rows.join('') : ''; }
+  function one(n){ return triRow(n); }
+  return '<div class="seg">' + game.eco.regions.map(function(x){ return '<button data-triarea="' + x.areas[0].id + '"' + (x===r ? ' class="on"' : '') + '>' + x.n + '</button>'; }).join('') + '</div>' +
+    '<div class="filters">' + r.areas.map(function(x){ return '<button data-triarea="' + x.id + '"' + (x===a ? ' class="on"' : '') + '>' + esc(x.n) + '</button>'; }).join('') + '</div>' +
+    '<section class="card" id="tri-' + a.id + '"><b style="font-size:17px">' + esc(a.n) + '</b>' + grp('ふだん出る敵', a.m.map(one)) +
+    grp('里孵しで増やした種（自分の記録から）', mine.filter(function(n){ return a.e.indexOf(n)<0; }).map(one)) + grp('危惧種', a.e.filter(function(n){ return a.m.indexOf(n)<0; }).map(one)) +
+    grp('凶異・侵獣など特別な敵', z.sp.map(function(x){ return triRow(x[0], x[1]); })) + grp('小型', z.z.map(one)) + '</section>';
+}
+function triWhere(n){ // 名前検索のときに出す土地
+  return ecoAreas().filter(function(a){ var z = game.tri.areas[a.id]; return a.m.indexOf(n)>=0 || a.e.indexOf(n)>=0 || z.z.indexOf(n)>=0 || z.sp.some(function(x){ return x[0]===n; }); }).map(function(a){ return a.n; }).join('、');
+}
+function renderTri(){
+  return '<div class="card" style="font-size:13.5px"><b>スピード</b>は<b>パワー</b>に勝ち、<b>パワー</b>は<b>テクニック</b>に勝ち、<b>テクニック</b>は<b>スピード</b>に勝つ。' +
+    '<details class="more" data-more="tri:how"><summary>見方と注意</summary><ul>' + ['左端が通常のとき。右は、怒りや姿が変わったときの敵の型。色の付いた札が敵の型、下の太字がこちらの出す型。','怒りの代わりに、帯電や泥まといで型が変わる敵もいる。敵の見た目が変わったら右の札を見る。','ここに出しているのは通常攻撃の型。自分に黄色か青の山なりの線が来ているときに真っ向勝負になる。赤い直線の技と、全体攻撃には3すくみが効かない。'].map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul></details></div>' +
+    '<input id="triQ" type="search" placeholder="敵の名前で探す" aria-label="敵の名前で探す" autocomplete="off" value="' + esc(triQ) + '"><div id="triList">' + triList() + '</div>';
+}
+
 /* ---------- 検索 ---------- */
 function norm(s){ // 大文字小文字・全角半角・ひらがなカタカナを同じに扱う（文字数は変えない）
   return String(s==null?'':s).replace(/[\uFF01-\uFF5E]/g, function(c){ return String.fromCharCode(c.charCodeAt(0)-0xFEE0); }).replace(/[ぁ-ゖ]/g, function(c){ return String.fromCharCode(c.charCodeAt(0)+0x60); }).replace(/[A-Z]/g, function(c){ return c.toLowerCase(); }).replace(/\u3000/g, ' ');
@@ -533,7 +576,7 @@ function norm(s){ // 大文字小文字・全角半角・ひらがなカタカ�
 var query = '';
 function renderSearch(){
   var ws = norm(query).split(' ').filter(Boolean);
-  if (!ws.length) return '<div class="card small">手順、詳しい説明、おすすめ、里孵し、トロフィーから探します。言葉を空白で区切ると、全部を含むものだけ出ます。</div>';
+  if (!ws.length) return '<div class="card small">手順、詳しい説明、おすすめ、里孵し、3すくみ、トロフィーから探します。言葉を空白で区切ると、全部を含むものだけ出ます。</div>';
   function has(x){ var n = norm(x); return ws.every(function(w){ return n.indexOf(w)>=0; }); }
   function mk(x){ // 最初に一致した所の前後を抜き出して印を付ける
     x = String(x).replace(/\n/g, ' '); var n = norm(x), at = -1;
@@ -556,6 +599,9 @@ function renderSearch(){
     if (p.mon) [['m',p.mon.m,'モンスター',1],['g',p.mon.g,'武器・防具',1]].forEach(function(k){
       (k[1]||[]).forEach(function(m, i){ var x = m.slice(1).join(' '); if (has(x)) hit('data-pk="' + p.id + '|' + k[0] + '|' + i + '"', 'おすすめ' + k[2] + '・' + ti, '<b>' + mk(m[1]) + '</b><br><span class="small">' + mk(m.slice(2).join(' ')) + '</span>'); });
     });
+  });
+  if (game.tri) Object.keys(game.tri.mons).forEach(function(n){
+    if (has(n) && triSeen(n)) hit('data-gotri="' + esc(n) + '"', '3すくみ', '<b>' + mk(n) + '</b><br><span class="small">' + game.tri.mons[n].s.map(function(x){ return esc(x[0]) + '：' + (TNAME[x[1]] || '未確認'); }).join('、') + '</span>');
   });
   ecoAreas().forEach(function(a){
     var ns = a.m.map(function(n){ return [n,'元からいる']; }).concat(a.e.filter(function(n){ return a.m.indexOf(n)<0; }).map(function(n){ return [n,'危惧種の巣']; })).filter(function(x){ return ecoSeen(x[0]); }), area = has(a.n);
@@ -668,14 +714,15 @@ function renderData(){
 /* ---------- 描画と操作 ---------- */
 function render(){
   var m = document.getElementById('main');
-  var rb = document.querySelector('#tabs button[data-tab="route"]'); if (rb && game) rb.textContent = hasRoutes() ? 'ルート・設定' : '注意・設定';
+  var rb = document.querySelector('#tabs button[data-tab="route"]'); if (rb && game) rb.textContent = hasRoutes() ? 'ルート・設定' : 'その他';
   var tb = document.querySelector('#tabs button[data-tab="trophy"]'); if (tb && game){ tb.style.display = hasTrophies() ? '' : 'none'; if (!hasTrophies() && tab==='trophy') tab = 'chart'; }
   var pb = document.querySelector('#tabs button[data-tab="pick"]'), hasPick = pickPhases().length > 0;   // おすすめがあるゲームだけタブを出す
   pb.style.display = hasPick ? '' : 'none'; if (!hasPick && tab==='pick') tab = 'chart';
   document.querySelector('#tabs button[data-tab="eco"]').style.display = game.eco ? '' : 'none'; if (!game.eco && tab==='eco') tab = 'chart';
+  document.querySelector('#tabs button[data-tab="tri"]').style.display = game.tri ? '' : 'none'; if (!game.tri && tab==='tri') tab = 'chart';
   m.className = tab==='chart' || tab==='pick' ? 'side' : tab==='eco' ? 'wide' : '';
   var cs = m.querySelector('.chs'), sx = cs ? cs.scrollLeft : 0;
-  m.innerHTML = tab==='chart' ? renderChart() : tab==='pick' ? renderPick() : tab==='trophy' ? renderTrophy() : tab==='search' ? renderSearch() : tab==='eco' ? renderEco() : renderRoute() + renderData();
+  m.innerHTML = tab==='chart' ? renderChart() : tab==='pick' ? renderPick() : tab==='trophy' ? renderTrophy() : tab==='search' ? renderSearch() : tab==='eco' ? renderEco() : tab==='tri' ? renderTri() : renderRoute() + renderData();
   if ((cs = m.querySelector('.chs'))){ // 選んでいる章のボタンが見える位置まで横に送る
     var on = cs.querySelector('.on'); cs.scrollLeft = sx;
     if (on && (on.offsetLeft - cs.offsetLeft < cs.scrollLeft || on.offsetLeft - cs.offsetLeft + on.offsetWidth > cs.scrollLeft + cs.clientWidth)) cs.scrollLeft = on.offsetLeft - cs.offsetLeft - 20;
@@ -693,7 +740,7 @@ function renderKeep(){ // 開いている章・詳しい説明とスクロール
   window.scrollTo(0, y);
 }
 /* 別の場所へ飛ぶ。ブラウザの「戻る」で元の場所に戻れるように、今の場所を履歴に残す */
-function here(){ return {gid:game.id, tab:tab, ph:view.ph, kind:view.kind, filt:JSON.parse(JSON.stringify(filt)), q:query, er:ecoReg, y:window.scrollY}; }
+function here(){ return {gid:game.id, tab:tab, ph:view.ph, kind:view.kind, filt:JSON.parse(JSON.stringify(filt)), q:query, er:ecoReg, tq:triQ, y:window.scrollY}; }
 function jump(change, target, open){
   if (!view.ph && tab==='chart') view.ph = curPhase().id;
   history.replaceState(here(), ''); change(); render();
@@ -703,7 +750,7 @@ function jump(change, target, open){
   history.pushState(here(), '');
 }
 function restore(v){
-  tab = v.tab; view.ph = v.ph; view.kind = v.kind; filt = v.filt; query = v.q; ecoReg = v.er || ''; document.getElementById('q').value = query;
+  tab = v.tab; view.ph = v.ph; view.kind = v.kind; filt = v.filt; query = v.q; ecoReg = v.er || ''; triQ = v.tq || ''; document.getElementById('q').value = query;
   render(); window.scrollTo(0, v.y);
 }
 window.addEventListener('popstate', function(e){
@@ -761,6 +808,7 @@ document.getElementById('main').addEventListener('change', function(e){
     rd.readAsText(f);
   }
 });
+document.getElementById('main').addEventListener('input', function(e){ if (e.target.id==='triQ'){ triQ = e.target.value; document.getElementById('triList').innerHTML = triList(); } });
 document.getElementById('main').addEventListener('click', function(e){
   var t = e.target;
   var c = t.closest('[data-eco]');
@@ -771,6 +819,9 @@ document.getElementById('main').addEventListener('click', function(e){
     else { un5 = ecoSet(aid, function(v){ v.s.splice(v.s.indexOf(mn), 1); }); renderKeep(); toast(mn + 'を枠から外しました', un5); }
     return;
   }
+  if ((c = t.closest('[data-triarea]'))){ ui().triArea = c.getAttribute('data-triarea'); writeDB(); render(); return; }
+  if ((c = t.closest('[data-trisee]'))){ var g6 = gs(); (g6.ecoSeen || (g6.ecoSeen = {}))[c.getAttribute('data-trisee')] = 1; saveDB(); renderKeep(); return; }
+  if ((c = t.closest('[data-gotri]'))){ var tn = c.getAttribute('data-gotri'); jump(function(){ tab = 'tri'; triQ = tn; }); return; }
   if ((c = t.closest('[data-ereg]'))){ ecoReg = c.getAttribute('data-ereg'); render(); return; }
   if ((c = t.closest('[data-goeco]'))){ var ge = c.getAttribute('data-goeco'); jump(function(){ tab = 'eco'; ecoReg = ecoRegOf(ge); }, 'ec-' + ge); return; }
   c = t.closest('[data-ch]');
@@ -833,7 +884,7 @@ function fetchJSON(u){
 function loadGame(entry){
   var p = window.KOURYAKU_INLINE ? Promise.resolve(window.KOURYAKU_INLINE.data[entry.id]) : fetchJSON(entry.file);
   return p.then(function(g){
-    game = g; view.ph = ''; ecoReg = ''; query = ''; document.getElementById('q').value = ''; if (tab==='search') tab = 'chart'; filt = {grade:'', route:'', cat:'', status:'todo', miss:false}; document.getElementById('gameSel').value = entry.id; DB.last_game = g.id; saveDB();
+    game = g; view.ph = ''; ecoReg = ''; triQ = ''; query = ''; document.getElementById('q').value = ''; if (tab==='search') tab = 'chart'; filt = {grade:'', route:'', cat:'', status:'todo', miss:false}; document.getElementById('gameSel').value = entry.id; DB.last_game = g.id; saveDB();
     document.title = g.title + '｜攻略手帖';
     psn = {at:null, earned:{}, how:''};
     var q = window.KOURYAKU_INLINE ? Promise.resolve(window.KOURYAKU_INLINE.psn) : fetchJSON('psn-earned.json').catch(function(){ return null; });
@@ -850,7 +901,7 @@ function boot(){
     manifest = idx;
     var sel = document.getElementById('gameSel');
     sel.innerHTML = idx.games.map(function(g){ return '<option value="' + esc(g.id) + '">' + esc(g.title) + '（' + esc(g.platform) + '）</option>'; }).join('');
-    var hs = (location.hash||'').replace('#','').split(':'); if (['eco','pick','trophy','route'].indexOf(hs[1])>=0) tab = hs[1];   // #mhs3:eco で里孵しタブを直接開く
+    var hs = (location.hash||'').replace('#','').split(':'); if (['eco','tri','pick','trophy','route'].indexOf(hs[1])>=0) tab = hs[1];   // #mhs3:eco で里孵しタブを直接開く
     var want = hs[0] || DB.last_game || idx.games[0].id;
     var entry = idx.games.find(function(g){ return g.id===want || g.slug===want; }) || idx.games[0];
     sel.value = entry.id;
