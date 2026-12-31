@@ -435,6 +435,8 @@ const G_SCOPE='https://www.googleapis.com/auth/drive.file';
 const G_REDIR=location.origin+location.pathname.replace(/index\.html$/,'');
 /* ログインと Drive の読み書きは手帖共通の ../portal/lib/techo-google.js（ポータルのリポジトリ）。
    トークンは全部の手帖で共通なので、どれか1つの手帖でログインすれば他の手帖もそのまま同期できる */
+/* 攻略手帖（kouryaku/）から来たログインなら、トークンを受け取ったあと元のページへ送り返す。kouryaku/index.html の RET と対 */
+let kBack='';try{if(window===window.top&&/[#&](access_token|error)=/.test(location.hash)){const r=JSON.parse(localStorage.getItem('kouryaku.return')||'null');localStorage.removeItem('kouryaku.return');if(r&&Date.now()-r.t<900000&&/^#[\w:-]*$/.test(r.h))kBack='kouryaku/'+r.h}}catch(e){}
 const GA=window.TechoGoogle?TechoGoogle.create({site:'game',clientId:()=>settings.google_client_id}):null;
 let gAuthMsg=GA?GA.message():'共通ファイル（portal/lib/techo-google.js）を読み込めませんでした。Drive同期は使えません';
 function gLoad(scope){const t=GA&&GA.token(scope);gToken=t?t.t:null;gExp=t?t.e:0;return !!t}
@@ -449,6 +451,7 @@ async function driveAuth(interactive){
 }
 /* 起動時：つないであれば同期する。トークンの取り直しと、開いている間の見回りは共通ファイルがする */
 function gStartup(){
+  if(kBack){location.replace(kBack);return}
   if(gAuthMsg){const m=gAuthMsg;gAuthMsg='';setTimeout(()=>toast(m,6000),400)}
   if(!settings.google_client_id||!GA)return;
   GA.boot(()=>settings.drive_linked,()=>driveSync(false));

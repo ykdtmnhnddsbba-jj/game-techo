@@ -86,6 +86,7 @@ details.more ul li{white-space:pre-line}
 .eh{font-size:12.5px;font-weight:700;color:var(--sub);margin-top:12px}
 .x{flex:none;font:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--sub);height:38px;padding:0 8px;cursor:pointer}
 .eadd{width:100%;max-width:none;margin-top:8px;padding:8px 6px}
+.sync{margin-left:auto;font:inherit;font-size:12px;border:0;background:none;color:var(--accent);text-decoration:underline;cursor:pointer;padding:2px 0}.sync.ok{color:var(--ok);text-decoration:none}.sync.need,.sync.bad,.sync.dirty{color:var(--warn)}
 .monbox{background:var(--accent-bg);border-radius:8px;padding:8px 10px;margin:6px 0;font-size:13.5px}
 .mon{border-top:1px solid var(--line);padding:6px 0}.ml{font-size:11.5px;font-weight:700;color:var(--sub);margin-right:6px}
 .gr{white-space:pre-line}.pk{font-size:13.5px}
@@ -163,6 +164,7 @@ h1{white-space:nowrap}#gameSel{flex:1;min-width:0;max-width:460px}
 <main id="main"><div class="card">読み込み中…</div></main>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="../../portal/lib/techo-google.js?v=2"></script>
 <script>
 (function(){
 'use strict';
@@ -181,9 +183,140 @@ function loadDB(){
   return {schema_version:1, updated_at:null, games:{}, last_game:null};
 }
 var DB = loadDB();
+/* 記録の形（games.<ゲームID>）。端末どうしで混ぜられるように、変えた時刻を項目ごとに持つ
+   trophies{id:{done,updated_at}} / steps{id:true} + su{id:時刻} / eco{土地:{r{種:ランク}, ru{種:時刻}, s[枠の種], st{種:時刻}, u}} / ecoSeen / rz=「記録を消す」を押した時刻 */
+var saved = JSON.stringify(DB.games);   // 最後に保存した中身。保存のたびに比べて、変わった項目にだけ時刻を付ける
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function keys(){ var o = {}; Array.prototype.forEach.call(arguments, function(a){ Object.keys(a||{}).forEach(function(k){ o[k] = 1; }); }); return Object.keys(o); }
+function later(a, b){ return (a||'') > (b||'') ? a : b; }
+function maxT(a, b){ var o = {}; keys(a, b).forEach(function(k){ o[k] = later((a||{})[k], (b||{})[k]); }); return o; }
+function stampGame(p, c, now){ // p=前に保存した中身、c=今の中身。「元に戻す」で消えた項目も、消した時刻を残す
+  p = p || {}; if (c.rz && c.rz > (p.rz||'')) p = {}; c.trophies = c.trophies || {}; c.steps = c.steps || {};   // 記録を消した直後は、前の中身と比べない
+  c.rz = later(p.rz, c.rz); if (!c.rz) delete c.rz;
+  keys(p.trophies, c.trophies).forEach(function(k){
+    var a = (p.trophies||{})[k], b = c.trophies[k];
+    if (!!(a&&a.done) !== !!(b&&b.done)) c.trophies[k] = {done:!!(b&&b.done), updated_at:now}; else if (a && !b) c.trophies[k] = a;
+  });
+  c.su = maxT(p.su, c.su);
+  keys(p.steps, c.steps).forEach(function(k){ if (!!(p.steps||{})[k] !== !!c.steps[k]) c.su[k] = now; });
+  keys(p.eco, c.eco).forEach(function(a){
+    var x = (p.eco||{})[a] || {r:{}, s:[]}, y = (c.eco || (c.eco = {}))[a] || (c.eco[a] = {r:{}, s:[]});
+    y.u = later(x.u, y.u); y.ru = maxT(x.ru, y.ru); y.st = maxT(x.st, y.st);
+    keys(x.r, y.r).forEach(function(k){ if (x.r[k] !== y.r[k]) y.ru[k] = now; });
+    x.s.concat(y.s).forEach(function(k){ if ((x.s.indexOf(k)<0) !== (y.s.indexOf(k)<0)) y.st[k] = now; });
+  });
+}
+function mergeGame(a, b){ // 項目ごとに新しい方を採る。時刻の無い古い記録どうしは、付いている方を残す
+  a = a || {}; b = b || {};
+  var rz = later(a.rz, b.rz) || '', o = {trophies:{}, steps:{}, su:{}};
+  if (rz) o.rz = rz;
+  function pick(ta, va, tb, vb, none){ // 「記録を消す」より前の記録は無かったことにする
+    if (rz && !((ta||'')>rz)) { ta = ''; va = none; } if (rz && !((tb||'')>rz)) { tb = ''; vb = none; }
+    ta = ta||''; tb = tb||''; return ta>tb ? [va,ta] : tb>ta ? [vb,tb] : [va||vb, ta];
+  }
+  keys(a.trophies, b.trophies).forEach(function(k){
+    var x = (a.trophies||{})[k]||{}, y = (b.trophies||{})[k]||{}, r = pick(x.updated_at, !!x.done, y.updated_at, !!y.done, false);
+    if (r[0] || r[1]) o.trophies[k] = {done:r[0], updated_at:r[1]};
+  });
+  keys(a.steps, b.steps, a.su, b.su).forEach(function(k){
+    var r = pick((a.su||{})[k], !!(a.steps||{})[k], (b.su||{})[k], !!(b.steps||{})[k], false);
+    if (r[0]) o.steps[k] = true; if (r[1]) o.su[k] = r[1];
+  });
+  keys(a.eco, b.eco).forEach(function(id){
+    var x = (a.eco||{})[id] || {}, y = (b.eco||{})[id] || {}, e = {r:{}, s:[], ru:{}, st:{}, u:later(x.u, y.u)};
+    function t(z, m, k, has){ return (z[m]||{})[k] || (has ? z.u : ''); }   // 項目ごとの時刻が無い古い形は、土地の時刻で代用
+    keys(x.r, y.r, x.ru, y.ru).forEach(function(k){
+      var p = (x.r||{})[k], q = (y.r||{})[k], r = pick(t(x,'ru',k,p), p, t(y,'ru',k,q), q, undefined);
+      if (r[0]) e.r[k] = r[0]; if (r[1]) e.ru[k] = r[1];
+    });
+    var sx = x.s||[], sy = y.s||[], names = {}; sx.concat(sy).forEach(function(k){ names[k] = 1; });
+    keys(names, x.st, y.st).forEach(function(k){
+      var p = sx.indexOf(k)>=0, q = sy.indexOf(k)>=0, r = pick(t(x,'st',k,p), p, t(y,'st',k,q), q, false);
+      if (r[0]) e.s.push(k); if (r[1]) e.st[k] = r[1];
+    });
+    e.s.sort(function(m, n){ return (e.st[m]||'') < (e.st[n]||'') ? -1 : 1; });
+    if (e.s.length>5) e.s = e.s.slice(-5);   // 別々の端末で足して5種を超えたら、新しい5種を残す
+    (o.eco || (o.eco = {}))[id] = e;
+  });
+  var seen = Object.assign({}, a.ecoSeen, b.ecoSeen); if (Object.keys(seen).length) o.ecoSeen = seen;
+  return o;
+}
+function mergeAll(games){ var o = {}; keys(DB.games, games).forEach(function(k){ o[k] = mergeGame(DB.games[k], (games||{})[k]); }); DB.games = o; }
+function writeDB(){ // 時刻を付けずにそのまま保存（同期で受け取ったときなど）
+  saved = JSON.stringify(DB.games);
+  try { localStorage.setItem(KEY, JSON.stringify(DB)); return true; } catch(e){ toast('保存できませんでした（ブラウザの設定を確認）'); return false; }
+}
 function saveDB(){
-  DB.updated_at = new Date().toISOString();
-  try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch(e){ toast('保存できませんでした（ブラウザの設定を確認）'); }
+  var now = new Date().toISOString(), before = saved, p = JSON.parse(saved);
+  Object.keys(DB.games).forEach(function(k){ if (JSON.stringify(p[k]) !== JSON.stringify(DB.games[k])) stampGame(p[k], DB.games[k], now); });
+  DB.updated_at = now; writeDB();
+  if (saved !== before) scheduleSync();
+}
+window.addEventListener('storage', function(e){ // 同じブラウザの別のタブで変わったら、混ぜて表示も合わせる
+  if (e.key !== KEY || !e.newValue || !game) return;
+  try { var v = JSON.parse(e.newValue); if (v && v.games){ mergeAll(v.games); saved = JSON.stringify(DB.games); renderKeep(); } } catch(err){}
+});
+
+/* ---------- 端末どうしの共有（Google ドライブ） ----------
+   ログインと読み書きは手帖共通の portal/lib/techo-google.js。トークンは全手帖で共通。
+   Google に登録してある戻り先は「ゲーム手帖」（../）だけなので、そこを戻り先として使い、ゲーム手帖がこのページへ送り返す（RET） */
+var DRIVE_FILE = 'kouryaku-db.json', RET = 'kouryaku.return', GSTATE = 'game_gauth_state';
+var CID = '568813131190-9pb3hf0f3g3rbiglkq4nbk88g4eltk9p.apps.googleusercontent.com';   // ゲーム手帖と同じ（公開されても安全なID）
+var GA = null, driveId = null, syncing = false, syncTimer = 0, syncState = 'off', lastSync = 0, syncErr = '';
+(function(){
+  if (!window.TechoGoogle || !/^https?:/.test(location.protocol)) return;
+  var url = location.href;
+  try { history.replaceState(history.state, '', new URL('../', url).pathname); GA = TechoGoogle.create({site:'game', clientId:function(){ return CID; }}); }   // 戻り先は create した時点の場所で決まる
+  catch(e){ console.warn(e); } finally { history.replaceState(history.state, '', url); }
+})();
+function ls(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+function linked(){ // この端末で共有するか。ゲーム手帖でつないである端末なら、押さなくても共有する
+  if (ui().drive === false) return false; if (ui().drive) return true;
+  try { return !!JSON.parse(ls('gamedb.settings.v1')||'{}').drive_linked; } catch(e){ return false; }
+}
+var state0 = ls(GSTATE);
+window.addEventListener('pagehide', function(){ // ログイン画面へ移るときだけ、帰り先を書いておく
+  var s = ls(GSTATE); if (!s || s === state0 || !game) return;
+  try { localStorage.setItem(RET, JSON.stringify({t:Date.now(), h:'#' + slugOf(game.id) + (tab==='chart' || tab==='search' ? '' : ':' + tab)})); } catch(e){}
+});
+function slugOf(id){ var g = manifest && manifest.games.filter(function(x){ return x.id===id; })[0]; return g ? g.slug : ''; }
+function setSync(s){ syncState = s; if (GA) GA.note(s); var c = document.getElementById('syncChip'); if (!c) return;
+  c.textContent = {off:'端末で共有する', need:'共有：要再接続', ok:'共有：同期済み', dirty:'共有：未同期', busy:'共有：同期中', bad:'共有：エラー'}[s]; c.className = 'sync ' + s; }
+function driveSync(byHand){
+  if (!GA || syncing) return Promise.resolve(false);
+  syncing = true; setSync('busy');
+  return GA.ensure(byHand).then(function(ok){
+    if (ok) return;
+    if (byHand && navigator.onLine === false) throw new Error('いまは通信できません。記録はこの端末に残り、つながったら自動で共有します');
+    if (byHand){ ui().drive = true; writeDB(); return GA.redirect(''); }
+    throw new Error('再接続が必要です');
+  }).then(function(){
+    return GA.syncFile(DRIVE_FILE, driveId, function(remote){
+      if (remote.games && typeof remote.games !== 'object') throw new Error('共有ファイルの形が違うため、中止しました');
+      var a = JSON.stringify(mergeSorted(DB.games)); mergeAll(remote.games);
+      var changed = JSON.stringify(mergeSorted(DB.games)) !== a; writeDB();
+      if (changed && game){ renderKeep(); toast('ほかの端末の記録を反映しました'); }
+    }, function(){ return JSON.stringify({_readme:'攻略手帖の記録（端末どうしの共有用）', schema_version:1, updated_at:new Date().toISOString(), games:DB.games}, null, 1); });
+  }).then(function(id){
+    driveId = id; lastSync = Date.now(); syncErr = ''; if (ui().drive !== true){ ui().drive = true; writeDB(); } setSync('ok'); return true;
+  }).catch(function(e){
+    if (e && e.forget) driveId = null; syncErr = e.message; setSync(byHand ? 'bad' : GA.failState(e)); if (byHand) toast(e.message); console.warn(e); return false;
+  }).then(function(r){ syncing = false; if (tab==='route' && game) renderKeep(); return r; });
+}
+function mergeSorted(games){ // 比べるために、キーの順番をそろえる（時刻は見ない）
+  function f(v){ if (!v || typeof v !== 'object') return v; if (Array.isArray(v)) return v.slice().sort(); if (v.done===false) return undefined; var o = {}; Object.keys(v).sort().forEach(function(k){ if (['su','ru','st','u','rz','updated_at'].indexOf(k)<0){ var x = f(v[k]); if (x && typeof x==='object' && !Object.keys(x).length) return; o[k] = x; } }); return o; }
+  return f(games);
+}
+function scheduleSync(){
+  if (!GA || !linked()) return;
+  setSync(syncing ? 'busy' : 'dirty'); clearTimeout(syncTimer);
+  syncTimer = setTimeout(function go(){ if (syncing){ syncTimer = setTimeout(go, 1000); return; } driveSync(false); }, 2500);
+}
+function syncStart(){
+  if (!GA) return;
+  setSync(linked() ? 'need' : 'off');
+  GA.boot(linked, function(){ return linked() ? driveSync(false) : Promise.resolve(false); });
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden && linked() && !syncing && syncState==='ok' && Date.now()-lastSync>20000) driveSync(false); });   // 画面に戻ったら、ほかの端末の変更を取りに行く
 }
 function ui(){ return DB.ui || (DB.ui = {}); }   // 表示の好み（showDone=済んだ手順も見せる）
 function gs(){ // 現在のゲームの状態
@@ -228,7 +361,8 @@ function chartCount(p){ // 章（省略時は全体）の [済み, 全部]
 function renderProgress(){
   var ch = chartCount(), c = hasTrophies() ? counts() : null, a = c ? [c.done, c.total] : ch;   // トロフィーが無いゲームはチャートの進み具合
   document.getElementById('barFill').style.width = (a[1] ? a[0]/a[1]*100 : 0) + '%';
-  document.getElementById('progMeta').innerHTML = (c ? '<span>トロフィー <b>' + c.done + ' / ' + c.total + '</b></span>' : '') + '<span>チャート <b>' + ch[0] + ' / ' + ch[1] + '</b></span>';
+  document.getElementById('progMeta').innerHTML = (c ? '<span>トロフィー <b>' + c.done + ' / ' + c.total + '</b></span>' : '') + '<span>チャート <b>' + ch[0] + ' / ' + ch[1] + '</b></span>' + (GA ? '<button id="syncChip"></button>' : '');
+  setSync(syncState);
 }
 function gradeSum(){
   var c = counts(), d = psn.at && new Date(psn.at);
@@ -347,7 +481,7 @@ function ecoRank(a, n){ return ecoRec(a.id).r[n] || 'C'; }
 function ecoSeen(n){ // 名前を伏せる種（mons[2]==1）は、押して見るか、ランクを記録したら表示
   return game.eco.mons[n][2]!==1 || (gs().ecoSeen||{})[n] || ecoAreas().some(function(a){ var v = ecoRec(a.id); return v.r[n] || v.s.indexOf(n)>=0; });
 }
-function ecoSet(id, fn){ var un = undoer(), v = ecoRec(id, true); fn(v); v.u = new Date().toISOString(); saveDB(); return un; }
+function ecoSet(id, fn){ var un = undoer(), v = ecoRec(id, true); fn(v); saveDB(); return un; }
 function ecoRow(a, n, slot){
   var m = game.eco.mons[n], at = ' data-ea="' + a.id + '" data-en="' + esc(n) + '"', rk = ecoRank(a, n);
   if (!ecoSeen(n)) return '<div class="er"><span class="n">？？？ <span class="small">古龍など</span></span><button class="x" data-eco="see"' + at + '>名前を見る</button></div>';
@@ -524,7 +658,8 @@ function renderData(){
   }
   if (!psn.at && (game.likely||[]).length) h += '<div class="card"><b>推定で一括チェック</b><div class="small" style="margin:4px 0">' + esc(game.profile_note || '') + ' 条件が確定しているものだけを取得済みにします（生存条件つきのものは含みません）。PS5の実際の一覧と照らして直してください。</div>' +
     '<button class="btn pri" id="bulkLikely">推定分をチェックする（' + (game.likely||[]).length + '件）</button></div>';
-  h += '<div class="card"><b>バックアップ</b><div class="small" style="margin:4px 0">このブラウザにだけ保存されています。機種変更やブラウザの掃除の前に書き出してください。</div>' +
+  if (GA) h += '<div class="card"><b>スマホとPCで共有</b><div class="small" style="margin:4px 0">チェックや里孵しのランクを、自分のGoogleドライブの ' + DRIVE_FILE + ' に置いて端末どうしでそろえます。それぞれの端末で一度つなぐと、あとは自動です。' + (syncErr && linked() ? '<br>前回の結果：' + esc(syncErr) : '') + '</div><button class="btn pri" id="syncNow">' + (linked() ? '今すぐ同期' : 'Googleでつなぐ') + '</button>' + (linked() ? '<button class="btn" id="syncOff">この端末では共有しない</button>' : '') + '</div>';
+  h += '<div class="card"><b>バックアップ</b><div class="small" style="margin:4px 0">' + (linked() ? 'Googleドライブにも保存されています。念のため手元にも残したいときに書き出してください。' : 'このブラウザにだけ保存されています。機種変更やブラウザの掃除の前に書き出してください。') + '</div>' +
     '<button class="btn" id="exp">JSONを書き出す</button><button class="btn" id="imp">JSONを読み込む</button><input type="file" id="impFile" accept="application/json,.json" style="display:none"></div>';
   h += '<div class="card"><b>リセット</b><div class="small" style="margin:4px 0">このゲームのチェックと、里孵しなどの記録をすべて消します。</div><button class="btn dng" id="reset">このゲームの記録を消す</button></div>';
   return h;
@@ -581,6 +716,7 @@ window.addEventListener('hashchange', function(){
   var w = location.hash.replace('#','').split(':')[0], en = manifest.games.find(function(g){ return g.id===w || g.slug===w; });
   if (en && en.id!==game.id) loadGame(en);
 });
+document.getElementById('progMeta').addEventListener('click', function(e){ if (e.target.id==='syncChip') driveSync(true).then(function(ok){ if (ok) toast('同期しました'); }); });
 document.getElementById('qBtn').addEventListener('click', function(){
   var qi = document.getElementById('q');
   if (tab==='search'){ tab = 'chart'; render(); window.scrollTo(0,0); return; }
@@ -614,21 +750,10 @@ document.getElementById('main').addEventListener('change', function(e){
       try {
         var v = JSON.parse(rd.result);
         if (!v || !v.games) throw new Error('形式が違います');
-        // 新しい方を採用してマージ（ゲーム単位・トロフィー単位）
+        // 項目ごとに新しい方を採って混ぜる。「記録を消す」より前のバックアップでも戻せるように、消した印は外して混ぜる
         Object.keys(v.games).forEach(function(gid){
-          var cur = DB.games[gid] || {trophies:{}, steps:{}};
-          var inc = v.games[gid] || {};
-          Object.keys(inc.trophies||{}).forEach(function(tid){
-            var a = cur.trophies[tid], b = inc.trophies[tid];
-            if (!a || (b.updated_at||'') > (a.updated_at||'')) cur.trophies[tid] = b;
-          });
-          Object.keys(inc.steps||{}).forEach(function(sid){ if (inc.steps[sid]) cur.steps[sid] = true; });
-          Object.keys(inc.eco||{}).forEach(function(aid){ // 里孵しは土地ごとに新しい方
-            var a = (cur.eco||{})[aid], b = inc.eco[aid];
-            if (b && b.r && Array.isArray(b.s) && (!a || (b.u||'') > (a.u||''))) (cur.eco || (cur.eco = {}))[aid] = b;
-          });
-          if (inc.ecoSeen) cur.ecoSeen = Object.assign({}, cur.ecoSeen, inc.ecoSeen);
-          DB.games[gid] = cur;
+          var cur = Object.assign({}, DB.games[gid]), inc = Object.assign({}, v.games[gid]); delete cur.rz; delete inc.rz;
+          DB.games[gid] = mergeGame(cur, inc);
         });
         saveDB(); render(); toast('読み込みました');
       } catch(err){ toast('読み込めませんでした：' + err.message); }
@@ -691,10 +816,12 @@ document.getElementById('main').addEventListener('click', function(e){
     var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'kouryaku-data.json'; document.body.appendChild(a); a.click(); a.remove();
     return;
   }
+  if (t.id==='syncNow'){ driveSync(true).then(function(ok){ if (ok) toast('同期しました'); }); return; }
+  if (t.id==='syncOff'){ ui().drive = false; clearTimeout(syncTimer); writeDB(); syncErr = ''; setSync('off'); renderKeep(); toast('この端末での共有を止めました'); return; }
   if (t.id==='imp'){ document.getElementById('impFile').click(); return; }
   if (t.id==='reset'){
-    if (confirm('このゲームのチェックをすべて消します。元に戻せません。よろしいですか？')){
-      DB.games[game.id] = {trophies:{}, steps:{}}; saveDB(); render(); toast('消しました');
+    if (confirm('このゲームの記録をすべて消します。' + (linked() ? '共有しているほかの端末からも消えます。' : '') + '元に戻せません。よろしいですか？')){
+      DB.games[game.id] = {trophies:{}, steps:{}, rz:new Date().toISOString()}; saveDB(); render(); toast('消しました');
     }
   }
 });
@@ -723,7 +850,7 @@ function boot(){
     manifest = idx;
     var sel = document.getElementById('gameSel');
     sel.innerHTML = idx.games.map(function(g){ return '<option value="' + esc(g.id) + '">' + esc(g.title) + '（' + esc(g.platform) + '）</option>'; }).join('');
-    var hs = (location.hash||'').replace('#','').split(':'); if (hs[1]) tab = hs[1]==='eco' ? 'eco' : tab;   // #mhs3:eco で里孵しタブを直接開く
+    var hs = (location.hash||'').replace('#','').split(':'); if (['eco','pick','trophy','route'].indexOf(hs[1])>=0) tab = hs[1];   // #mhs3:eco で里孵しタブを直接開く
     var want = hs[0] || DB.last_game || idx.games[0].id;
     var entry = idx.games.find(function(g){ return g.id===want || g.slug===want; }) || idx.games[0];
     sel.value = entry.id;
@@ -731,7 +858,7 @@ function boot(){
       var en = idx.games.find(function(g){ return g.id===sel.value; });
       history.replaceState(null,'','#'+en.slug); loadGame(en);
     });
-    return loadGame(entry);
+    return loadGame(entry).then(syncStart);
   }).catch(function(err){
     document.getElementById('main').innerHTML = '<div class="err">データを読み込めませんでした：' + esc(err.message) + '<br>ファイルを直接開かず、公開サイト（GitHub Pages）から開いてください。</div>';
   });
