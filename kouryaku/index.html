@@ -76,6 +76,16 @@ details.more ul li{white-space:pre-line}
 .bs li.mv{list-style:none;margin-left:-20px;color:var(--sub)}
 .bs .rp{color:var(--sub);font-size:12px;white-space:nowrap}.bs .all{color:var(--warn)}
 .mon{scroll-margin-top:130px}
+.egrid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.egrid .card{margin:0}
+@media (min-width:900px){main.wide{max-width:1120px}.egrid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+.er{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line)}.er>.n{flex:1;min-width:0;line-height:1.4}
+.rk{flex:none;display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.rk button{font:inherit;font-weight:700;width:36px;height:38px;border:0;border-left:1px solid var(--line);background:var(--card);color:var(--sub);cursor:pointer;padding:0}.rk button:first-child{border-left:0}
+.rk button.on{background:var(--sub);color:var(--card)}.rk button.on.B{background:var(--accent)}.rk button.on.A{background:var(--ok)}.rk button.on.S{background:var(--gold);color:#fff}
+@media (max-width:430px){.seg button{padding:7px 2px;font-size:14px;white-space:nowrap}}
+.eh{font-size:12.5px;font-weight:700;color:var(--sub);margin-top:12px}
+.x{flex:none;font:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--sub);height:38px;padding:0 8px;cursor:pointer}
+.eadd{width:100%;max-width:none;margin-top:8px;padding:8px 6px}
 .monbox{background:var(--accent-bg);border-radius:8px;padding:8px 10px;margin:6px 0;font-size:13.5px}
 .mon{border-top:1px solid var(--line);padding:6px 0}.ml{font-size:11.5px;font-weight:700;color:var(--sub);margin-right:6px}
 .gr{white-space:pre-line}.pk{font-size:13.5px}
@@ -145,6 +155,7 @@ h1{white-space:nowrap}#gameSel{flex:1;min-width:0;max-width:460px}
   <nav class="tabs" id="tabs">
     <button data-tab="chart" class="on">チャート</button>
     <button data-tab="pick" style="display:none">おすすめ</button>
+    <button data-tab="eco" style="display:none">里孵し</button>
     <button data-tab="trophy">トロフィー</button>
     <button data-tab="route">ルート</button>
   </nav>
@@ -306,7 +317,7 @@ function renderPick(){ // おすすめタブ：章ごとのモンスター（mon
 }
 function stepHtml(s, nx){
   var dn = stepDone(s.id), au = stepAuto(s);
-  return '<div id="st-' + s.id + '" class="step' + (dn ? ' done' : '') + (s.warn ? ' warn' : '') + (nx ? ' nx' : '') + '"><label class="ck"><input type="checkbox" data-step="' + s.id + '"' + (dn ? ' checked' : '') + (au ? ' disabled title="PSNの取得状況から自動で完了"' : '') + ' aria-label="完了"></label><div style="flex:1;min-width:0">' + (nx ? '<div class="nxl">次にやること</div>' : '') + '<div class="tx">' + kindHtml(s) + esc(s.text) + '</div>' + cntHtml(s) + moreHtml(s) + bossHtml(s) + chipHtml(s.t) + '</div></div>';
+  return '<div id="st-' + s.id + '" class="step' + (dn ? ' done' : '') + (s.warn ? ' warn' : '') + (nx ? ' nx' : '') + '"><label class="ck"><input type="checkbox" data-step="' + s.id + '"' + (dn ? ' checked' : '') + (au ? ' disabled title="PSNの取得状況から自動で完了"' : '') + ' aria-label="完了"></label><div style="flex:1;min-width:0">' + (nx ? '<div class="nxl">次にやること</div>' : '') + '<div class="tx">' + kindHtml(s) + esc(s.text) + '</div>' + cntHtml(s) + moreHtml(s) + bossHtml(s) + (s.eco && game.eco ? '<button class="lnk" data-goeco="' + s.eco + '">里孵しの一覧とランクを見る</button>' : '') + chipHtml(s.t) + '</div></div>';
 }
 function renderChart(){ // 1章ずつ表示。済んだ手順はたたむ（ui().showDone で全部見せる）
   var nx = firstTodoStep(), p = curPhase(), i = game.phases.indexOf(p), c = chartCount(p), show = !!ui().showDone;
@@ -323,6 +334,64 @@ function renderChart(){ // 1章ずつ表示。済んだ手順はたたむ（ui()
   return h + '</section></div>';
 }
 
+/* ---------- 里孵し（game.eco があるゲームだけ） ----------
+   記録は gs().eco[土地] = {r:{モンスター:ランク}, s:[里孵し枠に入れた種], u:更新時刻}。枠から外してもランクは残る */
+var RK = ['C','B','A','S'], ecoReg = '';
+function ecoAreas(){ return game.eco ? [].concat.apply([], game.eco.regions.map(function(r){ return r.areas; })) : []; }
+function ecoArea(id){ return ecoAreas().filter(function(a){ return a.id===id; })[0]; }
+function ecoRec(id, make){
+  var g = gs(), v = g.eco && g.eco[id]; if (v || !make) return v || {r:{}, s:[]};
+  if (!g.eco) g.eco = {}; return g.eco[id] = {r:{}, s:[]};
+}
+function ecoRank(a, n){ return ecoRec(a.id).r[n] || 'C'; }
+function ecoSeen(n){ // 名前を伏せる種（mons[2]==1）は、押して見るか、ランクを記録したら表示
+  return game.eco.mons[n][2]!==1 || (gs().ecoSeen||{})[n] || ecoAreas().some(function(a){ var v = ecoRec(a.id); return v.r[n] || v.s.indexOf(n)>=0; });
+}
+function ecoSet(id, fn){ var un = undoer(), v = ecoRec(id, true); fn(v); v.u = new Date().toISOString(); saveDB(); return un; }
+function ecoRow(a, n, slot){
+  var m = game.eco.mons[n], at = ' data-ea="' + a.id + '" data-en="' + esc(n) + '"', rk = ecoRank(a, n);
+  if (!ecoSeen(n)) return '<div class="er"><span class="n">？？？ <span class="small">古龍など</span></span><button class="x" data-eco="see"' + at + '>名前を見る</button></div>';
+  return '<div class="er"><span class="n"><b>' + esc(n) + '</b><br><span class="ac ' + m[0] + '">' + ACT[m[0]][0] + '</span><span class="small">' + m[1] + '属性</span></span>' +
+    '<span class="rk" role="group" aria-label="' + esc(n) + 'の生態ランク">' + RK.map(function(r){ return '<button data-eco="rank" data-r="' + r + '"' + at + ' aria-pressed="' + (r===rk) + '"' + (r===rk ? ' class="on ' + r + '"' : '') + '>' + r + '</button>'; }).join('') + '</span>' +
+    (slot ? '<button class="x" data-eco="out"' + at + '>外す</button>' : '') + '</div>';
+}
+function ecoMut(a){ // この土地にいる種から起きる突然変異
+  var v = ecoRec(a.id), here = a.m.concat(v.s);
+  return game.eco.mut.filter(function(x){ return x.b.some(function(b){ return here.indexOf(b)>=0; }) && (!x.at || x.at===a.el || x.at===a.id) && v.s.indexOf(x.n)<0; }).map(function(x){
+    var ok = x.b.some(function(b){ return here.indexOf(b)>=0 && RK.indexOf(ecoRank(a, b))>=RK.indexOf(x.r); });
+    return '<li><b>' + esc(x.n) + '</b>：' + esc(x.b[0]) + (x.b.length>1 ? '（亜種でも可）' : '') + 'がランク' + x.r + (ok ? ' <span class="cnt2" style="margin:0">ランク達成</span>' : '') + (x.c ? '<br><span class="small">' + esc(x.c) + '</span>' : '') + '</li>';
+  });
+}
+function ecoCard(a){
+  var v = ecoRec(a.id), full = v.s.length>=5, s = a.m.filter(function(n){ return ecoRank(a, n)==='S'; }).length, mu = ecoMut(a);
+  var all = Object.keys(game.eco.mons).filter(function(n){ return a.m.indexOf(n)<0 && v.s.indexOf(n)<0; });
+  function grp(l, ns){ return ns.length ? '<optgroup label="' + l + '">' + ns.map(function(n){ return '<option>' + esc(n) + '</option>'; }).join('') + '</optgroup>' : ''; }
+  function kind(k){ return all.filter(function(n){ return game.eco.mons[n][2]===k && a.e.indexOf(n)<0; }).sort(function(x,y){ return x.localeCompare(y,'ja'); }); }
+  var h = '<section class="card" id="ec-' + a.id + '" style="scroll-margin-top:130px"><div class="chead"><b>' + esc(a.n) + ' <span class="ac" style="font-size:12px">' + a.el + '属性</span></b><span class="cnt small">S ' + s + '/5</span></div>' +
+    (a.c ? '<div class="small">' + esc(a.c) + 'を倒してキャンプを作ると、里孵しできる</div>' : '') +
+    '<div class="eh">元からいる5種</div>' + a.m.map(function(n){ return ecoRow(a, n); }).join('') +
+    '<div class="eh">里孵し枠 ' + v.s.length + '/5</div>' + v.s.map(function(n){ return ecoRow(a, n, true); }).join('') +
+    (a.e.length ? '<div class="small" style="margin-top:4px">この土地の巣で手に入る危惧種：' + esc(a.e.join('、')) + '</div>' : '') +
+    (full ? '<div class="small" style="margin-top:6px">枠がいっぱい。別の種を入れるときは、先に1つ外してね。</div>' :
+      '<select class="eadd" data-ecoadd="' + a.id + '" aria-label="' + esc(a.n) + 'に里孵ししたモンスターを追加"><option value="">里孵ししたモンスターを追加</option>' + grp('この土地の危惧種', a.e.filter(function(n){ return v.s.indexOf(n)<0; })) + grp('ふつうの種・危惧種', kind(0)) + grp('突然変異', kind(2)) + grp('古龍など', kind(1)) + '</select>');
+  var old = Object.keys(v.r).filter(function(n){ return a.m.indexOf(n)<0 && v.s.indexOf(n)<0; });
+  if (old.length) h += '<div class="small" style="margin-top:6px">枠から外した種の記録：' + old.map(function(n){ return esc(n) + ' ' + v.r[n]; }).join('、') + '</div>';
+  if (mu.length) h += '<details class="more" data-more="eco:' + a.id + '"><summary>この土地で起きる突然変異 ' + mu.length + '件</summary><ul>' + mu.join('') + '</ul></details>';
+  return h + '</section>';
+}
+function renderEco(){
+  var R = game.eco.regions, cur = R.filter(function(r){ return r.n===ecoReg; })[0] || R[0], c = {S:0, A:0, n:0};
+  ecoAreas().forEach(function(a){ a.m.forEach(function(n){ var r = ecoRank(a, n); c.n++; if (r==='S') c.S++; if (r==='S' || r==='A') c.A++; }); });
+  return '<div class="card" style="font-size:13.5px">元からいる種：<b>S ' + c.S + '/' + c.n + '</b>、A以上 <b>' + c.A + '/' + c.n + '</b>' +
+    '<details class="more" data-more="eco:how"><summary>使い方と里孵しの決まり</summary><ul>' + ulHtml(['今のランクを C・B・A・S から押すと記録される。元からいる種は、ゲームの始まりに合わせてCにしてある。',
+      '1つの土地にいるのは最大10種。元からいる5種は外せない。残り5枠に、よそのモンスターを里孵しできる。',
+      'ランクは土地ごとに別。枠から外れても、上げたランクは残る。',
+      'Aで双属性（土地の属性と違う種の場合）、SでSランク遺伝子を持つ子が生まれるようになる。']).replace(/^<ul class="cv">|<\/ul>$/g, '') + '</ul></details></div>' +
+    '<div class="seg">' + R.map(function(r){ return '<button data-ereg="' + r.n + '"' + (r===cur ? ' class="on"' : '') + '>' + r.n + '</button>'; }).join('') + '</div>' +
+    '<div class="egrid">' + cur.areas.map(ecoCard).join('') + '</div>';
+}
+function ecoRegOf(id){ return game.eco.regions.filter(function(r){ return r.areas.some(function(a){ return a.id===id; }); })[0].n; }
+
 /* ---------- 検索 ---------- */
 function norm(s){ // 大文字小文字・全角半角・ひらがなカタカナを同じに扱う（文字数は変えない）
   return String(s==null?'':s).replace(/[\uFF01-\uFF5E]/g, function(c){ return String.fromCharCode(c.charCodeAt(0)-0xFEE0); }).replace(/[ぁ-ゖ]/g, function(c){ return String.fromCharCode(c.charCodeAt(0)+0x60); }).replace(/[A-Z]/g, function(c){ return c.toLowerCase(); }).replace(/\u3000/g, ' ');
@@ -330,7 +399,7 @@ function norm(s){ // 大文字小文字・全角半角・ひらがなカタカ�
 var query = '';
 function renderSearch(){
   var ws = norm(query).split(' ').filter(Boolean);
-  if (!ws.length) return '<div class="card small">手順、詳しい説明、おすすめ、トロフィーから探します。言葉を空白で区切ると、全部を含むものだけ出ます。</div>';
+  if (!ws.length) return '<div class="card small">手順、詳しい説明、おすすめ、里孵し、トロフィーから探します。言葉を空白で区切ると、全部を含むものだけ出ます。</div>';
   function has(x){ var n = norm(x); return ws.every(function(w){ return n.indexOf(w)>=0; }); }
   function mk(x){ // 最初に一致した所の前後を抜き出して印を付ける
     x = String(x).replace(/\n/g, ' '); var n = norm(x), at = -1;
@@ -353,6 +422,11 @@ function renderSearch(){
     if (p.mon) [['m',p.mon.m,'モンスター',1],['g',p.mon.g,'武器・防具',1]].forEach(function(k){
       (k[1]||[]).forEach(function(m, i){ var x = m.slice(1).join(' '); if (has(x)) hit('data-pk="' + p.id + '|' + k[0] + '|' + i + '"', 'おすすめ' + k[2] + '・' + ti, '<b>' + mk(m[1]) + '</b><br><span class="small">' + mk(m.slice(2).join(' ')) + '</span>'); });
     });
+  });
+  ecoAreas().forEach(function(a){
+    var ns = a.m.map(function(n){ return [n,'元からいる']; }).concat(a.e.filter(function(n){ return a.m.indexOf(n)<0; }).map(function(n){ return [n,'危惧種の巣']; })).filter(function(x){ return ecoSeen(x[0]); }), area = has(a.n);
+    ns.forEach(function(x){ if (!area && has(x[0])) hit('data-goeco="' + a.id + '"', '里孵し・' + ecoRegOf(a.id), '<b>' + mk(x[0]) + '</b><br><span class="small">' + esc(a.n) + '（' + x[1] + '）</span>'); });
+    if (area) hit('data-goeco="' + a.id + '"', '里孵し・' + ecoRegOf(a.id), '<b>' + mk(a.n) + '</b>');
   });
   game.trophies.forEach(function(t){
     if (!has([t.name, t.cond, t.tip].join(' '))) return;
@@ -452,7 +526,7 @@ function renderData(){
     '<button class="btn pri" id="bulkLikely">推定分をチェックする（' + (game.likely||[]).length + '件）</button></div>';
   h += '<div class="card"><b>バックアップ</b><div class="small" style="margin:4px 0">このブラウザにだけ保存されています。機種変更やブラウザの掃除の前に書き出してください。</div>' +
     '<button class="btn" id="exp">JSONを書き出す</button><button class="btn" id="imp">JSONを読み込む</button><input type="file" id="impFile" accept="application/json,.json" style="display:none"></div>';
-  h += '<div class="card"><b>リセット</b><div class="small" style="margin:4px 0">このゲームのチェックをすべて外します。</div><button class="btn dng" id="reset">このゲームの記録を消す</button></div>';
+  h += '<div class="card"><b>リセット</b><div class="small" style="margin:4px 0">このゲームのチェックと、里孵しなどの記録をすべて消します。</div><button class="btn dng" id="reset">このゲームの記録を消す</button></div>';
   return h;
 }
 
@@ -463,9 +537,10 @@ function render(){
   var tb = document.querySelector('#tabs button[data-tab="trophy"]'); if (tb && game){ tb.style.display = hasTrophies() ? '' : 'none'; if (!hasTrophies() && tab==='trophy') tab = 'chart'; }
   var pb = document.querySelector('#tabs button[data-tab="pick"]'), hasPick = pickPhases().length > 0;   // おすすめがあるゲームだけタブを出す
   pb.style.display = hasPick ? '' : 'none'; if (!hasPick && tab==='pick') tab = 'chart';
-  m.className = tab==='chart' || tab==='pick' ? 'side' : '';
+  document.querySelector('#tabs button[data-tab="eco"]').style.display = game.eco ? '' : 'none'; if (!game.eco && tab==='eco') tab = 'chart';
+  m.className = tab==='chart' || tab==='pick' ? 'side' : tab==='eco' ? 'wide' : '';
   var cs = m.querySelector('.chs'), sx = cs ? cs.scrollLeft : 0;
-  m.innerHTML = tab==='chart' ? renderChart() : tab==='pick' ? renderPick() : tab==='trophy' ? renderTrophy() : tab==='search' ? renderSearch() : renderRoute() + renderData();
+  m.innerHTML = tab==='chart' ? renderChart() : tab==='pick' ? renderPick() : tab==='trophy' ? renderTrophy() : tab==='search' ? renderSearch() : tab==='eco' ? renderEco() : renderRoute() + renderData();
   if ((cs = m.querySelector('.chs'))){ // 選んでいる章のボタンが見える位置まで横に送る
     var on = cs.querySelector('.on'); cs.scrollLeft = sx;
     if (on && (on.offsetLeft - cs.offsetLeft < cs.scrollLeft || on.offsetLeft - cs.offsetLeft + on.offsetWidth > cs.scrollLeft + cs.clientWidth)) cs.scrollLeft = on.offsetLeft - cs.offsetLeft - 20;
@@ -483,7 +558,7 @@ function renderKeep(){ // 開いている章・詳しい説明とスクロール
   window.scrollTo(0, y);
 }
 /* 別の場所へ飛ぶ。ブラウザの「戻る」で元の場所に戻れるように、今の場所を履歴に残す */
-function here(){ return {gid:game.id, tab:tab, ph:view.ph, kind:view.kind, filt:JSON.parse(JSON.stringify(filt)), q:query, y:window.scrollY}; }
+function here(){ return {gid:game.id, tab:tab, ph:view.ph, kind:view.kind, filt:JSON.parse(JSON.stringify(filt)), q:query, er:ecoReg, y:window.scrollY}; }
 function jump(change, target, open){
   if (!view.ph && tab==='chart') view.ph = curPhase().id;
   history.replaceState(here(), ''); change(); render();
@@ -493,7 +568,7 @@ function jump(change, target, open){
   history.pushState(here(), '');
 }
 function restore(v){
-  tab = v.tab; view.ph = v.ph; view.kind = v.kind; filt = v.filt; query = v.q; document.getElementById('q').value = query;
+  tab = v.tab; view.ph = v.ph; view.kind = v.kind; filt = v.filt; query = v.q; ecoReg = v.er || ''; document.getElementById('q').value = query;
   render(); window.scrollTo(0, v.y);
 }
 window.addEventListener('popstate', function(e){
@@ -503,7 +578,7 @@ window.addEventListener('popstate', function(e){
 });
 window.addEventListener('hashchange', function(){
   if (history.state || !manifest) return;
-  var w = location.hash.replace('#',''), en = manifest.games.find(function(g){ return g.id===w || g.slug===w; });
+  var w = location.hash.replace('#','').split(':')[0], en = manifest.games.find(function(g){ return g.id===w || g.slug===w; });
   if (en && en.id!==game.id) loadGame(en);
 });
 document.getElementById('qBtn').addEventListener('click', function(){
@@ -526,6 +601,10 @@ document.getElementById('main').addEventListener('change', function(e){
   } else if (el.hasAttribute('data-tr')){
     var un2 = undoer(); setGot(el.getAttribute('data-tr'), el.checked);
     renderKeep(); toast(el.checked ? '取得済みにしました' : '未取得に戻しました', un2);
+  } else if (el.hasAttribute('data-ecoadd')){
+    if (!el.value) return;
+    var en = el.value, un4 = ecoSet(el.getAttribute('data-ecoadd'), function(v){ if (v.s.length<5 && v.s.indexOf(en)<0) v.s.push(en); if (!v.r[en]) v.r[en] = 'C'; });
+    renderKeep(); toast(en + 'を追加しました', un4);
   } else if (el.hasAttribute('data-fs')){
     filt[el.getAttribute('data-fs')] = el.value; render();
   } else if (el.id==='impFile'){
@@ -544,6 +623,11 @@ document.getElementById('main').addEventListener('change', function(e){
             if (!a || (b.updated_at||'') > (a.updated_at||'')) cur.trophies[tid] = b;
           });
           Object.keys(inc.steps||{}).forEach(function(sid){ if (inc.steps[sid]) cur.steps[sid] = true; });
+          Object.keys(inc.eco||{}).forEach(function(aid){ // 里孵しは土地ごとに新しい方
+            var a = (cur.eco||{})[aid], b = inc.eco[aid];
+            if (b && b.r && Array.isArray(b.s) && (!a || (b.u||'') > (a.u||''))) (cur.eco || (cur.eco = {}))[aid] = b;
+          });
+          if (inc.ecoSeen) cur.ecoSeen = Object.assign({}, cur.ecoSeen, inc.ecoSeen);
           DB.games[gid] = cur;
         });
         saveDB(); render(); toast('読み込みました');
@@ -554,7 +638,17 @@ document.getElementById('main').addEventListener('change', function(e){
 });
 document.getElementById('main').addEventListener('click', function(e){
   var t = e.target;
-  var c = t.closest('[data-ch]');
+  var c = t.closest('[data-eco]');
+  if (c){
+    var act = c.getAttribute('data-eco'), aid = c.getAttribute('data-ea'), mn = c.getAttribute('data-en'), un5;
+    if (act==='see'){ var g5 = gs(); (g5.ecoSeen || (g5.ecoSeen = {}))[mn] = 1; saveDB(); renderKeep(); return; }
+    if (act==='rank'){ var nr = c.getAttribute('data-r'); if (ecoRank(ecoArea(aid), mn)===nr && ecoRec(aid).r[mn]) return; un5 = ecoSet(aid, function(v){ v.r[mn] = nr; }); renderKeep(); toast(mn + 'をランク' + nr + 'にしました', un5); }
+    else { un5 = ecoSet(aid, function(v){ v.s.splice(v.s.indexOf(mn), 1); }); renderKeep(); toast(mn + 'を枠から外しました', un5); }
+    return;
+  }
+  if ((c = t.closest('[data-ereg]'))){ ecoReg = c.getAttribute('data-ereg'); render(); return; }
+  if ((c = t.closest('[data-goeco]'))){ var ge = c.getAttribute('data-goeco'); jump(function(){ tab = 'eco'; ecoReg = ecoRegOf(ge); }, 'ec-' + ge); return; }
+  c = t.closest('[data-ch]');
   if (c){ view.ph = c.getAttribute('data-ch'); var nv = !!c.closest('.chs'); render(); if (!nv || window.innerWidth>=900) window.scrollTo(0,0); return; }
   if (t.closest('[data-showdone]')){ ui().showDone = !ui().showDone; saveDB(); renderKeep(); return; }
   if ((c = t.closest('[data-kind]'))){ view.kind = c.getAttribute('data-kind'); render(); return; }
@@ -612,7 +706,7 @@ function fetchJSON(u){
 function loadGame(entry){
   var p = window.KOURYAKU_INLINE ? Promise.resolve(window.KOURYAKU_INLINE.data[entry.id]) : fetchJSON(entry.file);
   return p.then(function(g){
-    game = g; view.ph = ''; query = ''; document.getElementById('q').value = ''; if (tab==='search') tab = 'chart'; filt = {grade:'', route:'', cat:'', status:'todo', miss:false}; document.getElementById('gameSel').value = entry.id; DB.last_game = g.id; saveDB();
+    game = g; view.ph = ''; ecoReg = ''; query = ''; document.getElementById('q').value = ''; if (tab==='search') tab = 'chart'; filt = {grade:'', route:'', cat:'', status:'todo', miss:false}; document.getElementById('gameSel').value = entry.id; DB.last_game = g.id; saveDB();
     document.title = g.title + '｜攻略手帖';
     psn = {at:null, earned:{}, how:''};
     var q = window.KOURYAKU_INLINE ? Promise.resolve(window.KOURYAKU_INLINE.psn) : fetchJSON('psn-earned.json').catch(function(){ return null; });
@@ -629,7 +723,8 @@ function boot(){
     manifest = idx;
     var sel = document.getElementById('gameSel');
     sel.innerHTML = idx.games.map(function(g){ return '<option value="' + esc(g.id) + '">' + esc(g.title) + '（' + esc(g.platform) + '）</option>'; }).join('');
-    var want = (location.hash||'').replace('#','') || DB.last_game || idx.games[0].id;
+    var hs = (location.hash||'').replace('#','').split(':'); if (hs[1]) tab = hs[1]==='eco' ? 'eco' : tab;   // #mhs3:eco で里孵しタブを直接開く
+    var want = hs[0] || DB.last_game || idx.games[0].id;
     var entry = idx.games.find(function(g){ return g.id===want || g.slug===want; }) || idx.games[0];
     sel.value = entry.id;
     sel.addEventListener('change', function(){
