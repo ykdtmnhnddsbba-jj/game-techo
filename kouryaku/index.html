@@ -94,6 +94,7 @@ details.more ul li{white-space:pre-line}
 .ts>.b0{background:var(--bg)}
 #triQ{width:100%;font:inherit;font-size:16px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 @media (max-width:380px){.ts .w{font-size:11.5px}.tabs button{font-size:13px;padding:8px 1px}}
+.ims{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}.ims a{font-size:13px;text-decoration:none;border:1px solid var(--accent);border-radius:8px;padding:6px 10px;background:var(--card)}
 .monbox{background:var(--accent-bg);border-radius:8px;padding:8px 10px;margin:6px 0;font-size:13.5px}
 .mon{border-top:1px solid var(--line);padding:6px 0}.ml{font-size:11.5px;font-weight:700;color:var(--sub);margin-right:6px}
 .gr{white-space:pre-line}.pk{font-size:13.5px}
@@ -399,6 +400,10 @@ function chipHtml(ids){
   }).join('') + '</div>';
 }
 function cntHtml(s){ return s.cnt ? '<div class="cnt2">' + esc(s.cnt) + '</div>' : ''; }   // 「ここまでで何匹」の目安（steps[].cnt）
+function imgHtml(s){ // 場所の写真や地図（ほかのサイト）へのボタン（steps[].im=[[表示名, URL]], imn=写真の番号の対応）
+  if (!s.im) return '';
+  return '<div class="ims">' + s.im.map(function(x){ return '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(x[0]) + '</a>'; }).join('') + '</div>' + (s.imn ? '<div class="small">写真の番号：' + esc(s.imn) + '</div>' : '');
+}
 function kindHtml(s){ return s.k && KIND[s.k] ? '<span class="kd ' + s.k + '">' + KIND[s.k] + '</span>' : ''; }
 function moreHtml(s){ // 折りたたみの詳しい説明（steps[].d / dl）
   if (!s.d || !s.d.length) return '';
@@ -459,7 +464,7 @@ function renderPick(){ // おすすめタブ：章ごとのモンスター（mon
 }
 function stepHtml(s, nx){
   var dn = stepDone(s.id), au = stepAuto(s);
-  return '<div id="st-' + s.id + '" class="step' + (dn ? ' done' : '') + (s.warn ? ' warn' : '') + (nx ? ' nx' : '') + '"><label class="ck"><input type="checkbox" data-step="' + s.id + '"' + (dn ? ' checked' : '') + (au ? ' disabled title="PSNの取得状況から自動で完了"' : '') + ' aria-label="完了"></label><div style="flex:1;min-width:0">' + (nx ? '<div class="nxl">次にやること</div>' : '') + '<div class="tx">' + kindHtml(s) + esc(s.text) + '</div>' + cntHtml(s) + moreHtml(s) + bossHtml(s) + (s.eco && game.eco ? '<button class="lnk" data-goeco="' + s.eco + '">里孵しの一覧とランクを見る</button>' : '') + chipHtml(s.t) + '</div></div>';
+  return '<div id="st-' + s.id + '" class="step' + (dn ? ' done' : '') + (s.warn ? ' warn' : '') + (nx ? ' nx' : '') + '"><label class="ck"><input type="checkbox" data-step="' + s.id + '"' + (dn ? ' checked' : '') + (au ? ' disabled title="PSNの取得状況から自動で完了"' : '') + ' aria-label="完了"></label><div style="flex:1;min-width:0">' + (nx ? '<div class="nxl">次にやること</div>' : '') + '<div class="tx">' + kindHtml(s) + esc(s.text) + '</div>' + cntHtml(s) + imgHtml(s) + moreHtml(s) + bossHtml(s) + (s.eco && game.eco ? '<button class="lnk" data-goeco="' + s.eco + '">里孵しの一覧とランクを見る</button>' : '') + chipHtml(s.t) + '</div></div>';
 }
 function renderChart(){ // 1章ずつ表示。済んだ手順はたたむ（ui().showDone で全部見せる）
   var nx = firstTodoStep(), p = curPhase(), i = game.phases.indexOf(p), c = chartCount(p), show = !!ui().showDone;
