@@ -8158,26 +8158,6 @@
    "added_by": "psstore"
   },
   {
-   "id": "ps-PPSA40778",
-   "name": "Guns of Eschaton",
-   "native": "",
-   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202607/0114/b1ac4a232ee4c4c2669ae0e025d87f14140a3177ea3157a9.png?w=400",
-   "release": "2026-12-08",
-   "region": "JP",
-   "genres": [
-    "シューティング"
-   ],
-   "tags": [],
-   "developer": "Eschatology Entertainment Ltd",
-   "series": "",
-   "avg": null,
-   "pop": 0,
-   "desc": "西部へ行け。この国と共に散れ。",
-   "price": "4,950円[税込]",
-   "url": "https://store.playstation.com/ja-jp/concept/10016017",
-   "added_by": "psstore"
-  },
-  {
    "id": "ps-PPSA31608",
    "name": "Guns of Eschaton",
    "native": "",
@@ -8189,6 +8169,26 @@
    ],
    "tags": [],
    "developer": "4Divinity Pte Ltd",
+   "series": "",
+   "avg": null,
+   "pop": 0,
+   "desc": "西部へ行け。この国と共に散れ。",
+   "price": "4,950円[税込]",
+   "url": "https://store.playstation.com/ja-jp/concept/10016017",
+   "added_by": "psstore"
+  },
+  {
+   "id": "ps-PPSA40778",
+   "name": "Guns of Eschaton",
+   "native": "",
+   "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202607/0114/b1ac4a232ee4c4c2669ae0e025d87f14140a3177ea3157a9.png?w=400",
+   "release": "2026-12-08",
+   "region": "JP",
+   "genres": [
+    "シューティング"
+   ],
+   "tags": [],
+   "developer": "Eschatology Entertainment Ltd",
    "series": "",
    "avg": null,
    "pop": 0,
@@ -11474,5 +11474,5 @@
    "detail_at": "2026-11-07"
   }
  ],
- "psstore_at": "2027-01-01T00:35:20.355Z"
+ "psstore_at": "2027-01-02T00:44:02.354Z"
 }
